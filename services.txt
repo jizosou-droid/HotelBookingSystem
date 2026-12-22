@@ -1,0 +1,15 @@
+1|Thue xe may|MOTORBIKE|150000|1
+2|Xe trung chuyen|SHUTTLE|10000|0
+4|Thue o to tu lai|CAR_RENTAL|900000|1
+5|Thue xe co tai xe rieng|CHAUFFEUR|15000|1
+6|Dat xe co tai xe cu|RIDE|15000|0
+7|Do an/uong tai phong|ROOM_SERVICE|120000|1
+8|Don phong|HOUSEKEEPING|0|1
+9|Do dung them|AMENITY|0|1
+10|Giat ui|LAUNDRY|50000|1
+11|Spa|SPA|500000|1
+12|Dat ban nha hang|RESTAURANT|0|1
+13|Hoat dong dia phuong|LOCAL_ACTIVITY|300000|0
+14|Gui hanh ly|LUGGAGE|0|1
+15|Tra phong muon|LATE_CHECKOUT|100000|1
+16|Ho tro le tan|CONCIERGE|0|1

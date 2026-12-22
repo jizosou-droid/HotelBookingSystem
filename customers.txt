@@ -1,0 +1,5 @@
+customer|123|Khach hang mau|0900000001
+Hungkhongdihoc|LTTT|THVH|09096767
+hung|123|hung|0909
+a|1|a|a
+2|2|2|2

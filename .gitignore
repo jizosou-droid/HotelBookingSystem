@@ -3,6 +3,17 @@
 *.o
 *.obj
 *.pdb
+build-*/
+build/
+release/
+debug/
+Makefile
+Makefile.Debug
+Makefile.Release
+.qmake.stash
+.qtcreator/
+hotel_app
+hotel_app_new
 
 # Local editor and OS files
 .vscode/

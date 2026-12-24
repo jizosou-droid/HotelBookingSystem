@@ -61,6 +61,7 @@ private slots:
     void checkOutBooking();
     void exportInvoice();
     void registerEmployee();
+    void manageEmployees();
     void logoutEmployee();
     void serveNextCustomer();
     void logoutCustomer();

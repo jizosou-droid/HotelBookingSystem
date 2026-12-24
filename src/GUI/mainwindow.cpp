@@ -2012,6 +2012,11 @@ QWidget *MainWindow::createEmployeePortalPage()
     employeeRegisterButton->setMinimumHeight(40);
     employeeRegisterButton->setObjectName("SecondaryBtn");
 
+    QPushButton *manageEmployeesButton = new QPushButton("Quản lý tài khoản NV");
+    manageEmployeesButton->setCursor(Qt::PointingHandCursor);
+    manageEmployeesButton->setMinimumHeight(40);
+    manageEmployeesButton->setObjectName("SecondaryBtn");
+
     employeeInboxButton = new QPushButton("💬  Hộp thư CSKH");
     employeeInboxButton->setCursor(Qt::PointingHandCursor);
     employeeInboxButton->setMinimumHeight(40);
@@ -2022,6 +2027,7 @@ QWidget *MainWindow::createEmployeePortalPage()
     employeeAccount->setMinimumHeight(40);
 
     header->addWidget(employeeRegisterButton);
+    header->addWidget(manageEmployeesButton);
     header->addWidget(employeeInboxButton);
     header->addWidget(employeeAccount);
     layout->addLayout(header);
@@ -2157,6 +2163,7 @@ QWidget *MainWindow::createEmployeePortalPage()
     layout->addWidget(employeeTabs, 1);
 
     connect(employeeRegisterButton, &QPushButton::clicked, this, &MainWindow::registerEmployee);
+    connect(manageEmployeesButton, &QPushButton::clicked, this, &MainWindow::manageEmployees);
     connect(employeeCheckIn, &QPushButton::clicked, this, &MainWindow::checkInBooking);
     connect(employeeCheckOut, &QPushButton::clicked, this, &MainWindow::checkOutBooking);
     connect(employeeInvoice, &QPushButton::clicked, this, &MainWindow::exportInvoice);
@@ -4279,6 +4286,35 @@ void MainWindow::employeeChatInbox()
 
 void MainWindow::updateOwnAccount()
 {
+    if (currentAdmin) {
+        QList<QStringList> admins = readPipeFile("admin.txt");
+        QStringList adminAccount;
+        if (!admins.isEmpty())
+            adminAccount = admins[0];
+        if (adminAccount.size() < 4)
+            adminAccount = {"admin", "123", "Quản trị viên", "0900000000"};
+        bool ok = false;
+        const QString name = QInputDialog::getText(
+            this, "Cập nhật tài khoản", "Họ và tên:", QLineEdit::Normal,
+            adminAccount[2], &ok).trimmed();
+        if (!ok)
+            return;
+        const QString phone = QInputDialog::getText(
+            this, "Cập nhật tài khoản", "Số điện thoại:", QLineEdit::Normal,
+            adminAccount[3], &ok).trimmed();
+        if (!ok)
+            return;
+        if (name.isEmpty() || name.contains('|') || phone.contains('|')) {
+            QMessageBox::warning(this, "Tài khoản", "Thông tin không hợp lệ.");
+            return;
+        }
+        adminAccount[2] = name;
+        adminAccount[3] = phone;
+        saveLines("admin.txt", {adminAccount});
+        refreshAll();
+        QMessageBox::information(this, "Tài khoản", "Đã cập nhật hồ sơ quản trị.");
+        return;
+    }
     const bool customerAccount = !currentCustomer.isEmpty();
     const QString roleFile = customerAccount ? "customers.txt" : "employees.txt";
     const QString username = customerAccount ? currentCustomer : currentEmployee;
@@ -4813,9 +4849,12 @@ void MainWindow::deleteCustomer()
         if (record.size() > column && record[column] == username) return true;
     return false;
     };
-    if (referencesCustomer("bookings.txt", 1) || referencesCustomer("reviews.txt", 0)) {
+    if (referencesCustomer("bookings.txt", 1) ||
+        referencesCustomer("reviews.txt", 0) ||
+        referencesCustomer("rentals.txt", 3) ||
+        referencesCustomer("support_chats.txt", 0)) {
     QMessageBox::warning(this, "Không thể xóa",
-                         "Khách hàng còn booking hoặc đánh giá liên quan.");
+                         "Khách hàng còn booking, dịch vụ, đánh giá hoặc cuộc trò chuyện liên quan.");
     return;
     }
     if (QMessageBox::question(this, "Xóa khách hàng", "Xác nhận xóa tài khoản này?")
@@ -5106,6 +5145,151 @@ void MainWindow::serveNextCustomer()
     }
     const QString next = waitingQueue.takeFirst();
     QMessageBox::information(this, "Hàng đợi", "Đang phục vụ: " + next);
+}
+
+void MainWindow::manageEmployees()
+{
+    if (!currentAdmin) {
+        QMessageBox::warning(this, "Phân quyền",
+                             "Chức năng này chỉ dành cho quản trị viên.");
+        return;
+    }
+
+    QDialog dialog(this);
+    dialog.setWindowTitle("Quản lý tài khoản nhân viên");
+    dialog.resize(880, 560);
+    dialog.setStyleSheet("QDialog { background: #F1F5F9; }");
+    QVBoxLayout *layout = new QVBoxLayout(&dialog);
+    layout->setContentsMargins(22, 18, 22, 18);
+    layout->setSpacing(12);
+
+    QLabel *title = new QLabel("Tài khoản nhân viên");
+    title->setStyleSheet("font-size: 20px; font-weight: 800; color: #0F172A;");
+    QLabel *subtitle = new QLabel("Sửa họ tên, số điện thoại, mật khẩu hoặc xóa tài khoản.");
+    subtitle->setStyleSheet("color: #64748B;");
+    layout->addWidget(title);
+    layout->addWidget(subtitle);
+
+    QTableWidget *table = new QTableWidget;
+    table->setColumnCount(5);
+    table->setHorizontalHeaderLabels(
+        {"Tài khoản", "Họ tên", "Số điện thoại", "Khách sạn phụ trách", "Mật khẩu"});
+    table->setSelectionBehavior(QAbstractItemView::SelectRows);
+    table->setSelectionMode(QAbstractItemView::SingleSelection);
+    table->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    table->setAlternatingRowColors(true);
+    table->horizontalHeader()->setStretchLastSection(true);
+    table->verticalHeader()->setVisible(false);
+    layout->addWidget(table, 1);
+
+    auto reload = [table, this] {
+        QList<QStringList> employees = readPipeFile("employees.txt");
+        table->setRowCount(employees.size());
+        for (int i = 0; i < employees.size(); ++i) {
+            const QStringList &e = employees[i];
+            QString hotelName = e.value(4);
+            for (const QStringList &hotel : readPipeFile("hotels.txt"))
+                if (hotel.size() >= 2 && hotel[0] == e.value(4))
+                    hotelName = hotel[1];
+            table->setItem(i, 0, new QTableWidgetItem(e.value(0)));
+            table->setItem(i, 1, new QTableWidgetItem(e.value(2)));
+            table->setItem(i, 2, new QTableWidgetItem(e.value(3)));
+            table->setItem(i, 3, new QTableWidgetItem(hotelName));
+            table->setItem(i, 4, new QTableWidgetItem("••••••"));
+        }
+    };
+    reload();
+
+    QHBoxLayout *buttons = new QHBoxLayout;
+    QPushButton *edit = new QPushButton("Sửa tài khoản");
+    edit->setObjectName("SecondaryBtn");
+    QPushButton *remove = new QPushButton("Xóa tài khoản");
+    remove->setObjectName("DangerBtn");
+    QPushButton *close = new QPushButton("Đóng");
+    close->setObjectName("SecondaryBtn");
+    buttons->addWidget(edit);
+    buttons->addWidget(remove);
+    buttons->addStretch();
+    buttons->addWidget(close);
+    layout->addLayout(buttons);
+
+    QObject::connect(edit, &QPushButton::clicked, &dialog, [&] {
+        const int row = table->currentRow();
+        if (row < 0) {
+            QMessageBox::information(&dialog, "Chọn nhân viên",
+                                     "Hãy chọn một tài khoản nhân viên.");
+            return;
+        }
+        QList<QStringList> employees = readPipeFile("employees.txt");
+        if (row >= employees.size())
+            return;
+        QStringList &employee = employees[row];
+        bool ok = false;
+        const QString name = QInputDialog::getText(
+            &dialog, "Sửa nhân viên", "Họ tên:",
+            QLineEdit::Normal, employee.value(2), &ok).trimmed();
+        if (!ok)
+            return;
+        const QString phone = QInputDialog::getText(
+            &dialog, "Sửa nhân viên", "Số điện thoại:",
+            QLineEdit::Normal, employee.value(3), &ok).trimmed();
+        if (!ok)
+            return;
+        const QString password = QInputDialog::getText(
+            &dialog, "Sửa nhân viên", "Mật khẩu mới:",
+            QLineEdit::Password, employee.value(1), &ok);
+        if (!ok)
+            return;
+        if (name.isEmpty() || phone.contains('|') || name.contains('|') ||
+            password.isEmpty() || password.contains('|')) {
+            QMessageBox::warning(&dialog, "Dữ liệu không hợp lệ",
+                                 "Thông tin nhân viên không hợp lệ.");
+            return;
+        }
+        employee[1] = password;
+        employee[2] = name;
+        employee[3] = phone;
+        saveLines("employees.txt", employees);
+        reload();
+        refreshAll();
+        QMessageBox::information(&dialog, "Tài khoản",
+                                 "Đã cập nhật tài khoản nhân viên.");
+    });
+
+    QObject::connect(remove, &QPushButton::clicked, &dialog, [&] {
+        const int row = table->currentRow();
+        if (row < 0) {
+            QMessageBox::information(&dialog, "Chọn nhân viên",
+                                     "Hãy chọn một tài khoản nhân viên.");
+            return;
+        }
+        QList<QStringList> employees = readPipeFile("employees.txt");
+        if (row >= employees.size())
+            return;
+        const QString username = employees[row].value(0);
+        if (QMessageBox::question(&dialog, "Xóa nhân viên",
+                                  "Xác nhận xóa tài khoản \"" + username + "\"?")
+            != QMessageBox::Yes)
+            return;
+
+        bool hasReference = false;
+        for (const QStringList &chat : readPipeFile("support_chats.txt"))
+            if (chat.size() >= 2 && chat[1] == username)
+                hasReference = true;
+        if (hasReference) {
+            QMessageBox::warning(&dialog, "Không thể xóa",
+                                 "Nhân viên vẫn còn cuộc trò chuyện liên quan.");
+            return;
+        }
+        employees.removeAt(row);
+        saveLines("employees.txt", employees);
+        reload();
+        refreshAll();
+        QMessageBox::information(&dialog, "Tài khoản",
+                                 "Đã xóa tài khoản nhân viên.");
+    });
+    QObject::connect(close, &QPushButton::clicked, &dialog, &QDialog::accept);
+    dialog.exec();
 }
 
 void MainWindow::registerEmployee()

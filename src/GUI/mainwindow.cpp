@@ -144,12 +144,12 @@ protected:
         painter.setRenderHint(QPainter::Antialiasing);
 
         // Card background with subtle border
-        painter.setPen(QPen(QColor("#E2E8F0"), 1));
-        painter.setBrush(Qt::white);
+        painter.setPen(QPen(QColor("#725826"), 1));
+        painter.setBrush(QColor("#18150F"));
         painter.drawRoundedRect(rect().adjusted(0, 0, -1, -1), 14, 14);
 
         const int padX = 24;
-        painter.setPen(QColor("#0F172A"));
+        painter.setPen(QColor("#FFF1B8"));
         painter.setFont(QFont("Segoe UI", 12, QFont::Bold));
         painter.drawText(QRectF(padX, 16, width() - 280, 24),
                          Qt::AlignLeft | Qt::AlignVCenter,
@@ -159,22 +159,22 @@ protected:
         const int legendY = 21;
         painter.setFont(QFont("Segoe UI", 9, QFont::Medium));
         painter.setPen(Qt::NoPen);
-        painter.setBrush(QColor("#4F46E5"));
+        painter.setBrush(QColor("#E2C271"));
         painter.drawRoundedRect(QRectF(width() - 240, legendY, 12, 12), 3, 3);
-        painter.setPen(QColor("#475569"));
+        painter.setPen(QColor("#F1D58A"));
         painter.drawText(QRectF(width() - 222, legendY - 3, 108, 18),
                          Qt::AlignLeft | Qt::AlignVCenter, "Doanh thu phòng");
 
         painter.setPen(Qt::NoPen);
-        painter.setBrush(QColor("#F59E0B"));
+        painter.setBrush(QColor("#FFF1B8"));
         painter.drawRoundedRect(QRectF(width() - 106, legendY, 12, 12), 3, 3);
-        painter.setPen(QColor("#475569"));
+        painter.setPen(QColor("#F1D58A"));
         painter.drawText(QRectF(width() - 88, legendY - 3, 68, 18),
                          Qt::AlignLeft | Qt::AlignVCenter, "Dịch vụ");
 
         const QLocale vietnamese(QLocale::Vietnamese, QLocale::Vietnam);
         painter.setFont(QFont("Segoe UI", 9));
-        painter.setPen(QColor("#64748B"));
+        painter.setPen(QColor("#CBBE98"));
         painter.drawText(QRectF(padX, 44, width() - padX * 2, 20),
                          Qt::AlignLeft | Qt::AlignVCenter,
                          QString("Tổng cộng: %1 VND   •   Tiền phòng: %2 VND   •   Dịch vụ hoàn thành: %3 VND")
@@ -183,7 +183,7 @@ protected:
                                   vietnamese.toString(qRound64(totalPaidService))));
 
         // Divider
-        painter.setPen(QPen(QColor("#F1F5F9"), 1));
+        painter.setPen(QPen(QColor("#725826"), 1));
         painter.drawLine(QPointF(padX, 72), QPointF(width() - padX, 72));
 
         const QRectF plot(116, 92, width() - 144, height() - 134);
@@ -204,18 +204,18 @@ protected:
         for (int tick = 0; tick <= 4; ++tick) {
             const double fraction = tick / 4.0;
             const double y = plot.bottom() - fraction * plot.height();
-            QPen gridPen(tick == 0 ? QColor("#CBD5E1") : QColor("#E2E8F0"), 1);
+            QPen gridPen(tick == 0 ? QColor("#C89B45") : QColor("#725826"), 1);
             if (tick > 0)
                 gridPen.setStyle(Qt::DashLine);
             painter.setPen(gridPen);
             painter.drawLine(QPointF(plot.left(), y), QPointF(plot.right(), y));
-            painter.setPen(QColor("#64748B"));
+            painter.setPen(QColor("#CBBE98"));
             painter.drawText(QRectF(12, y - 9, 96, 18), Qt::AlignRight | Qt::AlignVCenter,
                              vietnamese.toString(qRound64(axisMaximum * fraction)));
         }
 
         if (!hasData) {
-            painter.setPen(QColor("#94A3B8"));
+            painter.setPen(QColor("#F1D58A"));
             painter.setFont(QFont("Segoe UI", 10, QFont::Medium));
             painter.drawText(plot, Qt::AlignCenter,
                              "Chưa có doanh thu phát sinh trong 6 tháng gần đây");
@@ -234,7 +234,7 @@ protected:
             const double left = plot.left() + i * slot + (slot - barWidth) / 2;
             painter.setPen(Qt::NoPen);
             if (roomHeight > 0) {
-                painter.setBrush(QColor("#4F46E5"));
+                painter.setBrush(QColor("#9DAFFF"));
                 painter.drawRoundedRect(QRectF(left, plot.bottom() - roomHeight,
                                                barWidth, roomHeight), 6, 6);
                 if (serviceHeight > 0) {
@@ -243,13 +243,13 @@ protected:
                 }
             }
             if (serviceHeight > 0) {
-                painter.setBrush(QColor("#F59E0B"));
+                painter.setBrush(QColor("#FFD36A"));
                 painter.drawRoundedRect(QRectF(left, plot.bottom() - roomHeight - serviceHeight,
                                                barWidth, serviceHeight), 6, 6);
             }
             const double totalHeight = roomHeight + serviceHeight;
             if (totalHeight > 0) {
-                painter.setPen(QColor("#1E293B"));
+                painter.setPen(QColor("#FFF1B8"));
                 painter.setFont(QFont("Segoe UI", 8, QFont::DemiBold));
                 painter.drawText(QRectF(plot.left() + i * slot,
                                         plot.bottom() - totalHeight - 22,
@@ -258,7 +258,7 @@ protected:
                                  vietnamese.toString(qRound64(roomValue + serviceValue)));
             }
             painter.setFont(QFont("Segoe UI", 9, QFont::Medium));
-            painter.setPen(QColor("#475569"));
+            painter.setPen(QColor("#F1D58A"));
             painter.drawText(QRectF(plot.left() + i * slot, plot.bottom() + 10,
                                     slot, 20), Qt::AlignHCenter | Qt::AlignTop, months[i]);
         }
@@ -1503,9 +1503,6 @@ MainWindow::MainWindow(QWidget *parent)
 
     mainLayout->addWidget(stack, 1);
     setCentralWidget(central);
-    SnowfallWidget *snowfall = new SnowfallWidget(this);
-    snowfall->setGeometry(rect());
-    snowfall->raise();
 
     setStyleSheet(R"(
         QMainWindow, QWidget {
@@ -1669,6 +1666,9 @@ QWidget *MainWindow::createSidebar()
     QWidget *sb = new QWidget;
     sb->setObjectName("Sidebar");
     sb->setFixedWidth(250);
+    SnowfallWidget *sidebarSnow = new SnowfallWidget(sb);
+    sidebarSnow->setGeometry(sb->rect());
+    sidebarSnow->raise();
     QVBoxLayout *layout = new QVBoxLayout(sb);
     layout->setContentsMargins(16, 20, 16, 16);
     layout->setSpacing(6);

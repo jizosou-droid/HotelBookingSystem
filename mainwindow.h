@@ -7,7 +7,9 @@
 #include <QMainWindow>
 #include <QPushButton>
 #include <QStackedWidget>
+#include <QTabWidget>
 #include <QTableWidget>
+#include <QTimer>
 
 class MainWindow : public QMainWindow
 {
@@ -35,6 +37,7 @@ private slots:
     void addCustomer();
     void addBooking();
     void addService();
+    void manageAmenityMenu();
     void editService();
     void deleteService();
     void approveServiceRequest();
@@ -92,9 +95,16 @@ private:
     int selectedRow(QTableWidget *table);
     void updateAccessControl();
     void updateSupportUnreadBadge();
+    int countUnreadForEmployee(const QString &employeeUsername) const;
+    int countUnreadForCustomer(const QString &customerUsername) const;
+    QWidget *createCustomerPortalPage();
+    QWidget *createEmployeePortalPage();
+    void refreshPortalSummaries();
 
     QStackedWidget *stack;
     QWidget *sidebar;
+    QLabel *sidebarUserName;
+    QLabel *sidebarUserRole;
     QLineEdit *loginUsernameEdit;
     QLineEdit *loginPasswordEdit;
     QPushButton *customerPortalButton;
@@ -102,6 +112,20 @@ private:
     QPushButton *refreshButton;
     QPushButton *employeeRegisterButton;
     QPushButton *employeeInboxButton;
+    QPushButton *employeeNavButton;
+    QPushButton *customerCareButton;
+    QWidget *employeeUnreadBanner;
+    QLabel *employeeUnreadBannerLabel;
+    QWidget *customerUnreadBanner;
+    QLabel *customerUnreadBannerLabel;
+    QTabWidget *employeeTabs;
+    QLabel *empPendingCheckInValue;
+    QLabel *empCheckedInValue;
+    QLabel *empPendingServiceValue;
+    QLabel *empUnreadMsgValue;
+    QLabel *custStayCountValue;
+    QLabel *custServiceCountValue;
+    QLabel *custUnreadMsgValue;
     QList<QPushButton *> adminNavButtons;
     QList<QPushButton *> employeeNavButtons;
     QLineEdit *searchEdit;
@@ -116,6 +140,7 @@ private:
     QTableWidget *employeeBookingTable;
     QTableWidget *employeeServiceTable;
     QWidget *revenueChart;
+    QTimer *unreadPollTimer;
     bool currentAdmin = false;
     QString currentCustomer;
     QString currentEmployee;

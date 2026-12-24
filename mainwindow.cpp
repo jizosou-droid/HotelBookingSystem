@@ -31,6 +31,7 @@
 #include <QPen>
 #include <QPixmap>
 #include <QPushButton>
+#include <QRegularExpression>
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QSpinBox>
@@ -208,6 +209,7 @@ private:
 
 static QList<QStringList> readPipeFile(const QString &name);
 static QString formatMoney(const QString &value);
+static QString dataFilePath(const QString &name);
 static void showRoomsGalleryForHotel(QWidget *parent, const QString &hotelId);
 
 static QString initialsFromName(const QString &name)
@@ -256,17 +258,67 @@ struct AmenityMenuItem {
     QString iconBg;
     QString iconFg;
     double price;
+    QString imagePath;
 };
 
 static QList<AmenityMenuItem> defaultAmenityMenu()
 {
     return {
-        {"Nước lọc",  "chai", "Đồ uống",              "💧", "#E0F2FE", "#0369A1", 10000},
-        {"Nước ngọt", "lon",  "Đồ uống",              "🥤", "#FCE7F3", "#BE185D", 15000},
-        {"Bia",       "lon",  "Đồ uống",              "🍺", "#FEF3C7", "#B45309", 35000},
-        {"Snack",     "gói",  "Đồ ăn nhẹ & Tiện ích", "🍿", "#FFEDD5", "#C2410C", 20000},
-        {"Khăn ướt",  "cái",  "Đồ ăn nhẹ & Tiện ích", "🧻", "#E0E7FF", "#4338CA", 10000}
+        {"Nước lọc",  "chai", "Đồ uống",              "💧", "#E0F2FE", "#0369A1", 10000, ""},
+        {"Nước ngọt", "lon",  "Đồ uống",              "🥤", "#FCE7F3", "#BE185D", 15000, ""},
+        {"Bia",       "lon",  "Đồ uống",              "🍺", "#FEF3C7", "#B45309", 35000, ""},
+        {"Snack",     "gói",  "Đồ ăn nhẹ & Tiện ích", "🍿", "#FFEDD5", "#C2410C", 20000, ""},
+        {"Khăn ướt",  "cái",  "Đồ ăn nhẹ & Tiện ích", "🧻", "#E0E7FF", "#4338CA", 10000, ""}
     };
+}
+
+static QList<AmenityMenuItem> loadAmenityMenu()
+{
+    QList<AmenityMenuItem> result;
+    QFile file(dataFilePath("amenity_menu.txt"));
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        for (const AmenityMenuItem &item : defaultAmenityMenu())
+            result.append(item);
+        return result;
+    }
+    QTextStream stream(&file);
+    while (!stream.atEnd()) {
+        const QStringList fields = stream.readLine().split('|');
+        if (fields.size() < 8)
+            continue;
+        bool priceOk = false;
+        const double price = fields[6].toDouble(&priceOk);
+        if (!priceOk)
+            continue;
+        result.append({fields[0], fields[1], fields[2], fields[3],
+                       fields[4], fields[5], price, fields[7]});
+    }
+    if (result.isEmpty()) {
+        for (const AmenityMenuItem &item : defaultAmenityMenu())
+            result.append(item);
+    }
+    return result;
+}
+
+static void saveAmenityMenu(const QList<AmenityMenuItem> &items)
+{
+    QFile file(dataFilePath("amenity_menu.txt"));
+    if (!file.open(QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate))
+        return;
+    QTextStream stream(&file);
+    for (const AmenityMenuItem &item : items) {
+        stream << item.name << '|' << item.unit << '|' << item.category << '|'
+               << item.iconText << '|' << item.iconBg << '|' << item.iconFg << '|'
+               << QString::number(item.price, 'f', 0) << '|' << item.imagePath << '\n';
+    }
+}
+
+static void ensureAmenityMenuFile()
+{
+    const QString path = dataFilePath("amenity_menu.txt");
+    if (QFile::exists(path))
+        return;
+    saveAmenityMenu(defaultAmenityMenu());
 }
 
 struct QuantityStepper {
@@ -1420,6 +1472,7 @@ MainWindow::MainWindow(QWidget *parent)
     });
     unreadPollTimer->start(2000);
 
+    ensureAmenityMenuFile();
     refreshAll();
     updateAccessControl();
 }
@@ -2181,6 +2234,7 @@ QWidget *MainWindow::createTablePage(const QString &title,
         addAction("Xóa", &MainWindow::deleteService, "DangerBtn");
         addAction("Duyệt yêu cầu", &MainWindow::approveServiceRequest, "SuccessBtn");
         addAction("Từ chối yêu cầu", &MainWindow::rejectServiceRequest, "DangerBtn");
+        addAction("Quản lý đồ dùng & ảnh", &MainWindow::manageAmenityMenu);
     }
     layout->addLayout(top);
 
@@ -2921,6 +2975,164 @@ void MainWindow::loadServiceRequests()
     }
 }
 
+void MainWindow::manageAmenityMenu()
+{
+    if (!currentAdmin) {
+        QMessageBox::information(this, "Quản lý đồ dùng",
+                                 "Chức năng này chỉ dành cho quản trị viên.");
+        return;
+    }
+
+    QList<AmenityMenuItem> items = loadAmenityMenu();
+    QDialog dialog(this);
+    dialog.setWindowTitle("Quản lý đồ dùng & ảnh mặt hàng");
+    dialog.resize(980, 620);
+    dialog.setStyleSheet("QDialog { background: #F1F5F9; }");
+    QVBoxLayout *layout = new QVBoxLayout(&dialog);
+    layout->setContentsMargins(22, 18, 22, 18);
+    layout->setSpacing(12);
+
+    QLabel *title = new QLabel("Danh mục đồ dùng khách sạn");
+    title->setStyleSheet("font-size: 20px; font-weight: 800; color: #0F172A;");
+    QLabel *subtitle = new QLabel(
+        "Thêm loại đồ dùng, nhập giá và chọn ảnh để khách hàng dễ nhận diện.");
+    subtitle->setStyleSheet("color: #64748B;");
+    layout->addWidget(title);
+    layout->addWidget(subtitle);
+
+    QTableWidget *table = new QTableWidget;
+    table->setColumnCount(6);
+    table->setHorizontalHeaderLabels(
+        {"Tên mặt hàng", "Đơn vị", "Danh mục", "Giá", "Ảnh", "Trạng thái"});
+    table->setSelectionBehavior(QAbstractItemView::SelectRows);
+    table->setSelectionMode(QAbstractItemView::SingleSelection);
+    table->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    table->setAlternatingRowColors(true);
+    table->horizontalHeader()->setStretchLastSection(true);
+    table->verticalHeader()->setVisible(false);
+    table->setColumnWidth(0, 220);
+    table->setColumnWidth(1, 90);
+    table->setColumnWidth(2, 180);
+    table->setColumnWidth(3, 120);
+    table->setColumnWidth(4, 180);
+    layout->addWidget(table, 1);
+
+    auto refreshTable = [table, &items] {
+        table->setRowCount(items.size());
+        for (int i = 0; i < items.size(); ++i) {
+            const AmenityMenuItem &item = items[i];
+            table->setItem(i, 0, new QTableWidgetItem(item.name));
+            table->setItem(i, 1, new QTableWidgetItem(item.unit));
+            table->setItem(i, 2, new QTableWidgetItem(item.category));
+            table->setItem(i, 3, new QTableWidgetItem(
+                               formatMoney(QString::number(item.price, 'f', 0)) + " VND"));
+            table->setItem(i, 4, new QTableWidgetItem(
+                               item.imagePath.isEmpty() ? "Chưa có ảnh" : item.imagePath));
+            table->setItem(i, 5, new QTableWidgetItem("Hiển thị"));
+        }
+    };
+    refreshTable();
+
+    auto editItem = [&dialog, this, &items, &refreshTable](int index) {
+        AmenityMenuItem item = index >= 0 ? items[index] : AmenityMenuItem{};
+        bool ok = false;
+        const QString name = QInputDialog::getText(
+            &dialog, index >= 0 ? "Sửa đồ dùng" : "Thêm đồ dùng",
+            "Tên mặt hàng:", QLineEdit::Normal, item.name, &ok).trimmed();
+        if (!ok || name.isEmpty() || name.contains('|'))
+            return;
+        const QString unit = QInputDialog::getText(
+            &dialog, "Đơn vị", "Ví dụ: chai, lon, gói, cái:",
+            QLineEdit::Normal, item.unit.isEmpty() ? "cái" : item.unit, &ok).trimmed();
+        if (!ok || unit.isEmpty() || unit.contains('|'))
+            return;
+        const QStringList categories = {"Đồ uống", "Đồ ăn nhẹ", "Vệ sinh cá nhân",
+                                        "Tiện ích phòng", "Đồ ăn nhẹ & Tiện ích"};
+        int categoryIndex = categories.indexOf(item.category);
+        if (categoryIndex < 0)
+            categoryIndex = categories.indexOf("Tiện ích phòng");
+        const QString category = QInputDialog::getItem(
+            &dialog, "Danh mục", "Chọn danh mục:", categories,
+            categoryIndex, false, &ok);
+        if (!ok)
+            return;
+        const double price = QInputDialog::getDouble(
+            &dialog, "Giá", "Giá bán:", item.price, 0, 100000000, 0, &ok);
+        if (!ok)
+            return;
+
+        if (QMessageBox::question(&dialog, "Ảnh mặt hàng",
+                                   "Bạn có muốn chọn ảnh cho mặt hàng này?",
+                                   QMessageBox::Yes | QMessageBox::No) == QMessageBox::Yes) {
+            QString safeName = name;
+            safeName.replace(QRegularExpression("[^a-zA-Z0-9_-]"), "_");
+            const QString imagePath = chooseAndStoreImage(
+                &dialog, "Chọn ảnh mặt hàng",
+                "amenity_" + safeName);
+            if (!imagePath.isEmpty())
+                item.imagePath = imagePath;
+        }
+
+        item.name = name;
+        item.unit = unit;
+        item.category = category;
+        item.price = price;
+        if (item.iconText.isEmpty()) item.iconText = "🛍";
+        if (item.iconBg.isEmpty()) item.iconBg = "#E0E7FF";
+        if (item.iconFg.isEmpty()) item.iconFg = "#4338CA";
+
+        if (index >= 0)
+            items[index] = item;
+        else
+            items.append(item);
+        saveAmenityMenu(items);
+        refreshTable();
+    };
+
+    QHBoxLayout *buttons = new QHBoxLayout;
+    QPushButton *add = new QPushButton("+ Thêm đồ dùng");
+    QPushButton *edit = new QPushButton("Sửa");
+    edit->setObjectName("SecondaryBtn");
+    QPushButton *remove = new QPushButton("Xóa");
+    remove->setObjectName("DangerBtn");
+    QPushButton *close = new QPushButton("Đóng");
+    close->setObjectName("SecondaryBtn");
+    buttons->addWidget(add);
+    buttons->addWidget(edit);
+    buttons->addWidget(remove);
+    buttons->addStretch();
+    buttons->addWidget(close);
+    layout->addLayout(buttons);
+
+    QObject::connect(add, &QPushButton::clicked, &dialog, [&] { editItem(-1); });
+    QObject::connect(edit, &QPushButton::clicked, &dialog, [&] {
+        const int row = table->currentRow();
+        if (row < 0) {
+            QMessageBox::information(&dialog, "Chọn mặt hàng",
+                                     "Hãy chọn một dòng cần sửa.");
+            return;
+        }
+        editItem(row);
+    });
+    QObject::connect(remove, &QPushButton::clicked, &dialog, [&] {
+        const int row = table->currentRow();
+        if (row < 0) {
+            QMessageBox::information(&dialog, "Chọn mặt hàng",
+                                     "Hãy chọn một dòng cần xóa.");
+            return;
+        }
+        if (QMessageBox::question(&dialog, "Xóa đồ dùng",
+                                  "Bạn có chắc muốn xóa \"" + items[row].name + "\"?")
+            != QMessageBox::Yes)
+            return;
+        items.removeAt(row);
+        saveAmenityMenu(items);
+        refreshTable();
+    });
+    QObject::connect(close, &QPushButton::clicked, &dialog, &QDialog::accept);
+    dialog.exec();
+}
+
 void MainWindow::addService()
 {
     bool ok = false;
@@ -3137,7 +3349,7 @@ void MainWindow::customerRequestService()
     footerTotal->setStyleSheet("font-size: 18px; font-weight: 800; color: #4F46E5; border: none; background: transparent;");
 
     // 2. Restaurant / Cafe Menu for Đồ dùng thêm (AMENITY)
-    const QList<AmenityMenuItem> menuItems = defaultAmenityMenu();
+    const QList<AmenityMenuItem> menuItems = loadAmenityMenu();
     QList<QuantityStepper> amenitySteppers;
     QList<QFrame *> amenityCards;
     QList<QLabel *> amenitySubtotals;
@@ -3211,6 +3423,16 @@ void MainWindow::customerRequestService()
         icon->setStyleSheet(QString(
             "background: %1; color: %2; border-radius: 11px; font-size: 20px; border: none;")
                                 .arg(item.iconBg, item.iconFg));
+        if (!item.imagePath.isEmpty()) {
+            const QString resolvedImage = resolveImagePath(item.imagePath);
+            if (!resolvedImage.isEmpty()) {
+                icon->setPixmap(QPixmap(resolvedImage).scaled(
+                    44, 44, Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation));
+                icon->setStyleSheet(
+                    "background: #F8FAFC; border: 1px solid #E2E8F0;"
+                    "border-radius: 11px;");
+            }
+        }
 
         QVBoxLayout *nameCol = new QVBoxLayout;
         nameCol->setSpacing(2);

@@ -71,6 +71,7 @@ private slots:
     void customerShowHistory();
     void customerAddReview();
     void customerJoinQueue();
+    void customerRestaurantGuide();
     void refreshAll();
     void filterTables(const QString &text);
 

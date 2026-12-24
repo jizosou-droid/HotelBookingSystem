@@ -10,6 +10,7 @@
 #include <QDateTime>
 #include <QDialog>
 #include <QDialogButtonBox>
+#include <QDesktopServices>
 #include <QDir>
 #include <QFile>
 #include <QFileDialog>
@@ -44,7 +45,9 @@
 #include <QTime>
 #include <QTimeEdit>
 #include <QTimer>
+#include <QUrl>
 #include <QVBoxLayout>
+#include <algorithm>
 #include <cmath>
 #include <functional>
 
@@ -2071,6 +2074,11 @@ QWidget *MainWindow::createCustomerPortalPage()
     g2->addWidget(makeActionCard("✖", "#FEE2E2", "#DC2626", "Hủy booking", "Chọn và hủy một hoặc nhiều booking chưa check-in", &btnCancelBooking), 0, 2);
     g2->addWidget(makeActionCard("📖", "#E0F2FE", "#0369A1", "Lịch sử đặt phòng", "Theo dõi các đơn đã đặt, check-in, check-out", &btnHistory), 1, 0);
     g2->addWidget(makeActionCard("★", "#FCE7F3", "#BE185D", "Đánh giá phòng", "Chấm sao và gửi nhận xét cho các phòng đã ở", &btnReview), 1, 1);
+    QPushButton *btnRestaurant = nullptr;
+    g2->addWidget(makeActionCard("🍜", "#FFF7ED", "#C2410C",
+                                 "Hôm nay ăn gì?",
+                                 "Tìm món, xem quán theo rating và mở Google Maps",
+                                 &btnRestaurant), 1, 2);
     layout->addLayout(g2);
 
     // Section 3: Hỗ trợ & Tài khoản
@@ -2094,6 +2102,8 @@ QWidget *MainWindow::createCustomerPortalPage()
     connect(btnCancelBooking, &QPushButton::clicked, this, &MainWindow::customerCancelBooking);
     connect(btnHistory, &QPushButton::clicked, this, &MainWindow::customerShowHistory);
     connect(btnReview, &QPushButton::clicked, this, &MainWindow::customerAddReview);
+    connect(btnRestaurant, &QPushButton::clicked,
+            this, &MainWindow::customerRestaurantGuide);
     connect(btnReqService, &QPushButton::clicked, this, &MainWindow::customerRequestService);
     connect(btnCancelService, &QPushButton::clicked, this, &MainWindow::customerCancelService);
     connect(customerCareButton, &QPushButton::clicked, this, &MainWindow::customerCare);
@@ -6183,6 +6193,218 @@ void MainWindow::customerAddReview()
     saveLines("reviews.txt", reviews);
     refreshAll();
     QMessageBox::information(this, "Đánh giá", "Cảm ơn bạn đã gửi đánh giá.");
+}
+
+void MainWindow::customerRestaurantGuide()
+{
+    if (currentCustomer.isEmpty()) {
+        QMessageBox::information(this, "Hôm nay ăn gì?",
+                                 "Hãy đăng nhập tài khoản khách hàng.");
+        return;
+    }
+
+    struct RestaurantItem {
+        QString name;
+        QString dishes;
+        QString address;
+        double rating;
+        QString category;
+    };
+
+    QList<RestaurantItem> restaurants;
+    for (const QStringList &row : readPipeFile("restaurant_recommendations.txt")) {
+        if (row.size() < 4)
+            continue;
+        bool ok = false;
+        const double rating = row[3].toDouble(&ok);
+        if (!ok)
+            continue;
+        restaurants.append({
+            row[0].trimmed(),
+            row[1].trimmed(),
+            row[2].trimmed(),
+            rating,
+            row.size() >= 5 ? row[4].trimmed() : "Gợi ý"
+        });
+    }
+    std::sort(restaurants.begin(), restaurants.end(),
+              [](const RestaurantItem &a, const RestaurantItem &b) {
+                  return a.rating > b.rating;
+              });
+
+    QDialog dialog(this);
+    dialog.setWindowTitle("Hôm nay ăn gì?");
+    dialog.resize(980, 700);
+    dialog.setStyleSheet("QDialog { background: #F8FAFC; }");
+    QVBoxLayout *root = new QVBoxLayout(&dialog);
+    root->setContentsMargins(24, 20, 24, 20);
+    root->setSpacing(14);
+
+    QLabel *title = new QLabel("Hôm nay ăn gì?");
+    title->setStyleSheet("font-size: 22px; font-weight: 800; color: #0F172A;");
+    QLabel *subtitle = new QLabel(
+        "Tìm món yêu thích, xem quán được đánh giá cao và mở đúng vị trí trên Google Maps.");
+    subtitle->setStyleSheet("color: #64748B;");
+    root->addWidget(title);
+    root->addWidget(subtitle);
+
+    QLineEdit *search = new QLineEdit;
+    search->setClearButtonEnabled(true);
+    search->setPlaceholderText("Tìm món, tên quán hoặc khu vực...");
+    search->setMinimumHeight(44);
+    search->setStyleSheet(
+        "QLineEdit { background: white; border: 1px solid #CBD5E1;"
+        " border-radius: 10px; padding: 8px 14px; font-size: 14px; }"
+        "QLineEdit:focus { border: 2px solid #4F46E5; }");
+    root->addWidget(search);
+
+    QHBoxLayout *quickRow = new QHBoxLayout;
+    QLabel *quickLabel = new QLabel("Gợi ý:");
+    quickLabel->setStyleSheet("font-weight: 700; color: #475569;");
+    quickRow->addWidget(quickLabel);
+    for (const QString word : {"Mì Quảng", "Hải sản", "Bò nướng",
+                               "Món Việt", "Bánh xèo", "Món nhẹ"}) {
+        QPushButton *chip = new QPushButton(word);
+        chip->setCursor(Qt::PointingHandCursor);
+        chip->setStyleSheet(
+            "QPushButton { background: #EEF2FF; color: #4338CA;"
+            " border: none; border-radius: 14px; padding: 7px 12px;"
+            " font-weight: 600; }"
+            "QPushButton:hover { background: #4F46E5; color: white; }");
+        QObject::connect(chip, &QPushButton::clicked, search, [search, word] {
+            search->setText(word);
+        });
+        quickRow->addWidget(chip);
+    }
+    quickRow->addStretch();
+    root->addLayout(quickRow);
+
+    QScrollArea *scroll = new QScrollArea;
+    scroll->setWidgetResizable(true);
+    scroll->setStyleSheet("QScrollArea { border: none; background: transparent; }");
+    QWidget *body = new QWidget;
+    body->setStyleSheet("background: transparent;");
+    QVBoxLayout *bodyLayout = new QVBoxLayout(body);
+    bodyLayout->setContentsMargins(2, 2, 8, 2);
+    bodyLayout->setSpacing(12);
+    QList<QFrame *> cards;
+
+    auto refreshCards = [&] {
+        while (bodyLayout->count() > 0) {
+            QLayoutItem *item = bodyLayout->takeAt(0);
+            if (item->widget())
+                delete item->widget();
+            delete item;
+        }
+        cards.clear();
+        const QString needle = search->text().trimmed().toLower();
+        int shown = 0;
+        for (const RestaurantItem &item : restaurants) {
+            const QString haystack =
+                (item.name + " " + item.dishes + " " +
+                 item.address + " " + item.category).toLower();
+            if (!needle.isEmpty() && !haystack.contains(needle))
+                continue;
+
+            QFrame *card = new QFrame;
+            card->setStyleSheet(
+                "QFrame { background: white; border: 1px solid #E2E8F0;"
+                " border-radius: 14px; }"
+                "QFrame:hover { border: 2px solid #4F46E5; }");
+            QHBoxLayout *cardLayout = new QHBoxLayout(card);
+            cardLayout->setContentsMargins(16, 14, 16, 14);
+            cardLayout->setSpacing(14);
+
+            QLabel *rank = new QLabel(QString::number(++shown));
+            rank->setFixedSize(44, 44);
+            rank->setAlignment(Qt::AlignCenter);
+            rank->setStyleSheet(
+                "background: #FFF7ED; color: #C2410C;"
+                "border-radius: 22px; font-size: 16px; font-weight: 800;");
+
+            QVBoxLayout *info = new QVBoxLayout;
+            info->setSpacing(4);
+            QLabel *name = new QLabel(item.name);
+            name->setStyleSheet(
+                "font-size: 16px; font-weight: 800; color: #0F172A;"
+                "border: none; background: transparent;");
+            QLabel *dishes = new QLabel("Món gợi ý: " + item.dishes);
+            dishes->setWordWrap(true);
+            dishes->setStyleSheet(
+                "color: #475569; border: none; background: transparent;");
+            QLabel *address = new QLabel("📍 " + item.address);
+            address->setWordWrap(true);
+            address->setStyleSheet(
+                "color: #64748B; border: none; background: transparent;");
+            info->addWidget(name);
+            info->addWidget(dishes);
+            info->addWidget(address);
+
+            QVBoxLayout *actions = new QVBoxLayout;
+            QLabel *rating = new QLabel(
+                QString("⭐ %1/5").arg(item.rating, 0, 'f', 1));
+            rating->setAlignment(Qt::AlignRight);
+            rating->setStyleSheet(
+                "color: #B45309; font-size: 14px; font-weight: 800;"
+                "border: none; background: transparent;");
+            QLabel *category = new QLabel(item.category);
+            category->setAlignment(Qt::AlignRight);
+            category->setStyleSheet(
+                "color: #7C3AED; border: none; background: transparent;");
+            QPushButton *mapButton = new QPushButton("Mở Google Maps");
+            mapButton->setCursor(Qt::PointingHandCursor);
+            mapButton->setMinimumHeight(38);
+            mapButton->setStyleSheet(
+                "QPushButton { background: #4285F4; color: white;"
+                " border: none; border-radius: 8px;"
+                " padding: 8px 14px; font-weight: 700; }"
+                "QPushButton:hover { background: #3367D6; }");
+            QObject::connect(mapButton, &QPushButton::clicked, mapButton,
+                             [item] {
+                const QByteArray query =
+                    QUrl::toPercentEncoding(item.address + " " + item.name);
+                QDesktopServices::openUrl(
+                    QUrl("https://www.google.com/maps/search/?api=1&query=" +
+                         QString::fromUtf8(query)));
+            });
+            actions->addWidget(rating);
+            actions->addWidget(category);
+            actions->addStretch();
+            actions->addWidget(mapButton);
+
+            cardLayout->addWidget(rank);
+            cardLayout->addLayout(info, 1);
+            cardLayout->addLayout(actions);
+            bodyLayout->addWidget(card);
+            cards.append(card);
+        }
+        if (shown == 0) {
+            QLabel *empty = new QLabel(
+                "Không tìm thấy món hoặc quán phù hợp. Hãy thử từ khóa khác.");
+            empty->setAlignment(Qt::AlignCenter);
+            empty->setMinimumHeight(180);
+            empty->setStyleSheet(
+                "color: #64748B; background: white; border: 1px dashed #CBD5E1;"
+                " border-radius: 12px;");
+            bodyLayout->addWidget(empty);
+        }
+        bodyLayout->addStretch();
+    };
+
+    QObject::connect(search, &QLineEdit::textChanged,
+                     &dialog, [refreshCards](const QString &) {
+        refreshCards();
+    });
+    refreshCards();
+    scroll->setWidget(body);
+    root->addWidget(scroll, 1);
+
+    QPushButton *close = new QPushButton("Đóng");
+    close->setObjectName("SecondaryBtn");
+    close->setMinimumHeight(40);
+    QObject::connect(close, &QPushButton::clicked, &dialog, &QDialog::accept);
+    root->addWidget(close, 0, Qt::AlignRight);
+    dialog.exec();
 }
 
 void MainWindow::customerJoinQueue()

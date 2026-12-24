@@ -1,5 +1,5 @@
-Madame Lân|Cơm gà, mì Quảng, hải sản|04 Bạch Đằng, Hải Châu, Đà Nẵng|4.6
-Bếp Cuốn|Cuốn thịt nướng, bò nướng, gỏi|17 Lý Thái Tổ, Sơn Trà, Đà Nẵng|4.7
-Mỳ Quảng 1A|Mỳ Quảng, bánh tráng, cháo|21 Lê Duẩn, Thanh Khê, Đà Nẵng|4.5
-Nén Restaurant|Món Việt fusion, set ăn tối|50 Nguyễn Tất Thành, Sơn Trà, Đà Nẵng|4.8
-Con Market Food Court|Bánh bèo, bánh xèo, hải sản, chè|290 Hùng Vương, Hải Châu, Đà Nẵng|4.4
+Madame Lân|Cơm gà, mì Quảng, hải sản|04 Bạch Đằng, Hải Châu, Đà Nẵng|4.6|Món Việt
+Bếp Cuốn|Cuốn thịt nướng, bò nướng, gỏi|17 Lý Thái Tổ, Sơn Trà, Đà Nẵng|4.7|Món nướng
+Mỳ Quảng 1A|Mỳ Quảng, bánh tráng, cháo|21 Lê Duẩn, Thanh Khê, Đà Nẵng|4.5|Mì Quảng
+Nén Restaurant|Món Việt fusion, set ăn tối|50 Nguyễn Tất Thành, Sơn Trà, Đà Nẵng|4.8|Fine dining
+Con Market Food Court|Bánh bèo, bánh xèo, hải sản, chè|290 Hùng Vương, Hải Châu, Đà Nẵng|4.4|Ẩm thực phố

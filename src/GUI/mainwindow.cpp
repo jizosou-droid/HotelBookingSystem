@@ -6459,6 +6459,19 @@ void MainWindow::customerRestaurantGuide()
             const QJsonDocument document =
                 QJsonDocument::fromJson(payload);
             const QJsonObject rootObject = document.object();
+            const QString apiStatusCode =
+                rootObject.value("status").toString();
+            if (apiStatusCode == "REQUEST_DENIED") {
+                const QString errorMessage =
+                    rootObject.value("error_message").toString();
+                apiStatus->setText(
+                    "Google Places bị từ chối: " +
+                    (errorMessage.isEmpty()
+                         ? "API key không hợp lệ hoặc Places API chưa được bật."
+                         : errorMessage));
+                refreshCards();
+                return;
+            }
             const QJsonArray results =
                 rootObject.value("results").toArray();
             if (results.isEmpty()) {

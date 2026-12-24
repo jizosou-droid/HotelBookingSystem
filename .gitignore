@@ -12,7 +12,6 @@ Makefile.Debug
 Makefile.Release
 .qmake.stash
 .qtcreator/
-google_places_api_key.txt
 hotel_app
 hotel_app_new
 

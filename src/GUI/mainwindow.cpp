@@ -28,11 +28,6 @@
 #include <QLineEdit>
 #include <QLocale>
 #include <QMessageBox>
-#include <QJsonArray>
-#include <QJsonDocument>
-#include <QJsonObject>
-#include <QNetworkAccessManager>
-#include <QNetworkReply>
 #include <QPainter>
 #include <QPainterPath>
 #include <QPen>
@@ -6264,12 +6259,8 @@ void MainWindow::customerRestaurantGuide()
         "QLineEdit { background: white; border: 1px solid #CBD5E1;"
         " border-radius: 10px; padding: 8px 14px; font-size: 14px; }"
         "QLineEdit:focus { border: 2px solid #4F46E5; }");
-    QPushButton *googleSearch = new QPushButton("Tìm trên Google Maps");
-    googleSearch->setMinimumHeight(44);
-    googleSearch->setCursor(Qt::PointingHandCursor);
     QHBoxLayout *searchRow = new QHBoxLayout;
     searchRow->addWidget(search, 1);
-    searchRow->addWidget(googleSearch);
     root->addLayout(searchRow);
 
     QHBoxLayout *quickRow = new QHBoxLayout;
@@ -6410,111 +6401,6 @@ void MainWindow::customerRestaurantGuide()
         }
         bodyLayout->addStretch();
     };
-
-    QNetworkAccessManager *network =
-        new QNetworkAccessManager(&dialog);
-    QLabel *apiStatus = new QLabel;
-    apiStatus->setStyleSheet("color: #64748B; font-size: 12px;");
-    root->insertWidget(root->count() - 1, apiStatus);
-
-    auto searchGooglePlaces = [&, network, apiStatus] {
-        QString apiKey;
-        const QString keyPath = dataFilePath("google_places_api_key.txt");
-        QFile keyFile(keyPath);
-        if (keyFile.open(QIODevice::ReadOnly | QIODevice::Text))
-            apiKey = QTextStream(&keyFile).readAll().trimmed();
-        if (apiKey.isEmpty()) {
-            apiStatus->setText(
-                "Google Places chưa được cấu hình. Danh sách dự phòng vẫn hoạt động.");
-            return;
-        }
-
-        const QString term = search->text().trimmed();
-        const QString query = term.isEmpty()
-            ? "nhà hàng quán ăn nổi tiếng tại Đà Nẵng"
-            : term + " quán ăn tại Đà Nẵng";
-        QUrl url("https://maps.googleapis.com/maps/api/place/textsearch/json");
-        QUrlQuery params;
-        params.addQueryItem("query", query);
-        params.addQueryItem("language", "vi");
-        params.addQueryItem("region", "vn");
-        params.addQueryItem("key", apiKey);
-        url.setQuery(params);
-
-        apiStatus->setText("Đang tìm quán ăn trên Google Places...");
-        googleSearch->setEnabled(false);
-        QNetworkReply *reply = network->get(QNetworkRequest(url));
-        QObject::connect(reply, &QNetworkReply::finished, &dialog,
-                         [&, reply, apiStatus, refreshCards] {
-            reply->deleteLater();
-            googleSearch->setEnabled(true);
-            const QByteArray payload = reply->readAll();
-            if (reply->error() != QNetworkReply::NoError) {
-                apiStatus->setText(
-                    "Không tải được Google Places. Danh sách dự phòng vẫn được hiển thị.");
-                refreshCards();
-                return;
-            }
-
-            const QJsonDocument document =
-                QJsonDocument::fromJson(payload);
-            const QJsonObject rootObject = document.object();
-            const QString apiStatusCode =
-                rootObject.value("status").toString();
-            if (apiStatusCode == "REQUEST_DENIED") {
-                const QString errorMessage =
-                    rootObject.value("error_message").toString();
-                apiStatus->setText(
-                    "Google Places bị từ chối: " +
-                    (errorMessage.isEmpty()
-                         ? "API key không hợp lệ hoặc Places API chưa được bật."
-                         : errorMessage));
-                refreshCards();
-                return;
-            }
-            const QJsonArray results =
-                rootObject.value("results").toArray();
-            if (results.isEmpty()) {
-                apiStatus->setText(
-                    "Google Places không tìm thấy kết quả phù hợp.");
-                refreshCards();
-                return;
-            }
-
-            restaurants.clear();
-            for (const QJsonValue &value : results) {
-                const QJsonObject place = value.toObject();
-                const double rating = place.value("rating").toDouble(0);
-                restaurants.append({
-                    place.value("name").toString(),
-                    place.value("types").toArray().size() > 0
-                        ? "Nhà hàng / quán ăn"
-                        : "Quán ăn",
-                    place.value("formatted_address").toString(),
-                    rating,
-                    "Google Places",
-                    place.value("place_id").toString()
-                });
-            }
-            std::sort(restaurants.begin(), restaurants.end(),
-                      [](const RestaurantItem &a, const RestaurantItem &b) {
-                          return a.rating > b.rating;
-                      });
-            apiStatus->setText(
-                QString("Google Places: tìm thấy %1 quán ăn.")
-                    .arg(restaurants.size()));
-            refreshCards();
-        });
-    };
-
-    QObject::connect(googleSearch, &QPushButton::clicked,
-                     &dialog, [searchGooglePlaces] {
-        searchGooglePlaces();
-    });
-    QObject::connect(search, &QLineEdit::returnPressed,
-                     &dialog, [searchGooglePlaces] {
-        searchGooglePlaces();
-    });
 
     QObject::connect(search, &QLineEdit::textChanged,
                      &dialog, [refreshCards](const QString &) {

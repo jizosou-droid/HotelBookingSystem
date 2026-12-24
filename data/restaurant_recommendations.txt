@@ -1,5 +1,46 @@
-Madame Lân|Cơm gà, mì Quảng, hải sản|04 Bạch Đằng, Hải Châu, Đà Nẵng|4.6|Món Việt
-Bếp Cuốn|Cuốn thịt nướng, bò nướng, gỏi|17 Lý Thái Tổ, Sơn Trà, Đà Nẵng|4.7|Món nướng
-Mỳ Quảng 1A|Mỳ Quảng, bánh tráng, cháo|21 Lê Duẩn, Thanh Khê, Đà Nẵng|4.5|Mì Quảng
-Nén Restaurant|Món Việt fusion, set ăn tối|50 Nguyễn Tất Thành, Sơn Trà, Đà Nẵng|4.8|Fine dining
-Con Market Food Court|Bánh bèo, bánh xèo, hải sản, chè|290 Hùng Vương, Hải Châu, Đà Nẵng|4.4|Ẩm thực phố
+Madame Lân|Cơm gà, mì Quảng, hải sản|04 Bạch Đằng, Hải Châu, Đà Nẵng|4.6|Mì Quảng, Cơm gà
+Bếp Cuốn|Cuốn thịt nướng, bò nướng, gỏi|17 Lý Thái Tổ, Sơn Trà, Đà Nẵng|4.7|Thịt nướng, Bún cuốn
+Mì Quảng 1A|Mì Quảng, bánh tráng, cháo|21 Lê Duẩn, Thanh Khê, Đà Nẵng|4.5|Mì Quảng
+Nén Restaurant|Món Việt fusion, set ăn tối|50 Nguyễn Tất Thành, Sơn Trà, Đà Nẵng|4.8|Món Việt
+Con Market Food Court|Bánh bèo, bánh xèo, hải sản, chè|290 Hùng Vương, Hải Châu, Đà Nẵng|4.4|Bánh xèo, Hải sản
+Bà Mua Quán|Mì Quảng, cao lầu, bánh tráng|62 Nguyễn Thị Thập, Thanh Khê, Đà Nẵng|4.6|Mì Quảng
+Cơm Gà A.Hải|Cơm gà, gỏi gà, cháo gà|96 Nguyễn Chí Thanh, Hải Châu, Đà Nẵng|4.5|Cơm gà
+Cơm Gà Tam Kỳ 2|Cơm gà Tam Kỳ, cơm gà luộc|201 Nguyễn Hoàng, Hải Châu, Đà Nẵng|4.4|Cơm gà
+Cơm Gà Duy Trinh|Cơm gà Hội An, chân gà rút xương|250 Trưng Nữ Vương, Hải Châu, Đà Nẵng|4.5|Cơm gà
+Cơm Gà Xứ Quảng|Cơm gà, canh gà, gỏi gà|15 Ông Ích Khiêm, Hải Châu, Đà Nẵng|4.3|Cơm gà
+Cơm Gà 3 Bông|Cơm gà xối mỡ, canh gà|44 Nguyễn Văn Linh, Hải Châu, Đà Nẵng|4.4|Cơm gà
+Cơm Gà Bà Buội|Cơm gà, gà nướng, gỏi gà|45 Lê Duẩn, Hải Châu, Đà Nẵng|4.2|Cơm gà
+Mì Quảng Bà Rành|Mì Quảng sứa, mì Quảng tôm thịt|51 Lê Thánh Tôn, Hải Châu, Đà Nẵng|4.6|Mì Quảng
+Mì Quảng Bà Vị|Mì Quảng gà, mì Quảng heo|166 Lê Đình Dương, Hải Châu, Đà Nẵng|4.5|Mì Quảng
+Mì Quảng Bà Lan|Mì Quảng tôm, mì Quảng cá|64 Bạch Đằng, Hải Châu, Đà Nẵng|4.4|Mì Quảng
+Mì Quảng Duy|Mì Quảng, bánh tráng, nước sốt|14 Nam Kỳ Khởi Nghĩa, Hải Châu, Đà Nẵng|4.3|Mì Quảng
+Mì Quảng Cô Sáu|Mì Quảng gà, mì Quảng thịt|140 Ngô Quyền, Sơn Trà, Đà Nẵng|4.4|Mì Quảng
+Mì Quảng Tí Mập|Mì Quảng tôm thịt, mì xương|74 Trần Cao Vân, Hải Châu, Đà Nẵng|4.3|Mì Quảng
+Bánh Xèo Bà Dưỡng|Bánh xèo, bánh ít, nem lụi|K280 Hoàng Diệu, Hải Châu, Đà Nẵng|4.7|Bánh xèo
+Bánh Xèo Cô Ba|Bánh xèo tôm thịt, bánh bột lọc|75 Trần Quốc Toản, Hải Châu, Đà Nẵng|4.5|Bánh xèo
+Bánh Xèo 46A|Bánh xèo, bò nướng, gỏi cuốn|46A Lê Duẩn, Hải Châu, Đà Nẵng|4.4|Bánh xèo
+Bánh Xèo Chị Em|Bánh xèo, bánh căn, nem nướng|28 Ngô Thì Sĩ, Hải Châu, Đà Nẵng|4.3|Bánh xèo
+Bánh Xèo 7 Tiến|Bánh xèo, ram thịt, bò cuốn|8 Nguyễn Tri Phương, Hải Châu, Đà Nẵng|4.4|Bánh xèo
+Bánh Xèo Ba Lộc|Bánh xèo mực, bánh xèo tôm|18 Lê Hồng Phong, Hải Châu, Đà Nẵng|4.2|Bánh xèo
+Bánh Xèo Miền Trung|Bánh xèo, bánh bèo, nem rán|92 Hoàng Kế Viêm, Ngũ Hành Sơn, Đà Nẵng|4.3|Bánh xèo
+Bé Mặn|Hải sản nướng, sò, tôm, cua|Lô 8 Võ Nguyên Giáp, Sơn Trà, Đà Nẵng|4.6|Hải sản
+Bà Thôi|Hải sản tươi, mực nướng, ghẹ hấp|96 Chương Dương, Sơn Trà, Đà Nẵng|4.5|Hải sản
+Làng Chài|Bề bề nướng, hàu nướng, ốc|354 Võ Nguyên Giáp, Sơn Trà, Đà Nẵng|4.4|Hải sản
+Hải Sản 123|Cua rang me, tôm hùm, cá nướng|123 Võ Nguyên Giáp, Sơn Trà, Đà Nẵng|4.3|Hải sản
+Hải Sản Năm Đảnh|Ghẹ rang me, ốc, sò điệp|A2 Cù Chính Lan, Thanh Khê, Đà Nẵng|4.6|Hải sản
+Hải Sản My Hanh|Mực nướng, tôm nướng, lẩu hải sản|45 Tô Hiến Thành, Sơn Trà, Đà Nẵng|4.4|Hải sản
+Hải Sản Út Cà Mau|Cua, ghẹ, cá, mực|159 Đường 2 Tháng 9, Hải Châu, Đà Nẵng|4.3|Hải sản
+Bếp Bà Vân|Bò nướng ngũ vị, thịt nướng chén|144 Nguyễn Văn Thoại, Sơn Trà, Đà Nẵng|4.6|Thịt nướng
+Quán Nướng Ngói|Bò nướng, heo nướng, sụn nướng|36 Trần Văn Hổ, Hải Châu, Đà Nẵng|4.5|Thịt nướng
+Nướng Sạch 57|Bò Mỹ nướng, lẩu bò, thăn bò|57 Hoàng Văn Thái, Thanh Khê, Đà Nẵng|4.4|Thịt nướng
+Nhà Nướng 3 Miền|Bê thui, heo rừng, gà nướng|78 Lê Đình Dương, Hải Châu, Đà Nẵng|4.3|Thịt nướng
+Cô Loan Nướng|Bún thịt nướng, nem nướng, gà nướng|118 Lê Lợi, Hải Châu, Đà Nẵng|4.5|Bún thịt nướng
+Gà Nướng Ông Sáu|Gà nướng muối ớt, chân gà nướng|84 Nguyễn Hoàng, Hải Châu, Đà Nẵng|4.4|Thịt nướng
+Quán 3A|Cá nướng, thịt nướng, rau cuốn|3A Nguyễn Văn Linh, Hải Châu, Đà Nẵng|4.2|Thịt nướng
+Bún Chả Hương Liên|Bún chả, nem cua bể, nem rán|Khu Ẩm thực, 120 Nguyễn Văn Linh, Đà Nẵng|4.5|Bún chả
+Bún Chả Hà Nội|Bún chả Hà Nội, thịt nướng, ốp la|245 Nguyễn Tất Thành, Hải Châu, Đà Nẵng|4.4|Bún chả
+Bún Chả 79|Bún chả, bún nem, thịt nướng|79 Nguyễn Hữu Thọ, Hải Châu, Đà Nẵng|4.3|Bún chả
+Bún Chả Cô Hiền|Bún chả, nem nướng, gỏi cuốn|55 Phan Tứ, Ngũ Hành Sơn, Đà Nẵng|4.2|Bún chả
+Bún Chả Duy Tân|Bún chả, trứng cút, rau sống|20 Duy Tân, Hải Châu, Đà Nẵng|4.3|Bún chả
+Bún Chả Cô Nhung|Bún chả, thịt ba chỉ nướng|72 Lê Quang Đạo, Ngũ Hành Sơn, Đà Nẵng|4.1|Bún chả
+Bún Chả Sinh Tố|Bún chả, sinh tố, nem chua|10 Ngô Thời Nhậm, Hải Châu, Đà Nẵng|4.2|Bún chả

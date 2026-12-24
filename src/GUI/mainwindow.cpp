@@ -560,17 +560,19 @@ static void showHotelsGallery(QWidget *parent)
         cardLayout->setContentsMargins(14, 14, 14, 14);
         cardLayout->setSpacing(8);
 
-        QLabel *image = new QLabel;
-        image->setAlignment(Qt::AlignCenter);
+        QPushButton *image = new QPushButton;
+        image->setCursor(Qt::PointingHandCursor);
         image->setFixedHeight(175);
         image->setStyleSheet("background: #E2E8F0; border-radius: 10px; color: #64748B; border: none;");
         bool hasImg = false;
         if (hotel.size() >= 4) {
             const QString imagePath = resolveImagePath(hotel[3]);
             if (!imagePath.isEmpty()) {
-                image->setPixmap(QPixmap(imagePath).scaled(370, 175,
-                                                           Qt::KeepAspectRatioByExpanding,
-                                                           Qt::SmoothTransformation));
+                const QPixmap pixmap = QPixmap(imagePath).scaled(
+                    370, 175, Qt::KeepAspectRatioByExpanding,
+                    Qt::SmoothTransformation);
+                image->setIcon(QIcon(pixmap));
+                image->setIconSize(pixmap.size());
                 hasImg = true;
             }
         }
@@ -602,6 +604,9 @@ static void showHotelsGallery(QWidget *parent)
             " border-radius: 8px; font-weight: 600; }"
             "QPushButton:hover { background: #4F46E5; color: white; }");
         const QString hId = hotel[0];
+        QObject::connect(image, &QPushButton::clicked, &dialog, [parent, hId] {
+            showRoomsGalleryForHotel(parent, hId);
+        });
         QObject::connect(viewRoomsBtn, &QPushButton::clicked, &dialog, [parent, hId] {
             showRoomsGalleryForHotel(parent, hId);
         });
@@ -860,17 +865,19 @@ static bool chooseHotelForBooking(QWidget *parent, QString &selectedHotelId,
         QVBoxLayout *cardLayout = new QVBoxLayout(card);
         cardLayout->setContentsMargins(14, 14, 14, 14);
         cardLayout->setSpacing(8);
-        QLabel *image = new QLabel;
-        image->setAlignment(Qt::AlignCenter);
+        QPushButton *image = new QPushButton;
+        image->setCursor(Qt::PointingHandCursor);
         image->setFixedHeight(170);
         image->setStyleSheet("background: #E2E8F0; border-radius: 10px; color: #64748B; border: none;");
         bool hasImg = false;
         if (hotel.size() >= 4) {
             const QString imagePath = resolveImagePath(hotel[3]);
             if (!imagePath.isEmpty()) {
-                image->setPixmap(QPixmap(imagePath).scaled(370, 170,
-                                                           Qt::KeepAspectRatioByExpanding,
-                                                           Qt::SmoothTransformation));
+                const QPixmap pixmap = QPixmap(imagePath).scaled(
+                    370, 170, Qt::KeepAspectRatioByExpanding,
+                    Qt::SmoothTransformation);
+                image->setIcon(QIcon(pixmap));
+                image->setIconSize(pixmap.size());
                 hasImg = true;
             }
         }
@@ -909,6 +916,11 @@ static bool chooseHotelForBooking(QWidget *parent, QString &selectedHotelId,
         cardLayout->addWidget(selectButton);
 
         const QString hotelId = hotel[0];
+        QObject::connect(image, &QPushButton::clicked, &dialog,
+                         [&dialog, &selectedHotelId, hotelId] {
+            selectedHotelId = hotelId;
+            dialog.accept();
+        });
         QObject::connect(selectButton, &QPushButton::clicked, &dialog,
                          [&dialog, &selectedHotelId, hotelId] {
             selectedHotelId = hotelId;

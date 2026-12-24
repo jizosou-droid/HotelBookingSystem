@@ -1,4 +1,4 @@
-﻿#include "mainwindow.h"
+#include "mainwindow.h"
 
 #include <QAbstractItemView>
 #include <QApplication>
@@ -149,11 +149,11 @@ protected:
         painter.drawRoundedRect(rect().adjusted(0, 0, -1, -1), 14, 14);
 
         const int padX = 24;
-        painter.setPen(QColor("#B9E6FF"));
+        painter.setPen(QColor("#FFF1B8"));
         painter.setFont(QFont("Segoe UI", 12, QFont::Bold));
         painter.drawText(QRectF(padX, 16, width() - 280, 24),
                          Qt::AlignLeft | Qt::AlignVCenter,
-                         "Biá»ƒu Ä‘á»“ doanh thu 6 thÃ¡ng gáº§n Ä‘Ã¢y");
+                         "Biểu đồ doanh thu 6 tháng gần đây");
 
         // Legend aligned neatly on the right
         const int legendY = 21;
@@ -161,23 +161,23 @@ protected:
         painter.setPen(Qt::NoPen);
         painter.setBrush(QColor("#E2C271"));
         painter.drawRoundedRect(QRectF(width() - 240, legendY, 12, 12), 3, 3);
-        painter.setPen(QColor("#A8DFFF"));
+        painter.setPen(QColor("#F1D58A"));
         painter.drawText(QRectF(width() - 222, legendY - 3, 108, 18),
-                         Qt::AlignLeft | Qt::AlignVCenter, "Doanh thu phÃ²ng");
+                         Qt::AlignLeft | Qt::AlignVCenter, "Doanh thu phòng");
 
         painter.setPen(Qt::NoPen);
-        painter.setBrush(QColor("#B9E6FF"));
+        painter.setBrush(QColor("#FFF1B8"));
         painter.drawRoundedRect(QRectF(width() - 106, legendY, 12, 12), 3, 3);
-        painter.setPen(QColor("#A8DFFF"));
+        painter.setPen(QColor("#F1D58A"));
         painter.drawText(QRectF(width() - 88, legendY - 3, 68, 18),
-                         Qt::AlignLeft | Qt::AlignVCenter, "Dá»‹ch vá»¥");
+                         Qt::AlignLeft | Qt::AlignVCenter, "Dịch vụ");
 
         const QLocale vietnamese(QLocale::Vietnamese, QLocale::Vietnam);
         painter.setFont(QFont("Segoe UI", 9));
-        painter.setPen(QColor("#A8DFFF"));
+        painter.setPen(QColor("#CBBE98"));
         painter.drawText(QRectF(padX, 44, width() - padX * 2, 20),
                          Qt::AlignLeft | Qt::AlignVCenter,
-                         QString("Tá»•ng cá»™ng: %1 VND   â€¢   Tiá»n phÃ²ng: %2 VND   â€¢   Dá»‹ch vá»¥ hoÃ n thÃ nh: %3 VND")
+                         QString("Tổng cộng: %1 VND   •   Tiền phòng: %2 VND   •   Dịch vụ hoàn thành: %3 VND")
                              .arg(vietnamese.toString(qRound64(totalRevenue)),
                                   vietnamese.toString(qRound64(totalReceivable)),
                                   vietnamese.toString(qRound64(totalPaidService))));
@@ -209,16 +209,16 @@ protected:
                 gridPen.setStyle(Qt::DashLine);
             painter.setPen(gridPen);
             painter.drawLine(QPointF(plot.left(), y), QPointF(plot.right(), y));
-            painter.setPen(QColor("#A8DFFF"));
+            painter.setPen(QColor("#CBBE98"));
             painter.drawText(QRectF(12, y - 9, 96, 18), Qt::AlignRight | Qt::AlignVCenter,
                              vietnamese.toString(qRound64(axisMaximum * fraction)));
         }
 
         if (!hasData) {
-            painter.setPen(QColor("#A8DFFF"));
+            painter.setPen(QColor("#F1D58A"));
             painter.setFont(QFont("Segoe UI", 10, QFont::Medium));
             painter.drawText(plot, Qt::AlignCenter,
-                             "ChÆ°a cÃ³ doanh thu phÃ¡t sinh trong 6 thÃ¡ng gáº§n Ä‘Ã¢y");
+                             "Chưa có doanh thu phát sinh trong 6 tháng gần đây");
         }
 
         const int count = qMin(roomRevenue.size(), months.size());
@@ -249,7 +249,7 @@ protected:
             }
             const double totalHeight = roomHeight + serviceHeight;
             if (totalHeight > 0) {
-                painter.setPen(QColor("#B9E6FF"));
+                painter.setPen(QColor("#FFF1B8"));
                 painter.setFont(QFont("Segoe UI", 8, QFont::DemiBold));
                 painter.drawText(QRectF(plot.left() + i * slot,
                                         plot.bottom() - totalHeight - 22,
@@ -258,7 +258,7 @@ protected:
                                  vietnamese.toString(qRound64(roomValue + serviceValue)));
             }
             painter.setFont(QFont("Segoe UI", 9, QFont::Medium));
-            painter.setPen(QColor("#A8DFFF"));
+            painter.setPen(QColor("#F1D58A"));
             painter.drawText(QRectF(plot.left() + i * slot, plot.bottom() + 10,
                                     slot, 20), Qt::AlignHCenter | Qt::AlignTop, months[i]);
         }
@@ -297,9 +297,9 @@ static bool chooseVisibleCard(QWidget *parent, const QString &title,
     layout->setContentsMargins(22, 18, 22, 18);
     layout->setSpacing(12);
     QLabel *heading = new QLabel(title);
-    heading->setStyleSheet("font-size: 20px; font-weight: 800; color: #0F172A;");
+    heading->setStyleSheet("font-size: 20px; font-weight: 800; color: #A8DFFF;");
     QLabel *description = new QLabel(subtitle);
-    description->setStyleSheet("color: #64748B;");
+    description->setStyleSheet("color: #A8DFFF;");
     layout->addWidget(heading);
     layout->addWidget(description);
     QScrollArea *scroll = new QScrollArea;
@@ -318,7 +318,7 @@ static bool chooseVisibleCard(QWidget *parent, const QString &title,
         card->setMinimumHeight(58);
         card->setStyleSheet(
             "QPushButton { text-align: left; padding: 12px 16px;"
-            " background: #18150F; color: #B9E6FF; border: 1px solid #725826;"
+            " background: #18150F; color: #A8DFFF; border: 1px solid #725826;"
             " border-radius: 12px; font-size: 13px; font-weight: 600; }"
             "QPushButton:hover { background: #EEF2FF; color: #3730A3;"
             " border: 2px solid #4F46E5; }");
@@ -332,7 +332,7 @@ static bool chooseVisibleCard(QWidget *parent, const QString &title,
     bodyLayout->addStretch();
     scroll->setWidget(body);
     layout->addWidget(scroll, 1);
-    QPushButton *close = new QPushButton("ÄÃ³ng");
+    QPushButton *close = new QPushButton("Đóng");
     close->setObjectName("SecondaryBtn");
     QObject::connect(close, &QPushButton::clicked, &dialog, &QDialog::reject);
     layout->addWidget(close, 0, Qt::AlignRight);
@@ -419,11 +419,11 @@ struct AmenityMenuItem {
 static QList<AmenityMenuItem> defaultAmenityMenu()
 {
     return {
-        {"NÆ°á»›c lá»c",  "chai", "Äá»“ uá»‘ng",              "ðŸ’§", "#E0F2FE", "#0369A1", 10000, "images/nuoc_loc.png"},
-        {"NÆ°á»›c ngá»t", "lon",  "Äá»“ uá»‘ng",              "ðŸ¥¤", "#FCE7F3", "#BE185D", 15000, "images/nuoc_ngot.png"},
-        {"Bia",       "lon",  "Äá»“ uá»‘ng",              "ðŸº", "#FEF3C7", "#B45309", 35000, "images/bia.png"},
-        {"Snack",     "gÃ³i",  "Äá»“ Äƒn nháº¹ & Tiá»‡n Ã­ch", "ðŸ¿", "#FFEDD5", "#C2410C", 20000, "images/snack.png"},
-        {"KhÄƒn Æ°á»›t",  "cÃ¡i",  "Äá»“ Äƒn nháº¹ & Tiá»‡n Ã­ch", "ðŸ§»", "#E0E7FF", "#4338CA", 10000, "images/khan_uot.png"}
+        {"Nước lọc",  "chai", "Đồ uống",              "💧", "#E0F2FE", "#0369A1", 10000, "images/nuoc_loc.png"},
+        {"Nước ngọt", "lon",  "Đồ uống",              "🥤", "#FCE7F3", "#BE185D", 15000, "images/nuoc_ngot.png"},
+        {"Bia",       "lon",  "Đồ uống",              "🍺", "#FEF3C7", "#B45309", 35000, "images/bia.png"},
+        {"Snack",     "gói",  "Đồ ăn nhẹ & Tiện ích", "🍿", "#FFEDD5", "#C2410C", 20000, "images/snack.png"},
+        {"Khăn ướt",  "cái",  "Đồ ăn nhẹ & Tiện ích", "🧻", "#E0E7FF", "#4338CA", 10000, "images/khan_uot.png"}
     };
 }
 
@@ -507,7 +507,7 @@ static QuantityStepper createQuantityStepper(int initialValue, int minVal, int m
     s.minusBtn->setStyleSheet(
         "QPushButton { background: #1C1810; color: #A8DFFF; border: 1px solid #725826;"
         " border-radius: 8px; font-size: 16px; font-weight: 700; padding: 0; }"
-        "QPushButton:hover { background: #E2E8F0; color: #0F172A; }"
+        "QPushButton:hover { background: #E2E8F0; color: #A8DFFF; }"
         "QPushButton:pressed { background: #CBD5E1; }");
 
     s.input = new QLineEdit(QString::number(qBound(minVal, initialValue, maxVal)));
@@ -515,7 +515,7 @@ static QuantityStepper createQuantityStepper(int initialValue, int minVal, int m
     s.input->setAlignment(Qt::AlignCenter);
     s.input->setValidator(new QIntValidator(minVal, maxVal, s.input));
     s.input->setStyleSheet(
-        "QLineEdit { background: #1C1810; color: #CFEFFF; border: 1px solid #725826;"
+        "QLineEdit { background: #1C1810; color: #F4E7C1; border: 1px solid #725826;"
         " border-radius: 8px; font-size: 13px; font-weight: 700; padding: 0 4px; }"
         "QLineEdit:focus { border: 2px solid #4F46E5; }");
 
@@ -523,7 +523,7 @@ static QuantityStepper createQuantityStepper(int initialValue, int minVal, int m
     s.plusBtn->setFixedSize(32, 32);
     s.plusBtn->setCursor(Qt::PointingHandCursor);
     s.plusBtn->setStyleSheet(
-        "QPushButton { background: #4F46E5; color: white; border: none;"
+        "QPushButton { background: #4F46E5; color: #A8DFFF; border: none;"
         " border-radius: 8px; font-size: 16px; font-weight: 700; padding: 0; }"
         "QPushButton:hover { background: #4338CA; }"
         "QPushButton:pressed { background: #3730A3; }");
@@ -575,12 +575,12 @@ static QString chooseAndStoreImage(QWidget *parent, const QString &title,
                                    const QString &prefix)
 {
     const QString source = QFileDialog::getOpenFileName(
-        parent, title, {}, "áº¢nh (*.png *.jpg *.jpeg *.bmp *.webp)");
+        parent, title, {}, "Ảnh (*.png *.jpg *.jpeg *.bmp *.webp)");
     if (source.isEmpty())
         return {};
     QImageReader reader(source);
     if (!reader.canRead()) {
-        QMessageBox::warning(parent, "Lá»—i áº£nh", "Tá»‡p khÃ´ng pháº£i áº£nh há»£p lá»‡.");
+        QMessageBox::warning(parent, "Lỗi ảnh", "Tệp không phải ảnh hợp lệ.");
         return {};
     }
 
@@ -591,7 +591,7 @@ static QString chooseAndStoreImage(QWidget *parent, const QString &title,
                               + safePrefix + "." + ext;
     QFile::remove(destination);
     if (!QFile::copy(source, destination)) {
-        QMessageBox::warning(parent, "Lá»—i áº£nh", "KhÃ´ng thá»ƒ lÆ°u áº£nh vÃ o thÆ° má»¥c á»©ng dá»¥ng.");
+        QMessageBox::warning(parent, "Lỗi ảnh", "Không thể lưu ảnh vào thư mục ứng dụng.");
         return {};
     }
     return "images/" + safePrefix + "." + ext;
@@ -601,12 +601,12 @@ static void showHotelsGallery(QWidget *parent)
 {
     const QList<QStringList> hotels = readPipeFile("hotels.txt");
     if (hotels.isEmpty()) {
-        QMessageBox::information(parent, "KhÃ¡ch sáº¡n", "ChÆ°a cÃ³ khÃ¡ch sáº¡n.");
+        QMessageBox::information(parent, "Khách sạn", "Chưa có khách sạn.");
         return;
     }
 
     QDialog dialog(parent);
-    dialog.setWindowTitle("Danh sÃ¡ch khÃ¡ch sáº¡n");
+    dialog.setWindowTitle("Danh sách khách sạn");
     dialog.resize(900, 660);
     dialog.setStyleSheet("QDialog { background: #15120C; }");
     QVBoxLayout *dialogLayout = new QVBoxLayout(&dialog);
@@ -615,16 +615,16 @@ static void showHotelsGallery(QWidget *parent)
 
     QHBoxLayout *header = new QHBoxLayout;
     QVBoxLayout *titleCol = new QVBoxLayout;
-    QLabel *title = new QLabel("KhÃ¡m phÃ¡ khÃ¡ch sáº¡n");
-    title->setStyleSheet("font-size: 20px; font-weight: 700; color: #0F172A;");
-    QLabel *subtitle = new QLabel(QString("Hiá»ƒn thá»‹ táº¥t cáº£ %1 khÃ¡ch sáº¡n trong há»‡ thá»‘ng").arg(hotels.size()));
-    subtitle->setStyleSheet("color: #64748B; font-size: 13px;");
+    QLabel *title = new QLabel("Khám phá khách sạn");
+    title->setStyleSheet("font-size: 20px; font-weight: 700; color: #A8DFFF;");
+    QLabel *subtitle = new QLabel(QString("Hiển thị tất cả %1 khách sạn trong hệ thống").arg(hotels.size()));
+    subtitle->setStyleSheet("color: #A8DFFF; font-size: 13px;");
     titleCol->addWidget(title);
     titleCol->addWidget(subtitle);
     header->addLayout(titleCol);
     header->addStretch();
     QLineEdit *filterEdit = new QLineEdit;
-    filterEdit->setPlaceholderText("TÃ¬m theo tÃªn hoáº·c Ä‘á»‹a chá»‰...");
+    filterEdit->setPlaceholderText("Tìm theo tên hoặc địa chỉ...");
     filterEdit->setFixedWidth(260);
     header->addWidget(filterEdit);
     dialogLayout->addLayout(header);
@@ -656,7 +656,7 @@ static void showHotelsGallery(QWidget *parent)
         QPushButton *image = new QPushButton;
         image->setCursor(Qt::PointingHandCursor);
         image->setFixedHeight(175);
-        image->setStyleSheet("background: #E2E8F0; border-radius: 10px; color: #64748B; border: none;");
+        image->setStyleSheet("background: #E2E8F0; border-radius: 10px; color: #A8DFFF; border: none;");
         bool hasImg = false;
         if (hotel.size() >= 4) {
             const QString imagePath = resolveImagePath(hotel[3]);
@@ -670,9 +670,9 @@ static void showHotelsGallery(QWidget *parent)
             }
         }
         if (!hasImg) {
-            image->setText("Chá»n khÃ¡ch sáº¡n Ä‘á»ƒ xem phÃ²ng");
+            image->setText("Chọn khách sạn để xem phòng");
             image->setStyleSheet(
-                "background: #18150F; color: #B9E6FF; border: 1px dashed #C89B45;"
+                "background: #18150F; color: #A8DFFF; border: 1px dashed #C89B45;"
                 " border-radius: 10px; font-size: 13px; font-weight: 700;");
         }
 
@@ -681,21 +681,21 @@ static void showHotelsGallery(QWidget *parent)
         codePill->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
         QLabel *name = new QLabel(hotel[1]);
         name->setWordWrap(true);
-        name->setStyleSheet("font-weight: 700; font-size: 15px; color: #0F172A; border: none;");
+        name->setStyleSheet("font-weight: 700; font-size: 15px; color: #A8DFFF; border: none;");
         nameRow->addWidget(codePill);
         nameRow->addWidget(name, 1);
 
-        QLabel *address = new QLabel("ðŸ“ " + hotel[2]);
+        QLabel *address = new QLabel("📍 " + hotel[2]);
         address->setWordWrap(true);
-        address->setStyleSheet("color: #64748B; font-size: 13px; border: none;");
+        address->setStyleSheet("color: #A8DFFF; font-size: 13px; border: none;");
 
-        QPushButton *viewRoomsBtn = new QPushButton("Xem danh sÃ¡ch phÃ²ng");
+        QPushButton *viewRoomsBtn = new QPushButton("Xem danh sách phòng");
         viewRoomsBtn->setCursor(Qt::PointingHandCursor);
         viewRoomsBtn->setMinimumHeight(36);
         viewRoomsBtn->setStyleSheet(
             "QPushButton { background: #EEF2FF; color: #4338CA; border: none;"
             " border-radius: 8px; font-weight: 600; }"
-            "QPushButton:hover { background: #4F46E5; color: white; }");
+            "QPushButton:hover { background: #4F46E5; color: #A8DFFF; }");
         const QString hId = hotel[0];
         QObject::connect(image, &QPushButton::clicked, &dialog, [parent, hId] {
             showRoomsGalleryForHotel(parent, hId);
@@ -714,7 +714,7 @@ static void showHotelsGallery(QWidget *parent)
         ++shown;
     }
     if (shown == 0) {
-        QMessageBox::information(parent, "KhÃ¡ch sáº¡n", "KhÃ´ng cÃ³ dá»¯ liá»‡u khÃ¡ch sáº¡n há»£p lá»‡.");
+        QMessageBox::information(parent, "Khách sạn", "Không có dữ liệu khách sạn hợp lệ.");
         return;
     }
     QObject::connect(filterEdit, &QLineEdit::textChanged, &dialog, [cards](const QString &text) {
@@ -725,7 +725,7 @@ static void showHotelsGallery(QWidget *parent)
     });
     scroll->setWidget(gallery);
     dialogLayout->addWidget(scroll, 1);
-    QPushButton *closeButton = new QPushButton("ÄÃ³ng");
+    QPushButton *closeButton = new QPushButton("Đóng");
     closeButton->setMinimumWidth(100);
     dialogLayout->addWidget(closeButton, 0, Qt::AlignRight);
     QObject::connect(closeButton, &QPushButton::clicked, &dialog, &QDialog::accept);
@@ -747,22 +747,22 @@ static void showRoomsGalleryForHotel(QWidget *parent, const QString &hotelId)
         if (room.size() >= 5 && room[1] == hotelId)
             rooms.append(room);
     if (rooms.isEmpty()) {
-        QMessageBox::information(parent, "PhÃ²ng khÃ¡ch sáº¡n",
-                                 "KhÃ¡ch sáº¡n nÃ y hiá»‡n chÆ°a cÃ³ phÃ²ng.");
+        QMessageBox::information(parent, "Phòng khách sạn",
+                                 "Khách sạn này hiện chưa có phòng.");
         return;
     }
 
     QDialog dialog(parent);
-    dialog.setWindowTitle("PhÃ²ng - " + hotelName);
+    dialog.setWindowTitle("Phòng - " + hotelName);
     dialog.resize(900, 660);
     dialog.setStyleSheet("QDialog { background: #15120C; }");
     QVBoxLayout *layout = new QVBoxLayout(&dialog);
     layout->setContentsMargins(24, 20, 24, 20);
     layout->setSpacing(14);
-    QLabel *title = new QLabel("PhÃ²ng táº¡i " + hotelName);
-    title->setStyleSheet("font-size: 20px; font-weight: 700; color: #0F172A;");
-    QLabel *subtitle = new QLabel(QString("Tá»•ng cá»™ng %1 phÃ²ng").arg(rooms.size()));
-    subtitle->setStyleSheet("color: #64748B; font-size: 13px;");
+    QLabel *title = new QLabel("Phòng tại " + hotelName);
+    title->setStyleSheet("font-size: 20px; font-weight: 700; color: #A8DFFF;");
+    QLabel *subtitle = new QLabel(QString("Tổng cộng %1 phòng").arg(rooms.size()));
+    subtitle->setStyleSheet("color: #A8DFFF; font-size: 13px;");
     layout->addWidget(title);
     layout->addWidget(subtitle);
 
@@ -787,7 +787,7 @@ static void showRoomsGalleryForHotel(QWidget *parent, const QString &hotelId)
         QLabel *image = new QLabel;
         image->setAlignment(Qt::AlignCenter);
         image->setFixedHeight(165);
-        image->setStyleSheet("background: #E2E8F0; border-radius: 10px; color: #64748B; border: none;");
+        image->setStyleSheet("background: #E2E8F0; border-radius: 10px; color: #A8DFFF; border: none;");
         bool hasImg = false;
         if (room.size() >= 6) {
             const QString imagePath = resolveImagePath(room[5]);
@@ -799,25 +799,25 @@ static void showRoomsGalleryForHotel(QWidget *parent, const QString &hotelId)
             }
         }
         if (!hasImg) {
-            image->setText("Chá»n phÃ²ng");
+            image->setText("Chọn phòng");
             image->setStyleSheet(
                 "background: #F1F5F9; color: #4F46E5; border: 1px dashed #A5B4FC;"
                 " border-radius: 10px; font-size: 13px; font-weight: 700;");
         }
 
         QHBoxLayout *topRow = new QHBoxLayout;
-        QLabel *info = new QLabel(QString("PhÃ²ng %1").arg(room[0]));
-        info->setStyleSheet("font-weight: 700; font-size: 16px; color: #0F172A; border: none;");
-        QLabel *status = makePillBadge(room[4] == "1" ? "CÃ²n trá»‘ng" : "ÄÃ£ Ä‘áº·t",
+        QLabel *info = new QLabel(QString("Phòng %1").arg(room[0]));
+        info->setStyleSheet("font-weight: 700; font-size: 16px; color: #A8DFFF; border: none;");
+        QLabel *status = makePillBadge(room[4] == "1" ? "Còn trống" : "Đã đặt",
                                        room[4] == "1" ? "#DCFCE7" : "#FEE2E2",
                                        room[4] == "1" ? "#15803D" : "#B91C1C");
         topRow->addWidget(info);
         topRow->addStretch();
         topRow->addWidget(status);
 
-        QLabel *typeLabel = new QLabel("Loáº¡i phÃ²ng: " + room[2]);
-        typeLabel->setStyleSheet("color: #475569; font-size: 13px; border: none;");
-        QLabel *price = new QLabel(formatMoney(room[3]) + " VND / Ä‘Ãªm");
+        QLabel *typeLabel = new QLabel("Loại phòng: " + room[2]);
+        typeLabel->setStyleSheet("color: #A8DFFF; font-size: 13px; border: none;");
+        QLabel *price = new QLabel(formatMoney(room[3]) + " VND / đêm");
         price->setStyleSheet("color: #4F46E5; font-size: 15px; font-weight: 700; border: none;");
 
         cardLayout->addWidget(image);
@@ -828,7 +828,7 @@ static void showRoomsGalleryForHotel(QWidget *parent, const QString &hotelId)
     }
     scroll->setWidget(gallery);
     layout->addWidget(scroll, 1);
-    QPushButton *closeButton = new QPushButton("ÄÃ³ng");
+    QPushButton *closeButton = new QPushButton("Đóng");
     closeButton->setMinimumWidth(100);
     layout->addWidget(closeButton, 0, Qt::AlignRight);
     QObject::connect(closeButton, &QPushButton::clicked, &dialog, &QDialog::accept);
@@ -839,19 +839,19 @@ static void chooseHotelForRooms(QWidget *parent)
 {
     const QList<QStringList> hotels = readPipeFile("hotels.txt");
     if (hotels.isEmpty()) {
-        QMessageBox::information(parent, "KhÃ¡ch sáº¡n", "ChÆ°a cÃ³ khÃ¡ch sáº¡n.");
+        QMessageBox::information(parent, "Khách sạn", "Chưa có khách sạn.");
         return;
     }
 
     QDialog dialog(parent);
-    dialog.setWindowTitle("Chá»n khÃ¡ch sáº¡n Ä‘á»ƒ xem phÃ²ng");
+    dialog.setWindowTitle("Chọn khách sạn để xem phòng");
     dialog.resize(840, 600);
     dialog.setStyleSheet("QDialog { background: #F1F5F9; }");
     QVBoxLayout *layout = new QVBoxLayout(&dialog);
     layout->setContentsMargins(24, 20, 24, 20);
     layout->setSpacing(14);
-    QLabel *title = new QLabel("Chá»n khÃ¡ch sáº¡n Ä‘á»ƒ xem phÃ²ng");
-    title->setStyleSheet("font-size: 20px; font-weight: 700; color: #0F172A;");
+    QLabel *title = new QLabel("Chọn khách sạn để xem phòng");
+    title->setStyleSheet("font-size: 20px; font-weight: 700; color: #A8DFFF;");
     layout->addWidget(title);
     QScrollArea *scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
@@ -878,11 +878,11 @@ static void chooseHotelForRooms(QWidget *parent)
         pill->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
         QLabel *name = new QLabel(hotel[1]);
         name->setWordWrap(true);
-        name->setStyleSheet("font-size: 16px; font-weight: 700; color: #0F172A; border: none;");
-        QLabel *addr = new QLabel("ðŸ“ " + hotel[2]);
+        name->setStyleSheet("font-size: 16px; font-weight: 700; color: #A8DFFF; border: none;");
+        QLabel *addr = new QLabel("📍 " + hotel[2]);
         addr->setWordWrap(true);
-        addr->setStyleSheet("color: #64748B; font-size: 13px; border: none;");
-        QPushButton *button = new QPushButton("Xem phÃ²ng â†’");
+        addr->setStyleSheet("color: #A8DFFF; font-size: 13px; border: none;");
+        QPushButton *button = new QPushButton("Xem phòng →");
         button->setCursor(Qt::PointingHandCursor);
         button->setMinimumHeight(38);
         const QString hotelId = hotel[0];
@@ -900,7 +900,7 @@ static void chooseHotelForRooms(QWidget *parent)
     }
     scroll->setWidget(list);
     layout->addWidget(scroll, 1);
-    QPushButton *closeButton = new QPushButton("ÄÃ³ng");
+    QPushButton *closeButton = new QPushButton("Đóng");
     closeButton->setMinimumWidth(100);
     layout->addWidget(closeButton, 0, Qt::AlignRight);
     QObject::connect(closeButton, &QPushButton::clicked, &dialog, &QDialog::reject);
@@ -908,25 +908,25 @@ static void chooseHotelForRooms(QWidget *parent)
 }
 
 static bool chooseHotelForBooking(QWidget *parent, QString &selectedHotelId,
-                                   const QString &dialogTitleText = "Chá»n khÃ¡ch sáº¡n Ä‘á»ƒ Ä‘áº·t phÃ²ng")
+                                   const QString &dialogTitleText = "Chọn khách sạn để đặt phòng")
 {
     const QList<QStringList> hotels = readPipeFile("hotels.txt");
     if (hotels.isEmpty()) {
-        QMessageBox::information(parent, "Äáº·t phÃ²ng", "ChÆ°a cÃ³ khÃ¡ch sáº¡n.");
+        QMessageBox::information(parent, "Đặt phòng", "Chưa có khách sạn.");
         return false;
     }
 
     QDialog dialog(parent);
-    dialog.setWindowTitle("Chá»n khÃ¡ch sáº¡n");
+    dialog.setWindowTitle("Chọn khách sạn");
     dialog.resize(900, 660);
     dialog.setStyleSheet("QDialog { background: #F1F5F9; }");
     QVBoxLayout *layout = new QVBoxLayout(&dialog);
     layout->setContentsMargins(24, 20, 24, 20);
     layout->setSpacing(14);
     QLabel *title = new QLabel(dialogTitleText);
-    title->setStyleSheet("font-size: 20px; font-weight: 700; color: #0F172A;");
-    QLabel *sub = new QLabel("Táº¥t cáº£ khÃ¡ch sáº¡n Ä‘á»u hiá»ƒn thá»‹ bÃªn dÆ°á»›i Ä‘á»ƒ báº¡n dá»… chá»n.");
-    sub->setStyleSheet("color: #64748B; font-size: 13px;");
+    title->setStyleSheet("font-size: 20px; font-weight: 700; color: #A8DFFF;");
+    QLabel *sub = new QLabel("Tất cả khách sạn đều hiển thị bên dưới để bạn dễ chọn.");
+    sub->setStyleSheet("color: #A8DFFF; font-size: 13px;");
     layout->addWidget(title);
     layout->addWidget(sub);
 
@@ -961,7 +961,7 @@ static bool chooseHotelForBooking(QWidget *parent, QString &selectedHotelId,
         QPushButton *image = new QPushButton;
         image->setCursor(Qt::PointingHandCursor);
         image->setFixedHeight(170);
-        image->setStyleSheet("background: #E2E8F0; border-radius: 10px; color: #64748B; border: none;");
+        image->setStyleSheet("background: #E2E8F0; border-radius: 10px; color: #A8DFFF; border: none;");
         bool hasImg = false;
         if (hotel.size() >= 4) {
             const QString imagePath = resolveImagePath(hotel[3]);
@@ -975,7 +975,7 @@ static bool chooseHotelForBooking(QWidget *parent, QString &selectedHotelId,
             }
         }
         if (!hasImg) {
-            image->setText("Xem phÃ²ng / Chá»n phÃ²ng");
+            image->setText("Xem phòng / Chọn phòng");
             image->setStyleSheet(
                 "background: #F1F5F9; color: #4F46E5; border: 1px dashed #A5B4FC;"
                 " border-radius: 10px; font-size: 13px; font-weight: 700;");
@@ -984,7 +984,7 @@ static bool chooseHotelForBooking(QWidget *parent, QString &selectedHotelId,
         QHBoxLayout *nameRow = new QHBoxLayout;
         QLabel *codePill = makePillBadge(hotel[0], "#EEF2FF", "#4338CA");
         QLabel *freePill = makePillBadge(
-            freeRooms > 0 ? QString("%1 phÃ²ng trá»‘ng").arg(freeRooms) : "Háº¿t phÃ²ng",
+            freeRooms > 0 ? QString("%1 phòng trống").arg(freeRooms) : "Hết phòng",
             freeRooms > 0 ? "#DCFCE7" : "#FEE2E2",
             freeRooms > 0 ? "#15803D" : "#B91C1C");
         nameRow->addWidget(codePill);
@@ -993,11 +993,11 @@ static bool chooseHotelForBooking(QWidget *parent, QString &selectedHotelId,
 
         QLabel *name = new QLabel(hotel[1]);
         name->setWordWrap(true);
-        name->setStyleSheet("font-weight: 700; font-size: 16px; color: #0F172A; border: none;");
-        QLabel *address = new QLabel("ðŸ“ " + hotel[2]);
+        name->setStyleSheet("font-weight: 700; font-size: 16px; color: #A8DFFF; border: none;");
+        QLabel *address = new QLabel("📍 " + hotel[2]);
         address->setWordWrap(true);
-        address->setStyleSheet("color: #64748B; font-size: 13px; border: none;");
-        QPushButton *selectButton = new QPushButton("Chá»n khÃ¡ch sáº¡n nÃ y");
+        address->setStyleSheet("color: #A8DFFF; font-size: 13px; border: none;");
+        QPushButton *selectButton = new QPushButton("Chọn khách sạn này");
         selectButton->setCursor(Qt::PointingHandCursor);
         selectButton->setMinimumHeight(38);
 
@@ -1026,7 +1026,7 @@ static bool chooseHotelForBooking(QWidget *parent, QString &selectedHotelId,
         return false;
     scroll->setWidget(gallery);
     layout->addWidget(scroll, 1);
-    QPushButton *closeButton = new QPushButton("ÄÃ³ng");
+    QPushButton *closeButton = new QPushButton("Đóng");
     closeButton->setMinimumWidth(100);
     layout->addWidget(closeButton, 0, Qt::AlignRight);
     QObject::connect(closeButton, &QPushButton::clicked, &dialog, &QDialog::reject);
@@ -1062,16 +1062,16 @@ static bool chooseHotelForBooking(QWidget *parent, QString &selectedHotelId,
         types.append(room[2]);
     }
     if (types.isEmpty()) {
-        QMessageBox::information(parent, "Äáº·t phÃ²ng",
-                                 "KhÃ¡ch sáº¡n hiá»‡n khÃ´ng cÃ²n loáº¡i phÃ²ng trá»‘ng.");
+        QMessageBox::information(parent, "Đặt phòng",
+                                 "Khách sạn hiện không còn loại phòng trống.");
         return false;
     }
 
     QDialog dialog(parent);
-    dialog.setWindowTitle("Chá»n loáº¡i phÃ²ng");
+    dialog.setWindowTitle("Chọn loại phòng");
     dialog.resize(820, 620);
     QVBoxLayout *layout = new QVBoxLayout(&dialog);
-    QLabel *title = new QLabel("Chá»n loáº¡i phÃ²ng");
+    QLabel *title = new QLabel("Chọn loại phòng");
     QFont titleFont = title->font();
     titleFont.setPointSize(18);
     titleFont.setBold(true);
@@ -1115,7 +1115,7 @@ static bool chooseHotelForBooking(QWidget *parent, QString &selectedHotelId,
 
         QPushButton *card = new QPushButton;
         card->setMinimumHeight(260);
-        card->setStyleSheet("text-align: left; padding: 10px; background: #18150F; color: #CFEFFF;");
+        card->setStyleSheet("text-align: left; padding: 10px; background: #18150F; color: #F4E7C1;");
         QVBoxLayout *cardLayout = new QVBoxLayout(card);
         cardLayout->setContentsMargins(10, 10, 10, 10);
         QLabel *image = new QLabel(card);
@@ -1132,7 +1132,7 @@ static bool chooseHotelForBooking(QWidget *parent, QString &selectedHotelId,
         QLabel *name = new QLabel(type);
         name->setStyleSheet("font-weight: bold;");
         QLabel *details = new QLabel(formatMoney(QString::number(lowestPrice, 'f', 0))
-                                     + " VND/Ä‘Ãªm\nCÃ²n " + QString::number(available) + " phÃ²ng");
+                                     + " VND/đêm\nCòn " + QString::number(available) + " phòng");
         cardLayout->addWidget(image);
         cardLayout->addWidget(name);
         cardLayout->addWidget(details);
@@ -1152,7 +1152,7 @@ static bool chooseHotelForBooking(QWidget *parent, QString &selectedHotelId,
         return false;
     scroll->setWidget(gallery);
     layout->addWidget(scroll);
-    QPushButton *closeButton = new QPushButton("ÄÃ³ng");
+    QPushButton *closeButton = new QPushButton("Đóng");
     layout->addWidget(closeButton, 0, Qt::AlignRight);
     QObject::connect(closeButton, &QPushButton::clicked, &dialog, &QDialog::reject);
     return dialog.exec() == QDialog::Accepted && !selectedType.isEmpty();
@@ -1176,13 +1176,13 @@ static bool chooseRoomsAndDetailsForBooking(QWidget *parent, const QString &hote
         if (room.size() >= 5 && room[1] == hotelId && room[4] == "1")
             availableRooms.append(room);
     if (availableRooms.isEmpty()) {
-        QMessageBox::information(parent, "Äáº·t phÃ²ng",
-                                 "KhÃ¡ch sáº¡n hiá»‡n khÃ´ng cÃ²n phÃ²ng trá»‘ng.");
+        QMessageBox::information(parent, "Đặt phòng",
+                                 "Khách sạn hiện không còn phòng trống.");
         return false;
     }
 
     QDialog dialog(parent);
-    dialog.setWindowTitle("Chá»n phÃ²ng & ThÃ´ng tin Ä‘áº·t phÃ²ng");
+    dialog.setWindowTitle("Chọn phòng & Thông tin đặt phòng");
     dialog.resize(980, 720);
     dialog.setStyleSheet("QDialog { background: #F1F5F9; }");
     QVBoxLayout *layout = new QVBoxLayout(&dialog);
@@ -1192,20 +1192,20 @@ static bool chooseRoomsAndDetailsForBooking(QWidget *parent, const QString &hote
     // Header bar
     QHBoxLayout *header = new QHBoxLayout;
     QVBoxLayout *titleCol = new QVBoxLayout;
-    QLabel *title = new QLabel("Chá»n phÃ²ng táº¡i " + hotelName);
-    title->setStyleSheet("font-size: 20px; font-weight: 700; color: #0F172A;");
-    QLabel *sub = new QLabel(QString("Hiá»ƒn thá»‹ táº¥t cáº£ %1 phÃ²ng cÃ²n trá»‘ng â€” cÃ³ thá»ƒ chá»n NHIá»€U phÃ²ng cÃ¹ng lÃºc.")
+    QLabel *title = new QLabel("Chọn phòng tại " + hotelName);
+    title->setStyleSheet("font-size: 20px; font-weight: 700; color: #A8DFFF;");
+    QLabel *sub = new QLabel(QString("Hiển thị tất cả %1 phòng còn trống — có thể chọn NHIỀU phòng cùng lúc.")
                                  .arg(availableRooms.size()));
-    sub->setStyleSheet("color: #64748B; font-size: 13px;");
+    sub->setStyleSheet("color: #A8DFFF; font-size: 13px;");
     titleCol->addWidget(title);
     titleCol->addWidget(sub);
     header->addLayout(titleCol);
     header->addStretch();
 
-    QPushButton *selectAllBtn = new QPushButton("Chá»n táº¥t cáº£");
-    QPushButton *clearAllBtn = new QPushButton("Bá» chá»n");
+    QPushButton *selectAllBtn = new QPushButton("Chọn tất cả");
+    QPushButton *clearAllBtn = new QPushButton("Bỏ chọn");
     const QString outlineStyle =
-        "QPushButton { background: #18150F; color: #B9E6FF; border: 1px solid #725826;"
+        "QPushButton { background: #18150F; color: #A8DFFF; border: 1px solid #725826;"
         " border-radius: 8px; padding: 7px 14px; font-weight: 600; }"
         "QPushButton:hover { background: #C89B45; color: #171208; border-color: #E2C271; }";
     selectAllBtn->setStyleSheet(outlineStyle);
@@ -1230,7 +1230,7 @@ static bool chooseRoomsAndDetailsForBooking(QWidget *parent, const QString &hote
     QList<QCheckBox *> roomChecks;
     QList<QFrame *> roomCards;
     QLabel *summaryLabel = new QLabel;
-    summaryLabel->setStyleSheet("font-size: 14px; font-weight: 700; color: #0F172A;");
+    summaryLabel->setStyleSheet("font-size: 14px; font-weight: 700; color: #A8DFFF;");
     QLabel *totalLabel = new QLabel;
     totalLabel->setStyleSheet("font-size: 17px; font-weight: 700; color: #4F46E5;");
 
@@ -1249,7 +1249,7 @@ static bool chooseRoomsAndDetailsForBooking(QWidget *parent, const QString &hote
                 perNight += availableRooms[i][3].toDouble();
             }
         }
-        summaryLabel->setText(QString("ÄÃ£ chá»n: %1 phÃ²ng  â€¢  %2 Ä‘Ãªm").arg(count).arg(nights));
+        summaryLabel->setText(QString("Đã chọn: %1 phòng  •  %2 đêm").arg(count).arg(nights));
         totalLabel->setText(formatMoney(QString::number(perNight * nights, 'f', 0)) + " VND");
     };
 
@@ -1267,7 +1267,7 @@ static bool chooseRoomsAndDetailsForBooking(QWidget *parent, const QString &hote
         QLabel *image = new QLabel;
         image->setAlignment(Qt::AlignCenter);
         image->setFixedHeight(145);
-        image->setStyleSheet("background: #E2E8F0; border-radius: 10px; color: #64748B; border: none;");
+        image->setStyleSheet("background: #E2E8F0; border-radius: 10px; color: #A8DFFF; border: none;");
         bool hasImg = false;
         if (room.size() >= 6) {
             const QString resolved = resolveImagePath(room[5]);
@@ -1279,38 +1279,38 @@ static bool chooseRoomsAndDetailsForBooking(QWidget *parent, const QString &hote
             }
         }
         if (!hasImg) {
-            image->setText("Chá»n phÃ²ng");
+            image->setText("Chọn phòng");
             image->setStyleSheet(
                 "background: #F1F5F9; color: #4F46E5; border: 1px dashed #A5B4FC;"
                 " border-radius: 10px; font-size: 13px; font-weight: 700;");
         }
 
         QHBoxLayout *topRow = new QHBoxLayout;
-        QCheckBox *check = new QCheckBox("PhÃ²ng " + room[0]);
+        QCheckBox *check = new QCheckBox("Phòng " + room[0]);
         check->setCursor(Qt::PointingHandCursor);
-        check->setStyleSheet("QCheckBox { font-size: 15px; font-weight: 700; color: #0F172A; background: transparent; spacing: 8px; }");
-        QLabel *statusPill = makePillBadge("Trá»‘ng", "#DCFCE7", "#15803D");
+        check->setStyleSheet("QCheckBox { font-size: 15px; font-weight: 700; color: #A8DFFF; background: transparent; spacing: 8px; }");
+        QLabel *statusPill = makePillBadge("Trống", "#DCFCE7", "#15803D");
         topRow->addWidget(check);
         topRow->addStretch();
         topRow->addWidget(statusPill);
 
-        QLabel *typeLabel = new QLabel("Loáº¡i: " + room[2]);
-        typeLabel->setStyleSheet("color: #475569; font-size: 13px; border: none; background: transparent;");
-        QLabel *priceLabel = new QLabel(formatMoney(room[3]) + " VND / Ä‘Ãªm");
+        QLabel *typeLabel = new QLabel("Loại: " + room[2]);
+        typeLabel->setStyleSheet("color: #A8DFFF; font-size: 13px; border: none; background: transparent;");
+        QLabel *priceLabel = new QLabel(formatMoney(room[3]) + " VND / đêm");
         priceLabel->setStyleSheet("color: #4F46E5; font-size: 15px; font-weight: 700; border: none; background: transparent;");
 
-        QPushButton *toggleBtn = new QPushButton("Chá»n phÃ²ng nÃ y");
+        QPushButton *toggleBtn = new QPushButton("Chọn phòng này");
         toggleBtn->setCursor(Qt::PointingHandCursor);
         toggleBtn->setMinimumHeight(34);
         toggleBtn->setStyleSheet(
-            "QPushButton { background: #18150F; color: #B9E6FF; border: 1px solid #725826; border-radius: 8px; font-weight: 600; }"
+            "QPushButton { background: #18150F; color: #A8DFFF; border: 1px solid #725826; border-radius: 8px; font-weight: 600; }"
             "QPushButton:hover { background: #C89B45; color: #171208; }");
 
         QObject::connect(check, &QCheckBox::toggled, &dialog, [toggleBtn, updateSummary](bool checked) {
-            toggleBtn->setText(checked ? "âœ“ ÄÃ£ chá»n" : "Chá»n phÃ²ng nÃ y");
+            toggleBtn->setText(checked ? "✓ Đã chọn" : "Chọn phòng này");
             toggleBtn->setStyleSheet(checked
-                ? "QPushButton { background: #4F46E5; color: white; border: none; border-radius: 8px; font-weight: 600; }"
-                : "QPushButton { background: #F1F5F9; color: #334155; border: none; border-radius: 8px; font-weight: 600; }"
+                ? "QPushButton { background: #4F46E5; color: #A8DFFF; border: none; border-radius: 8px; font-weight: 600; }"
+                : "QPushButton { background: #F1F5F9; color: #A8DFFF; border: none; border-radius: 8px; font-weight: 600; }"
                   "QPushButton:hover { background: #E0E7FF; color: #4338CA; }");
             updateSummary();
         });
@@ -1336,23 +1336,23 @@ static bool chooseRoomsAndDetailsForBooking(QWidget *parent, const QString &hote
     dl->setContentsMargins(18, 14, 18, 14);
     dl->setSpacing(20);
 
-    QLabel *nightsLbl = new QLabel("Sá»‘ Ä‘Ãªm:");
-    nightsLbl->setStyleSheet("font-weight: 600; color: #334155; border: none;");
-    QLabel *dateLbl = new QLabel("NgÃ y nháº­n phÃ²ng:");
-    dateLbl->setStyleSheet("font-weight: 600; color: #334155; border: none;");
+    QLabel *nightsLbl = new QLabel("Số đêm:");
+    nightsLbl->setStyleSheet("font-weight: 600; color: #A8DFFF; border: none;");
+    QLabel *dateLbl = new QLabel("Ngày nhận phòng:");
+    dateLbl->setStyleSheet("font-weight: 600; color: #A8DFFF; border: none;");
     QDateEdit *dateEdit = new QDateEdit(QDate::currentDate().addDays(1));
     dateEdit->setDisplayFormat("dd/MM/yyyy");
     dateEdit->setMinimumDate(QDate::currentDate().addDays(1));
     dateEdit->setCalendarPopup(true);
     dateEdit->setMinimumHeight(34);
-    dateEdit->setStyleSheet("QDateEdit { background: #1C1810; color: #CFEFFF; border: 1px solid #725826; border-radius: 8px; padding: 4px 10px; font-weight: 600; }");
+    dateEdit->setStyleSheet("QDateEdit { background: #1C1810; color: #F4E7C1; border: 1px solid #725826; border-radius: 8px; padding: 4px 10px; font-weight: 600; }");
 
-    QLabel *timeLbl = new QLabel("Giá» nháº­n dá»± kiáº¿n:");
-    timeLbl->setStyleSheet("font-weight: 600; color: #334155; border: none;");
+    QLabel *timeLbl = new QLabel("Giờ nhận dự kiến:");
+    timeLbl->setStyleSheet("font-weight: 600; color: #A8DFFF; border: none;");
     QTimeEdit *timeEdit = new QTimeEdit(QTime(14, 0));
     timeEdit->setDisplayFormat("HH:mm");
     timeEdit->setMinimumHeight(34);
-    timeEdit->setStyleSheet("QTimeEdit { background: #1C1810; color: #CFEFFF; border: 1px solid #725826; border-radius: 8px; padding: 4px 10px; font-weight: 600; }");
+    timeEdit->setStyleSheet("QTimeEdit { background: #1C1810; color: #F4E7C1; border: 1px solid #725826; border-radius: 8px; padding: 4px 10px; font-weight: 600; }");
 
     dl->addWidget(nightsLbl);
     dl->addWidget(nightsStepper.container);
@@ -1376,10 +1376,10 @@ static bool chooseRoomsAndDetailsForBooking(QWidget *parent, const QString &hote
     sumCol->addWidget(totalLabel);
     fl->addLayout(sumCol);
     fl->addStretch();
-    QPushButton *cancelBtn = new QPushButton("Há»§y");
+    QPushButton *cancelBtn = new QPushButton("Hủy");
     cancelBtn->setStyleSheet(outlineStyle);
     cancelBtn->setMinimumHeight(40);
-    QPushButton *confirmBtn = new QPushButton("XÃ¡c nháº­n Ä‘áº·t phÃ²ng");
+    QPushButton *confirmBtn = new QPushButton("Xác nhận đặt phòng");
     confirmBtn->setCursor(Qt::PointingHandCursor);
     confirmBtn->setMinimumHeight(40);
     confirmBtn->setMinimumWidth(180);
@@ -1400,7 +1400,7 @@ static bool chooseRoomsAndDetailsForBooking(QWidget *parent, const QString &hote
             if (roomChecks[i]->isChecked())
                 selectedRooms.append(availableRooms[i]);
         if (selectedRooms.isEmpty()) {
-            QMessageBox::information(&dialog, "Äáº·t phÃ²ng", "HÃ£y chá»n Ã­t nháº¥t 1 phÃ²ng.");
+            QMessageBox::information(&dialog, "Đặt phòng", "Hãy chọn ít nhất 1 phòng.");
             return;
         }
         nightsOut = qMax(1, nightsStepper.value());
@@ -1477,28 +1477,28 @@ MainWindow::MainWindow(QWidget *parent)
     mainLayout->addWidget(sidebar);
     stack->addWidget(createLoginPage());                                        // 0
     stack->addWidget(createDashboard());                                        // 1
-    stack->addWidget(createTablePage("KhÃ¡ch sáº¡n",
-                                     {"MÃ£ KS", "TÃªn khÃ¡ch sáº¡n", "Äá»‹a chá»‰", "áº¢nh"},
+    stack->addWidget(createTablePage("Khách sạn",
+                                     {"Mã KS", "Tên khách sạn", "Địa chỉ", "Ảnh"},
                                      &hotelTable, true));                       // 2
-    stack->addWidget(createTablePage("PhÃ²ng",
-                                     {"Sá»‘ phÃ²ng", "MÃ£ KS", "Loáº¡i phÃ²ng", "GiÃ¡ / Ä‘Ãªm", "Tráº¡ng thÃ¡i", "áº¢nh"},
+    stack->addWidget(createTablePage("Phòng",
+                                     {"Số phòng", "Mã KS", "Loại phòng", "Giá / đêm", "Trạng thái", "Ảnh"},
                                      &roomTable, true));                        // 3
-    stack->addWidget(createTablePage("KhÃ¡ch hÃ ng",
-                                     {"TÃ i khoáº£n", "Há» tÃªn", "Sá»‘ Ä‘iá»‡n thoáº¡i"},
+    stack->addWidget(createTablePage("Khách hàng",
+                                     {"Tài khoản", "Họ tên", "Số điện thoại"},
                                      &customerTable, true));                    // 4
-    stack->addWidget(createTablePage("Äáº·t phÃ²ng",
-                                     {"ID", "TÃ i khoáº£n", "MÃ£ KS", "Sá»‘ phÃ²ng", "Sá»‘ Ä‘Ãªm",
-                                      "Tá»•ng tiá»n", "NgÃ y nháº­n", "Giá» nháº­n dá»± kiáº¿n",
-                                      "Tráº¡ng thÃ¡i",
-                                      "Thá»i gian check-in", "Thá»i gian check-out"},
+    stack->addWidget(createTablePage("Đặt phòng",
+                                     {"ID", "Tài khoản", "Mã KS", "Số phòng", "Số đêm",
+                                      "Tổng tiền", "Ngày nhận", "Giờ nhận dự kiến",
+                                      "Trạng thái",
+                                      "Thời gian check-in", "Thời gian check-out"},
                                      &bookingTable, true));                     // 5
-    stack->addWidget(createTablePage("ÄÃ¡nh giÃ¡",
-                                     {"TÃ i khoáº£n", "MÃ£ KS", "Sá»‘ phÃ²ng", "Sá»‘ sao", "Nháº­n xÃ©t"},
+    stack->addWidget(createTablePage("Đánh giá",
+                                     {"Tài khoản", "Mã KS", "Số phòng", "Số sao", "Nhận xét"},
                                      &reviewTable, false));                     // 6
     stack->addWidget(createCustomerPortalPage());                               // 7
     stack->addWidget(createEmployeePortalPage());                               // 8
-    stack->addWidget(createTablePage("Dá»‹ch vá»¥",
-                                     {"MÃ£ DV", "TÃªn dá»‹ch vá»¥", "Loáº¡i", "ÄÆ¡n giÃ¡", "Tráº¡ng thÃ¡i"},
+    stack->addWidget(createTablePage("Dịch vụ",
+                                     {"Mã DV", "Tên dịch vụ", "Loại", "Đơn giá", "Trạng thái"},
                                      &serviceTable, true));                     // 9
 
     mainLayout->addWidget(stack, 1);
@@ -1510,7 +1510,7 @@ MainWindow::MainWindow(QWidget *parent)
     setStyleSheet(R"(
         QMainWindow, QWidget {
             background: #12100C;
-            color: #CFEFFF;
+            color: #F4E7C1;
             font-family: "Segoe UI", sans-serif;
             font-size: 13px;
         }
@@ -1533,7 +1533,7 @@ MainWindow::MainWindow(QWidget *parent)
         }
         #Sidebar QPushButton:hover {
             background: #2A2113;
-            color: #B9E6FF;
+            color: #A8DFFF;
         }
         #Sidebar QPushButton[hasUnread="true"] {
             background: #991B1B;
@@ -1545,7 +1545,7 @@ MainWindow::MainWindow(QWidget *parent)
         }
         QLineEdit, QTextEdit, QDateEdit, QTimeEdit {
             background: #1C1810;
-            color: #CFEFFF;
+            color: #F4E7C1;
             border: 1px solid #725826;
             border-radius: 9px;
             padding: 8px 12px;
@@ -1559,7 +1559,7 @@ MainWindow::MainWindow(QWidget *parent)
             gridline-color: #3A3020;
             alternate-background-color: #211C12;
             selection-background-color: #4A3820;
-            selection-color: #B9E6FF;
+            selection-color: #A8DFFF;
         }
         QHeaderView::section {
             background: #211C12;
@@ -1573,11 +1573,11 @@ MainWindow::MainWindow(QWidget *parent)
         QTableWidget::item {
             padding: 8px 10px;
             border-bottom: 1px solid #3A3020;
-            color: #CFEFFF;
+            color: #F4E7C1;
         }
         QTableWidget::item:selected {
             background: #4A3820;
-            color: #B9E6FF;
+            color: #A8DFFF;
         }
         QPushButton {
             background: #C89B45;
@@ -1590,10 +1590,10 @@ MainWindow::MainWindow(QWidget *parent)
         }
         QPushButton:hover { background: #E2C271; }
         QPushButton:pressed { background: #A77C2E; }
-        QPushButton:disabled { background: #CBD5E1; color: #64748B; }
+        QPushButton:disabled { background: #CBD5E1; color: #A8DFFF; }
         QPushButton#SecondaryBtn {
             background: #18150F;
-            color: #B9E6FF;
+            color: #A8DFFF;
             border: 1px solid #725826;
         }
         QPushButton#SecondaryBtn:hover { background: #2A2113; border-color: #C89B45; }
@@ -1625,11 +1625,11 @@ MainWindow::MainWindow(QWidget *parent)
             font-size: 13px;
         }
         QTabBar::tab:selected {
-            color: #F2C86B;
+            color: #A8DFFF;
             border-bottom: 3px solid #C89B45;
         }
         QTabBar::tab:hover {
-            color: #B9E6FF;
+            color: #A8DFFF;
         }
         QDialog { background: #15120C; }
         QScrollArea { border: none; background: transparent; }
@@ -1680,13 +1680,13 @@ QWidget *MainWindow::createSidebar()
     brandIcon->setAlignment(Qt::AlignCenter);
     brandIcon->setStyleSheet(
         "background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #6366F1, stop:1 #0EA5E9);"
-        "color: white; border-radius: 11px; font-size: 20px; font-weight: 800;");
+        "color: #A8DFFF; border-radius: 11px; font-size: 20px; font-weight: 800;");
     QVBoxLayout *brandTextCol = new QVBoxLayout;
     brandTextCol->setSpacing(1);
     QLabel *logo = new QLabel("HOTELHUB");
-    logo->setStyleSheet("font-size: 15px; font-weight: 800; color: white; letter-spacing: 1px;");
+    logo->setStyleSheet("font-size: 15px; font-weight: 800; color: #A8DFFF; letter-spacing: 1px;");
     QLabel *logoSub = new QLabel("Hospitality Suite");
-    logoSub->setStyleSheet("font-size: 11px; color: #94A3B8;");
+    logoSub->setStyleSheet("font-size: 11px; color: #A8DFFF;");
     brandTextCol->addWidget(logo);
     brandTextCol->addWidget(logoSub);
     brandRow->addWidget(brandIcon);
@@ -1703,10 +1703,10 @@ QWidget *MainWindow::createSidebar()
     QVBoxLayout *pl = new QVBoxLayout(profileCard);
     pl->setContentsMargins(12, 10, 12, 10);
     pl->setSpacing(2);
-    sidebarUserName = new QLabel("ChÆ°a Ä‘Äƒng nháº­p");
-    sidebarUserName->setStyleSheet("font-size: 13px; font-weight: 700; color: white; border: none;");
-    sidebarUserRole = new QLabel("KhÃ¡ch");
-    sidebarUserRole->setStyleSheet("font-size: 11px; color: #A8BFFF; font-weight: 700; border: none;");
+    sidebarUserName = new QLabel("Chưa đăng nhập");
+    sidebarUserName->setStyleSheet("font-size: 13px; font-weight: 700; color: #A8DFFF; border: none;");
+    sidebarUserRole = new QLabel("Khách");
+    sidebarUserRole->setStyleSheet("font-size: 11px; color: #A8DFFF; font-weight: 700; border: none;");
     pl->addWidget(sidebarUserName);
     pl->addWidget(sidebarUserRole);
     layout->addWidget(profileCard);
@@ -1720,16 +1720,16 @@ QWidget *MainWindow::createSidebar()
         return button;
     };
 
-    QPushButton *dashboard = addNav("  â—‰   Tá»•ng quan");
-    QPushButton *hotels = addNav("  â–£   KhÃ¡ch sáº¡n");
-    QPushButton *rooms = addNav("  â–¤   PhÃ²ng");
-    QPushButton *customers = addNav("  â™™   KhÃ¡ch hÃ ng");
-    QPushButton *bookings = addNav("  âœ“   Äáº·t phÃ²ng");
-    QPushButton *reviews = addNav("  â˜…   ÄÃ¡nh giÃ¡");
-    QPushButton *services = addNav("  âœ¦   Dá»‹ch vá»¥");
-    employeeNavButton = addNav("  â™§   Khu vá»±c nhÃ¢n viÃªn");
-    QPushButton *serveQueue = addNav("  â‡¥   Phá»¥c vá»¥ hÃ ng Ä‘á»£i");
-    customerPortalButton = addNav("  â˜º   Khu vá»±c khÃ¡ch hÃ ng");
+    QPushButton *dashboard = addNav("  ◉   Tổng quan");
+    QPushButton *hotels = addNav("  ▣   Khách sạn");
+    QPushButton *rooms = addNav("  ▤   Phòng");
+    QPushButton *customers = addNav("  ♙   Khách hàng");
+    QPushButton *bookings = addNav("  ✓   Đặt phòng");
+    QPushButton *reviews = addNav("  ★   Đánh giá");
+    QPushButton *services = addNav("  ✦   Dịch vụ");
+    employeeNavButton = addNav("  ♧   Khu vực nhân viên");
+    QPushButton *serveQueue = addNav("  ⇥   Phục vụ hàng đợi");
+    customerPortalButton = addNav("  ☺   Khu vực khách hàng");
     customerPortalButton->setVisible(false);
 
     connect(dashboard, &QPushButton::clicked, this, &MainWindow::showDashboard);
@@ -1752,9 +1752,9 @@ QWidget *MainWindow::createSidebar()
     divider->setStyleSheet("background: #1E293B;");
     layout->addWidget(divider);
     layout->addSpacing(4);
-    refreshButton = addNav("  â†»   LÃ m má»›i dá»¯ liá»‡u");
+    refreshButton = addNav("  ↻   Làm mới dữ liệu");
     connect(refreshButton, &QPushButton::clicked, this, &MainWindow::refreshAll);
-    logoutButton = addNav("  âŽ‹   ÄÄƒng xuáº¥t");
+    logoutButton = addNav("  ⎋   Đăng xuất");
     logoutButton->setStyleSheet(
         "QPushButton { color: #FCA5A5; background: transparent; border: none;"
         " text-align: left; padding: 10px 14px; border-radius: 10px; font-weight: 600; }"
@@ -1795,19 +1795,19 @@ QWidget *MainWindow::createLoginPage()
 
     QLabel *badge = new QLabel("HOTELHUB SUITE");
     badge->setStyleSheet(
-        "background: rgba(122,15,15,0.55); color: #B9E6FF; border: 1px solid #C89B45; border-radius: 12px;"
+        "background: rgba(122,15,15,0.55); color: #A8DFFF; border: 1px solid #C89B45; border-radius: 12px;"
         "padding: 5px 12px; font-size: 11px; font-weight: 700; letter-spacing: 1px;");
     badge->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
 
-    QLabel *heroTitle = new QLabel("Quáº£n lÃ½ khÃ¡ch sáº¡n\nchuyÃªn nghiá»‡p &\nhiá»‡n Ä‘áº¡i.");
+    QLabel *heroTitle = new QLabel("Quản lý khách sạn\nchuyên nghiệp &\nhiện đại.");
     heroTitle->setStyleSheet(
-        "background: transparent; color: white; font-size: 28px; font-weight: 800;");
+        "background: transparent; color: #A8DFFF; font-size: 28px; font-weight: 800;");
     QLabel *heroSub = new QLabel(
-        "Ná»n táº£ng tÃ­ch há»£p Ä‘áº·t phÃ²ng Ä‘a lá»±a chá»n, gá»i Ä‘á»“ Äƒn & tiá»‡n Ã­ch "
-        "theo menu trá»±c quan vÃ  nháº¯n tin CSKH thá»i gian thá»±c.");
+        "Nền tảng tích hợp đặt phòng đa lựa chọn, gọi đồ ăn & tiện ích "
+        "theo menu trực quan và nhắn tin CSKH thời gian thực.");
     heroSub->setWordWrap(true);
     heroSub->setStyleSheet(
-        "background: transparent; color: #CBD5E1; font-size: 13px;");
+        "background: transparent; color: #A8DFFF; font-size: 13px;");
 
     hl->addWidget(badge);
     hl->addSpacing(8);
@@ -1816,18 +1816,18 @@ QWidget *MainWindow::createLoginPage()
     hl->addSpacing(14);
 
     for (const QString feature : {
-             "âœ“  Hiá»ƒn thá»‹ & chá»n nhiá»u phÃ²ng / dá»‹ch vá»¥ cÃ¹ng lÃºc",
-             "âœ“  Menu Ä‘á»“ dÃ¹ng & nÆ°á»›c uá»‘ng cÃ³ giÃ¡ + nÃºt tÄƒng/giáº£m",
-             "âœ“  ThÃ´ng bÃ¡o tin nháº¯n khÃ¡ch hÃ ng rÃµ nÃ©t tá»©c thÃ¬"
+             "✓  Hiển thị & chọn nhiều phòng / dịch vụ cùng lúc",
+             "✓  Menu đồ dùng & nước uống có giá + nút tăng/giảm",
+             "✓  Thông báo tin nhắn khách hàng rõ nét tức thì"
          }) {
         QLabel *fl = new QLabel(feature);
-        fl->setStyleSheet("background: transparent; color: #E9D7A3; font-size: 13px; font-weight: 500;");
+        fl->setStyleSheet("background: transparent; color: #A8DFFF; font-size: 13px; font-weight: 500;");
         hl->addWidget(fl);
     }
     hl->addStretch();
 
-    QLabel *ver = new QLabel("PhiÃªn báº£n Desktop â€¢ Qt 6");
-    ver->setStyleSheet("background: transparent; color: #94A3B8; font-size: 11px;");
+    QLabel *ver = new QLabel("Phiên bản Desktop • Qt 6");
+    ver->setStyleSheet("background: transparent; color: #A8DFFF; font-size: 11px;");
     QFrame *christmasDecor = new QFrame(hero);
     christmasDecor->setFixedHeight(90);
     christmasDecor->setStyleSheet(
@@ -1835,13 +1835,13 @@ QWidget *MainWindow::createLoginPage()
         " border: 1px solid #C89B45; border-radius: 12px; }");
     QHBoxLayout *christmasLayout = new QHBoxLayout(christmasDecor);
     christmasLayout->setContentsMargins(12, 10, 12, 10);
-    QLabel *tree = new QLabel("ðŸŽ„");
+    QLabel *tree = new QLabel("🎄");
     tree->setStyleSheet("font-size: 34px; background: transparent;");
-    QLabel *gifts = new QLabel("ðŸŽ");
+    QLabel *gifts = new QLabel("🎁");
     gifts->setStyleSheet("font-size: 28px; background: transparent;");
-    QLabel *lights = new QLabel("âœ¦  â€¢  âœ¦  â€¢  âœ¦");
+    QLabel *lights = new QLabel("✦  •  ✦  •  ✦");
     lights->setStyleSheet(
-        "color: #F2C86B; font-size: 18px; font-weight: 800;"
+        "color: #A8DFFF; font-size: 18px; font-weight: 800;"
         " background: transparent;");
     christmasLayout->addWidget(tree);
     christmasLayout->addWidget(lights, 1);
@@ -1859,26 +1859,26 @@ QWidget *MainWindow::createLoginPage()
     fl->setContentsMargins(46, 52, 46, 46);
     fl->setSpacing(12);
 
-    QLabel *title = new QLabel("ÄÄƒng nháº­p há»‡ thá»‘ng");
-    title->setStyleSheet("font-size: 24px; font-weight: 800; color: #F2C86B; background: transparent;");
-    QLabel *description = new QLabel("Nháº­p tÃ i khoáº£n Ä‘á»ƒ tá»± Ä‘á»™ng vÃ o Ä‘Ãºng khu vá»±c (Quáº£n trá»‹ / NhÃ¢n viÃªn / KhÃ¡ch hÃ ng).");
+    QLabel *title = new QLabel("Đăng nhập hệ thống");
+    title->setStyleSheet("font-size: 24px; font-weight: 800; color: #A8DFFF; background: transparent;");
+    QLabel *description = new QLabel("Nhập tài khoản để tự động vào đúng khu vực (Quản trị / Nhân viên / Khách hàng).");
     description->setWordWrap(true);
-    description->setStyleSheet("color: #BFAF82; font-size: 13px; background: transparent;");
+    description->setStyleSheet("color: #A8DFFF; font-size: 13px; background: transparent;");
 
-    QLabel *userLbl = new QLabel("TÃ i khoáº£n");
+    QLabel *userLbl = new QLabel("Tài khoản");
     userLbl->setStyleSheet("font-weight: 600; color: #A8DFFF; background: transparent;");
     loginUsernameEdit = new QLineEdit;
-    loginUsernameEdit->setPlaceholderText("VÃ­ dá»¥: admin, nhanvien, customer...");
+    loginUsernameEdit->setPlaceholderText("Ví dụ: admin, nhanvien, customer...");
     loginUsernameEdit->setMinimumHeight(44);
 
-    QLabel *passLbl = new QLabel("Máº­t kháº©u");
+    QLabel *passLbl = new QLabel("Mật khẩu");
     passLbl->setStyleSheet("font-weight: 600; color: #A8DFFF; background: transparent;");
     loginPasswordEdit = new QLineEdit;
-    loginPasswordEdit->setPlaceholderText("Nháº­p máº­t kháº©u");
+    loginPasswordEdit->setPlaceholderText("Nhập mật khẩu");
     loginPasswordEdit->setEchoMode(QLineEdit::Password);
     loginPasswordEdit->setMinimumHeight(44);
 
-    QPushButton *loginButton = new QPushButton("ÄÄƒng nháº­p ngay");
+    QPushButton *loginButton = new QPushButton("Đăng nhập ngay");
     loginButton->setMinimumHeight(46);
     loginButton->setCursor(Qt::PointingHandCursor);
     loginButton->setStyleSheet(
@@ -1887,7 +1887,7 @@ QWidget *MainWindow::createLoginPage()
         "QPushButton:hover { background: #E2C271; }"
         "QPushButton:pressed { background: #A77C2E; }");
 
-    QPushButton *customerRegister = new QPushButton("Táº¡o tÃ i khoáº£n khÃ¡ch hÃ ng má»›i");
+    QPushButton *customerRegister = new QPushButton("Tạo tài khoản khách hàng mới");
     customerRegister->setObjectName("SecondaryBtn");
     customerRegister->setMinimumHeight(42);
     customerRegister->setCursor(Qt::PointingHandCursor);
@@ -1928,15 +1928,15 @@ QWidget *MainWindow::createDashboard()
     QHBoxLayout *top = new QHBoxLayout;
     QVBoxLayout *titleCol = new QVBoxLayout;
     titleCol->setSpacing(2);
-    QLabel *title = new QLabel("Báº£ng Ä‘iá»u khiá»ƒn tá»•ng quan");
-    title->setStyleSheet("font-size: 22px; font-weight: 800; color: #0F172A;");
-    QLabel *sub = new QLabel("Theo dÃµi hiá»‡u suáº¥t khÃ¡ch sáº¡n, Ä‘áº·t phÃ²ng, dá»‹ch vá»¥ vÃ  doanh thu");
-    sub->setStyleSheet("color: #64748B; font-size: 13px;");
+    QLabel *title = new QLabel("Bảng điều khiển tổng quan");
+    title->setStyleSheet("font-size: 22px; font-weight: 800; color: #A8DFFF;");
+    QLabel *sub = new QLabel("Theo dõi hiệu suất khách sạn, đặt phòng, dịch vụ và doanh thu");
+    sub->setStyleSheet("color: #A8DFFF; font-size: 13px;");
     titleCol->addWidget(title);
     titleCol->addWidget(sub);
 
     searchEdit = new QLineEdit;
-    searchEdit->setPlaceholderText("ðŸ”  TÃ¬m kiáº¿m nhanh trÃªn táº¥t cáº£ báº£ng...");
+    searchEdit->setPlaceholderText("🔍  Tìm kiếm nhanh trên tất cả bảng...");
     searchEdit->setFixedHeight(40);
     searchEdit->setFixedWidth(300);
     connect(searchEdit, &QLineEdit::textChanged, this, &MainWindow::filterTables);
@@ -1959,7 +1959,7 @@ QWidget *MainWindow::createDashboard()
         cl->setSpacing(6);
         QHBoxLayout *headerRow = new QHBoxLayout;
         QLabel *label = new QLabel(titleText);
-        label->setStyleSheet("color: #64748B; font-size: 11px; font-weight: 700; border: none; background: transparent;");
+        label->setStyleSheet("color: #A8DFFF; font-size: 11px; font-weight: 700; border: none; background: transparent;");
         QLabel *iconLbl = new QLabel(iconText);
         iconLbl->setFixedSize(28, 28);
         iconLbl->setAlignment(Qt::AlignCenter);
@@ -1972,7 +1972,7 @@ QWidget *MainWindow::createDashboard()
 
         QLabel *value = new QLabel("0");
         value->setStyleSheet(QString(
-            "color: #0F172A; font-size: %1px; font-weight: 800; border: none; background: transparent;")
+            "color: #A8DFFF; font-size: %1px; font-weight: 800; border: none; background: transparent;")
                                  .arg(large ? 20 : 24));
         cl->addLayout(headerRow);
         cl->addWidget(value);
@@ -1984,22 +1984,22 @@ QWidget *MainWindow::createDashboard()
     QGridLayout *opsGrid = new QGridLayout;
     opsGrid->setHorizontalSpacing(14);
     opsGrid->setVerticalSpacing(12);
-    opsGrid->addWidget(makeStatCard("KHÃCH Sáº N", &hotelCardValue, "#4F46E5", "ðŸ¨", "#EEF2FF", false), 0, 0);
-    opsGrid->addWidget(makeStatCard("PHÃ’NG", &roomCardValue, "#0EA5E9", "ðŸ›", "#E0F2FE", false), 0, 1);
-    opsGrid->addWidget(makeStatCard("KHÃCH HÃ€NG", &customerCardValue, "#F59E0B", "ðŸ‘¥", "#FEF3C7", false), 0, 2);
-    opsGrid->addWidget(makeStatCard("LÆ¯á»¢T Äáº¶T PHÃ’NG", &bookingCardValue, "#EC4899", "ðŸ“‹", "#FCE7F3", false), 0, 3);
-    opsGrid->addWidget(makeStatCard("ÄANG LÆ¯U TRÃš", &checkedInCardValue, "#0284C7", "ðŸ”‘", "#E0F2FE", false), 1, 0);
-    opsGrid->addWidget(makeStatCard("ÄÃƒ CHECK-OUT", &checkedOutCardValue, "#16A34A", "âœ“", "#DCFCE7", false), 1, 1);
-    opsGrid->addWidget(makeStatCard("Dá»ŠCH Vá»¤ HOáº T Äá»˜NG", &serviceCardValue, "#D97706", "âœ¦", "#FEF3C7", false), 1, 2);
-    opsGrid->addWidget(makeStatCard("DV ÄÃƒ XÃC NHáº¬N", &serviceConfirmedCardValue, "#7C3AED", "â˜…", "#EDE9FE", false), 1, 3);
+    opsGrid->addWidget(makeStatCard("KHÁCH SẠN", &hotelCardValue, "#4F46E5", "🏨", "#EEF2FF", false), 0, 0);
+    opsGrid->addWidget(makeStatCard("PHÒNG", &roomCardValue, "#0EA5E9", "🛏", "#E0F2FE", false), 0, 1);
+    opsGrid->addWidget(makeStatCard("KHÁCH HÀNG", &customerCardValue, "#F59E0B", "👥", "#FEF3C7", false), 0, 2);
+    opsGrid->addWidget(makeStatCard("LƯỢT ĐẶT PHÒNG", &bookingCardValue, "#EC4899", "📋", "#FCE7F3", false), 0, 3);
+    opsGrid->addWidget(makeStatCard("ĐANG LƯU TRÚ", &checkedInCardValue, "#0284C7", "🔑", "#E0F2FE", false), 1, 0);
+    opsGrid->addWidget(makeStatCard("ĐÃ CHECK-OUT", &checkedOutCardValue, "#16A34A", "✓", "#DCFCE7", false), 1, 1);
+    opsGrid->addWidget(makeStatCard("DỊCH VỤ HOẠT ĐỘNG", &serviceCardValue, "#D97706", "✦", "#FEF3C7", false), 1, 2);
+    opsGrid->addWidget(makeStatCard("DV ĐÃ XÁC NHẬN", &serviceConfirmedCardValue, "#7C3AED", "★", "#EDE9FE", false), 1, 3);
     layout->addLayout(opsGrid);
 
     // Revenue highlight row (3 columns)
     QGridLayout *revGrid = new QGridLayout;
     revGrid->setHorizontalSpacing(14);
-    revGrid->addWidget(makeStatCard("Tá»”NG DOANH THU", &totalRevenueCardValue, "#4F46E5", "â‚«", "#EEF2FF", true), 0, 0);
-    revGrid->addWidget(makeStatCard("DOANH THU PHÃ’NG (CHECK-OUT)", &checkoutReceivableCardValue, "#16A34A", "âŒ‚", "#DCFCE7", true), 0, 1);
-    revGrid->addWidget(makeStatCard("DOANH THU Dá»ŠCH Vá»¤ HOÃ€N THÃ€NH", &paidServiceCardValue, "#F59E0B", "â˜…", "#FEF3C7", true), 0, 2);
+    revGrid->addWidget(makeStatCard("TỔNG DOANH THU", &totalRevenueCardValue, "#4F46E5", "₫", "#EEF2FF", true), 0, 0);
+    revGrid->addWidget(makeStatCard("DOANH THU PHÒNG (CHECK-OUT)", &checkoutReceivableCardValue, "#16A34A", "⌂", "#DCFCE7", true), 0, 1);
+    revGrid->addWidget(makeStatCard("DOANH THU DỊCH VỤ HOÀN THÀNH", &paidServiceCardValue, "#F59E0B", "★", "#FEF3C7", true), 0, 2);
     layout->addLayout(revGrid);
 
     revenueChart = new RevenueChartWidget;
@@ -2035,9 +2035,9 @@ QWidget *MainWindow::createCustomerPortalPage()
 
     QVBoxLayout *welcomeCol = new QVBoxLayout;
     welcomeCol->setSpacing(4);
-    QLabel *customerTitle = new QLabel("Khu vá»±c khÃ¡ch hÃ ng");
-    customerTitle->setStyleSheet("color: #B9E6FF; font-size: 22px; font-weight: 800; background: transparent;");
-    customerSessionLabel = new QLabel("ChÆ°a Ä‘Äƒng nháº­p");
+    QLabel *customerTitle = new QLabel("Khu vực khách hàng");
+    customerTitle->setStyleSheet("color: #A8DFFF; font-size: 22px; font-weight: 800; background: transparent;");
+    customerSessionLabel = new QLabel("Chưa đăng nhập");
     customerSessionLabel->setStyleSheet("color: #A8DFFF; font-size: 13px; background: transparent;");
     welcomeCol->addWidget(customerTitle);
     welcomeCol->addWidget(customerSessionLabel);
@@ -2052,7 +2052,7 @@ QWidget *MainWindow::createCustomerPortalPage()
         vl->setContentsMargins(14, 10, 14, 10);
         vl->setSpacing(2);
         QLabel *v = new QLabel("0");
-        v->setStyleSheet("color: #B9E6FF; font-size: 20px; font-weight: 800; background: transparent;");
+        v->setStyleSheet("color: #A8DFFF; font-size: 20px; font-weight: 800; background: transparent;");
         QLabel *t = new QLabel(lbl);
         t->setStyleSheet("color: #A8DFFF; font-size: 11px; background: transparent;");
         vl->addWidget(v);
@@ -2060,9 +2060,9 @@ QWidget *MainWindow::createCustomerPortalPage()
         *out = v;
         return f;
     };
-    heroLayout->addWidget(makeMiniStat("Äang lÆ°u trÃº", &custStayCountValue));
-    heroLayout->addWidget(makeMiniStat("DV Ä‘ang xá»­ lÃ½", &custServiceCountValue));
-    heroLayout->addWidget(makeMiniStat("Tin nháº¯n má»›i", &custUnreadMsgValue));
+    heroLayout->addWidget(makeMiniStat("Đang lưu trú", &custStayCountValue));
+    heroLayout->addWidget(makeMiniStat("DV đang xử lý", &custServiceCountValue));
+    heroLayout->addWidget(makeMiniStat("Tin nhắn mới", &custUnreadMsgValue));
     layout->addWidget(hero);
 
     // Prominent unread notification banner for Customer
@@ -2072,13 +2072,13 @@ QWidget *MainWindow::createCustomerPortalPage()
         "QFrame { background: #FEF2F2; border: 2px solid #DC2626; border-radius: 12px; }");
     QHBoxLayout *cbLayout = new QHBoxLayout(customerUnreadBanner);
     cbLayout->setContentsMargins(16, 12, 16, 12);
-    customerUnreadBannerLabel = new QLabel("Báº¡n cÃ³ tin nháº¯n má»›i tá»« lá»… tÃ¢n!");
+    customerUnreadBannerLabel = new QLabel("Bạn có tin nhắn mới từ lễ tân!");
     customerUnreadBannerLabel->setStyleSheet(
         "color: #991B1B; font-size: 14px; font-weight: 700; border: none; background: transparent;");
-    QPushButton *openCustChat = new QPushButton("Xem tin nháº¯n ngay");
+    QPushButton *openCustChat = new QPushButton("Xem tin nhắn ngay");
     openCustChat->setCursor(Qt::PointingHandCursor);
     openCustChat->setStyleSheet(
-        "QPushButton { background: #DC2626; color: white; border-radius: 8px; padding: 8px 16px; font-weight: 700; }"
+        "QPushButton { background: #DC2626; color: #A8DFFF; border-radius: 8px; padding: 8px 16px; font-weight: 700; }"
         "QPushButton:hover { background: #B91C1C; }");
     connect(openCustChat, &QPushButton::clicked, this, &MainWindow::customerCare);
     cbLayout->addWidget(customerUnreadBannerLabel);
@@ -2088,7 +2088,7 @@ QWidget *MainWindow::createCustomerPortalPage()
 
     auto makeSectionTitle = [](const QString &t) {
         QLabel *l = new QLabel(t);
-        l->setStyleSheet("font-size: 14px; font-weight: 700;         color: #B9E6FF; margin-top: 4px;");
+        l->setStyleSheet("font-size: 14px; font-weight: 700; color: #A8DFFF; margin-top: 4px;");
         return l;
     };
 
@@ -2113,15 +2113,15 @@ QWidget *MainWindow::createCustomerPortalPage()
         topRow->addWidget(ico);
         topRow->addStretch();
         QLabel *t = new QLabel(titleText);
-        t->setStyleSheet("font-size: 15px; font-weight: 700; color: #B9E6FF; border: none; background: transparent;");
+        t->setStyleSheet("font-size: 15px; font-weight: 700; color: #A8DFFF; border: none; background: transparent;");
         QLabel *d = new QLabel(desc);
         d->setWordWrap(true);
         d->setStyleSheet("font-size: 12px; color: #A8DFFF; border: none; background: transparent;");
-        QPushButton *btn = new QPushButton("Má»Ÿ");
+        QPushButton *btn = new QPushButton("Mở");
         btn->setCursor(Qt::PointingHandCursor);
         btn->setMinimumHeight(34);
         btn->setStyleSheet(
-            "QPushButton { background: #211C12; color: #B9E6FF; border: 1px solid #725826;"
+            "QPushButton { background: #211C12; color: #A8DFFF; border: 1px solid #725826;"
             " border-radius: 8px; font-weight: 600; padding: 6px 14px; }"
             "QPushButton:hover { background: #C89B45; color: #171208; }");
         cl->addLayout(topRow);
@@ -2133,49 +2133,49 @@ QWidget *MainWindow::createCustomerPortalPage()
         return card;
     };
 
-    // Section 1: KhÃ¡m phÃ¡ & Äáº·t phÃ²ng
-    layout->addWidget(makeSectionTitle("KhÃ¡m phÃ¡ & Äáº·t phÃ²ng"));
+    // Section 1: Khám phá & Đặt phòng
+    layout->addWidget(makeSectionTitle("Khám phá & Đặt phòng"));
     QGridLayout *g1 = new QGridLayout;
     g1->setSpacing(14);
     QPushButton *btnHotels = nullptr, *btnRooms = nullptr, *btnBook = nullptr, *btnQueue = nullptr;
-    g1->addWidget(makeActionCard("ðŸ¨", "#EEF2FF", "#4F46E5", "Xem khÃ¡ch sáº¡n", "Duyá»‡t hÃ¬nh áº£nh vÃ  thÃ´ng tin toÃ n bá»™ khÃ¡ch sáº¡n", &btnHotels), 0, 0);
-    g1->addWidget(makeActionCard("ðŸ›", "#E0F2FE", "#0284C7", "Xem phÃ²ng", "Xem loáº¡i phÃ²ng, giÃ¡/Ä‘Ãªm vÃ  tÃ¬nh tráº¡ng trá»‘ng", &btnRooms), 0, 1);
-    g1->addWidget(makeActionCard("ðŸ“…", "#DCFCE7", "#16A34A", "Äáº·t phÃ²ng", "Chá»n NHIá»€U phÃ²ng cÃ¹ng lÃºc ngay trÃªn mÃ n hÃ¬nh", &btnBook), 0, 2);
-    g1->addWidget(makeActionCard("â³", "#FEF3C7", "#D97706", "VÃ o hÃ ng Ä‘á»£i", "ÄÄƒng kÃ½ chá» Æ°u tiÃªn khi khÃ¡ch sáº¡n Ä‘Ã´ng", &btnQueue), 0, 3);
+    g1->addWidget(makeActionCard("🏨", "#EEF2FF", "#4F46E5", "Xem khách sạn", "Duyệt hình ảnh và thông tin toàn bộ khách sạn", &btnHotels), 0, 0);
+    g1->addWidget(makeActionCard("🛏", "#E0F2FE", "#0284C7", "Xem phòng", "Xem loại phòng, giá/đêm và tình trạng trống", &btnRooms), 0, 1);
+    g1->addWidget(makeActionCard("📅", "#DCFCE7", "#16A34A", "Đặt phòng", "Chọn NHIỀU phòng cùng lúc ngay trên màn hình", &btnBook), 0, 2);
+    g1->addWidget(makeActionCard("⏳", "#FEF3C7", "#D97706", "Vào hàng đợi", "Đăng ký chờ ưu tiên khi khách sạn đông", &btnQueue), 0, 3);
     layout->addLayout(g1);
 
-    // Section 2: LÆ°u trÃº & Dá»‹ch vá»¥
-    layout->addWidget(makeSectionTitle("LÆ°u trÃº & Dá»‹ch vá»¥"));
+    // Section 2: Lưu trú & Dịch vụ
+    layout->addWidget(makeSectionTitle("Lưu trú & Dịch vụ"));
     QGridLayout *g2 = new QGridLayout;
     g2->setSpacing(14);
     QPushButton *btnReqService = nullptr, *btnCancelService = nullptr,
                 *btnCancelBooking = nullptr, *btnHistory = nullptr, *btnReview = nullptr;
-    g2->addWidget(makeActionCard("ðŸ½", "#FEF3C7", "#B45309", "Äáº·t dá»‹ch vá»¥ & Äá»“ dÃ¹ng", "Menu Ä‘á»“ Äƒn/nÆ°á»›c uá»‘ng (+/-) vÃ  chá»n nhiá»u dá»‹ch vá»¥", &btnReqService), 0, 0);
-    g2->addWidget(makeActionCard("ðŸ§¾", "#EDE9FE", "#7C3AED", "YÃªu cáº§u dá»‹ch vá»¥ cá»§a tÃ´i", "Xem vÃ  há»§y nhiá»u yÃªu cáº§u Ä‘ang chá»/Ä‘Ã£ duyá»‡t", &btnCancelService), 0, 1);
-    g2->addWidget(makeActionCard("âœ–", "#FEE2E2", "#DC2626", "Há»§y booking", "Chá»n vÃ  há»§y má»™t hoáº·c nhiá»u booking chÆ°a check-in", &btnCancelBooking), 0, 2);
-    g2->addWidget(makeActionCard("ðŸ“–", "#E0F2FE", "#0369A1", "Lá»‹ch sá»­ Ä‘áº·t phÃ²ng", "Theo dÃµi cÃ¡c Ä‘Æ¡n Ä‘Ã£ Ä‘áº·t, check-in, check-out", &btnHistory), 1, 0);
-    g2->addWidget(makeActionCard("â˜…", "#FCE7F3", "#BE185D", "ÄÃ¡nh giÃ¡ phÃ²ng", "Cháº¥m sao vÃ  gá»­i nháº­n xÃ©t cho cÃ¡c phÃ²ng Ä‘Ã£ á»Ÿ", &btnReview), 1, 1);
+    g2->addWidget(makeActionCard("🍽", "#FEF3C7", "#B45309", "Đặt dịch vụ & Đồ dùng", "Menu đồ ăn/nước uống (+/-) và chọn nhiều dịch vụ", &btnReqService), 0, 0);
+    g2->addWidget(makeActionCard("🧾", "#EDE9FE", "#7C3AED", "Yêu cầu dịch vụ của tôi", "Xem và hủy nhiều yêu cầu đang chờ/đã duyệt", &btnCancelService), 0, 1);
+    g2->addWidget(makeActionCard("✖", "#FEE2E2", "#DC2626", "Hủy booking", "Chọn và hủy một hoặc nhiều booking chưa check-in", &btnCancelBooking), 0, 2);
+    g2->addWidget(makeActionCard("📖", "#E0F2FE", "#0369A1", "Lịch sử đặt phòng", "Theo dõi các đơn đã đặt, check-in, check-out", &btnHistory), 1, 0);
+    g2->addWidget(makeActionCard("★", "#FCE7F3", "#BE185D", "Đánh giá phòng", "Chấm sao và gửi nhận xét cho các phòng đã ở", &btnReview), 1, 1);
     QPushButton *btnRestaurant = nullptr;
-    g2->addWidget(makeActionCard("ðŸœ", "#FFF7ED", "#C2410C",
-                                 "HÃ´m nay Äƒn gÃ¬?",
-                                 "TÃ¬m mÃ³n, xem quÃ¡n theo rating vÃ  má»Ÿ Google Maps",
+    g2->addWidget(makeActionCard("🍜", "#FFF7ED", "#C2410C",
+                                 "Hôm nay ăn gì?",
+                                 "Tìm món, xem quán theo rating và mở Google Maps",
                                  &btnRestaurant), 1, 2);
     layout->addLayout(g2);
 
-    // Section 3: Há»— trá»£ & TÃ i khoáº£n
-    layout->addWidget(makeSectionTitle("Há»— trá»£ & TÃ i khoáº£n"));
+    // Section 3: Hỗ trợ & Tài khoản
+    layout->addWidget(makeSectionTitle("Hỗ trợ & Tài khoản"));
     QGridLayout *g3 = new QGridLayout;
     g3->setSpacing(14);
     QPushButton *btnAccount = nullptr;
-    g3->addWidget(makeActionCard("ðŸ’¬", "#DCFCE7", "#15803D", "ChÄƒm sÃ³c khÃ¡ch hÃ ng", "Gá»i Ä‘iá»‡n hoáº·c nháº¯n tin trá»±c tiáº¿p vá»›i lá»… tÃ¢n", &customerCareButton), 0, 0);
-    g3->addWidget(makeActionCard("âš™", "#F1F5F9", "#334155", "Cáº­p nháº­t tÃ i khoáº£n", "Thay Ä‘á»•i há» tÃªn vÃ  sá»‘ Ä‘iá»‡n thoáº¡i cÃ¡ nhÃ¢n", &btnAccount), 0, 1);
+    g3->addWidget(makeActionCard("💬", "#DCFCE7", "#15803D", "Chăm sóc khách hàng", "Gọi điện hoặc nhắn tin trực tiếp với lễ tân", &customerCareButton), 0, 0);
+    g3->addWidget(makeActionCard("⚙", "#F1F5F9", "#334155", "Cập nhật tài khoản", "Thay đổi họ tên và số điện thoại cá nhân", &btnAccount), 0, 1);
     layout->addLayout(g3);
     layout->addStretch();
 
-    btnBook->setText("Äáº·t phÃ²ng ngay");
-    btnBook->setStyleSheet("QPushButton { background: #4F46E5; color: white; border: none; border-radius: 8px; font-weight: 700; padding: 6px 14px; } QPushButton:hover { background: #4338CA; }");
-    btnReqService->setText("Má»Ÿ menu dá»‹ch vá»¥");
-    btnReqService->setStyleSheet("QPushButton { background: #D97706; color: white; border: none; border-radius: 8px; font-weight: 700; padding: 6px 14px; } QPushButton:hover { background: #B45309; }");
+    btnBook->setText("Đặt phòng ngay");
+    btnBook->setStyleSheet("QPushButton { background: #4F46E5; color: #A8DFFF; border: none; border-radius: 8px; font-weight: 700; padding: 6px 14px; } QPushButton:hover { background: #4338CA; }");
+    btnReqService->setText("Mở menu dịch vụ");
+    btnReqService->setStyleSheet("QPushButton { background: #D97706; color: #A8DFFF; border: none; border-radius: 8px; font-weight: 700; padding: 6px 14px; } QPushButton:hover { background: #B45309; }");
 
     connect(btnHotels, &QPushButton::clicked, this, [this] { showHotelsGallery(this); });
     connect(btnRooms, &QPushButton::clicked, this, [this] { chooseHotelForRooms(this); });
@@ -2207,30 +2207,30 @@ QWidget *MainWindow::createEmployeePortalPage()
     QHBoxLayout *header = new QHBoxLayout;
     QVBoxLayout *titleCol = new QVBoxLayout;
     titleCol->setSpacing(2);
-    QLabel *employeeTitle = new QLabel("Khu vá»±c nhÃ¢n viÃªn");
-    employeeTitle->setStyleSheet("font-size: 22px; font-weight: 800; color: #0F172A;");
-    employeeSessionLabel = new QLabel("ChÆ°a Ä‘Äƒng nháº­p");
-    employeeSessionLabel->setStyleSheet("color: #64748B; font-size: 13px;");
+    QLabel *employeeTitle = new QLabel("Khu vực nhân viên");
+    employeeTitle->setStyleSheet("font-size: 22px; font-weight: 800; color: #A8DFFF;");
+    employeeSessionLabel = new QLabel("Chưa đăng nhập");
+    employeeSessionLabel->setStyleSheet("color: #A8DFFF; font-size: 13px;");
     titleCol->addWidget(employeeTitle);
     titleCol->addWidget(employeeSessionLabel);
     header->addLayout(titleCol);
     header->addStretch();
 
-    employeeRegisterButton = new QPushButton("+ Táº¡o tÃ i khoáº£n NV");
+    employeeRegisterButton = new QPushButton("+ Tạo tài khoản NV");
     employeeRegisterButton->setCursor(Qt::PointingHandCursor);
     employeeRegisterButton->setMinimumHeight(40);
     employeeRegisterButton->setObjectName("SecondaryBtn");
 
-    QPushButton *manageEmployeesButton = new QPushButton("Quáº£n lÃ½ tÃ i khoáº£n NV");
+    QPushButton *manageEmployeesButton = new QPushButton("Quản lý tài khoản NV");
     manageEmployeesButton->setCursor(Qt::PointingHandCursor);
     manageEmployeesButton->setMinimumHeight(40);
     manageEmployeesButton->setObjectName("SecondaryBtn");
 
-    employeeInboxButton = new QPushButton("ðŸ’¬  Há»™p thÆ° CSKH");
+    employeeInboxButton = new QPushButton("💬  Hộp thư CSKH");
     employeeInboxButton->setCursor(Qt::PointingHandCursor);
     employeeInboxButton->setMinimumHeight(40);
 
-    QPushButton *employeeAccount = new QPushButton("âš™  TÃ i khoáº£n");
+    QPushButton *employeeAccount = new QPushButton("⚙  Tài khoản");
     employeeAccount->setObjectName("SecondaryBtn");
     employeeAccount->setCursor(Qt::PointingHandCursor);
     employeeAccount->setMinimumHeight(40);
@@ -2248,13 +2248,13 @@ QWidget *MainWindow::createEmployeePortalPage()
         "QFrame { background: #FEF2F2; border: 2px solid #DC2626; border-radius: 12px; }");
     QHBoxLayout *ebLayout = new QHBoxLayout(employeeUnreadBanner);
     ebLayout->setContentsMargins(16, 11, 16, 11);
-    employeeUnreadBannerLabel = new QLabel("ðŸ””  Báº¡n cÃ³ tin nháº¯n má»›i tá»« khÃ¡ch hÃ ng!");
+    employeeUnreadBannerLabel = new QLabel("🔔  Bạn có tin nhắn mới từ khách hàng!");
     employeeUnreadBannerLabel->setStyleSheet(
         "color: #991B1B; font-size: 14px; font-weight: 700; border: none; background: transparent;");
-    QPushButton *openInboxNow = new QPushButton("Má»Ÿ há»™p thÆ° ngay â†’");
+    QPushButton *openInboxNow = new QPushButton("Mở hộp thư ngay →");
     openInboxNow->setCursor(Qt::PointingHandCursor);
     openInboxNow->setStyleSheet(
-        "QPushButton { background: #DC2626; color: white; border-radius: 8px;"
+        "QPushButton { background: #DC2626; color: #A8DFFF; border-radius: 8px;"
         " padding: 8px 16px; font-weight: 700; }"
         "QPushButton:hover { background: #B91C1C; }");
     connect(openInboxNow, &QPushButton::clicked, this, &MainWindow::employeeChatInbox);
@@ -2275,18 +2275,18 @@ QWidget *MainWindow::createEmployeePortalPage()
         vl->setContentsMargins(14, 10, 14, 10);
         vl->setSpacing(2);
         QLabel *t = new QLabel(lbl);
-        t->setStyleSheet("color: #64748B; font-size: 11px; font-weight: 700; border: none; background: transparent;");
+        t->setStyleSheet("color: #A8DFFF; font-size: 11px; font-weight: 700; border: none; background: transparent;");
         QLabel *v = new QLabel("0");
-        v->setStyleSheet("color: #0F172A; font-size: 20px; font-weight: 800; border: none; background: transparent;");
+        v->setStyleSheet("color: #A8DFFF; font-size: 20px; font-weight: 800; border: none; background: transparent;");
         vl->addWidget(t);
         vl->addWidget(v);
         *out = v;
         return f;
     };
-    kpiRow->addWidget(makeEmpCard("CHá»œ CHECK-IN", &empPendingCheckInValue, "#F59E0B"), 0, 0);
-    kpiRow->addWidget(makeEmpCard("ÄANG LÆ¯U TRÃš", &empCheckedInValue, "#0284C7"), 0, 1);
-    kpiRow->addWidget(makeEmpCard("Dá»ŠCH Vá»¤ CHá»œ DUYá»†T", &empPendingServiceValue, "#7C3AED"), 0, 2);
-    kpiRow->addWidget(makeEmpCard("TIN NHáº®N CHÆ¯A Äá»ŒC", &empUnreadMsgValue, "#DC2626"), 0, 3);
+    kpiRow->addWidget(makeEmpCard("CHỜ CHECK-IN", &empPendingCheckInValue, "#F59E0B"), 0, 0);
+    kpiRow->addWidget(makeEmpCard("ĐANG LƯU TRÚ", &empCheckedInValue, "#0284C7"), 0, 1);
+    kpiRow->addWidget(makeEmpCard("DỊCH VỤ CHỜ DUYỆT", &empPendingServiceValue, "#7C3AED"), 0, 2);
+    kpiRow->addWidget(makeEmpCard("TIN NHẮN CHƯA ĐỌC", &empUnreadMsgValue, "#DC2626"), 0, 3);
     layout->addLayout(kpiRow);
 
     // Tabbed workspace
@@ -2299,10 +2299,10 @@ QWidget *MainWindow::createEmployeePortalPage()
     btLayout->setContentsMargins(16, 14, 16, 14);
     btLayout->setSpacing(12);
     QHBoxLayout *bActions = new QHBoxLayout;
-    QPushButton *employeeCheckIn = new QPushButton("âœ“  Check-in");
-    QPushButton *employeeCheckOut = new QPushButton("âŽ‹  Check-out");
-    QPushButton *employeeInvoice = new QPushButton("ðŸ§¾  Xuáº¥t hÃ³a Ä‘Æ¡n");
-    QPushButton *employeeQueue = new QPushButton("â³  Phá»¥c vá»¥ hÃ ng Ä‘á»£i");
+    QPushButton *employeeCheckIn = new QPushButton("✓  Check-in");
+    QPushButton *employeeCheckOut = new QPushButton("⎋  Check-out");
+    QPushButton *employeeInvoice = new QPushButton("🧾  Xuất hóa đơn");
+    QPushButton *employeeQueue = new QPushButton("⏳  Phục vụ hàng đợi");
     employeeCheckIn->setObjectName("SuccessBtn");
     employeeInvoice->setObjectName("SecondaryBtn");
     employeeQueue->setObjectName("SecondaryBtn");
@@ -2317,8 +2317,8 @@ QWidget *MainWindow::createEmployeePortalPage()
     employeeBookingTable = new QTableWidget;
     employeeBookingTable->setColumnCount(10);
     employeeBookingTable->setHorizontalHeaderLabels(
-        {"ID", "TÃ i khoáº£n", "MÃ£ KS", "Sá»‘ phÃ²ng", "Loáº¡i phÃ²ng",
-         "Sá»‘ Ä‘Ãªm", "Tá»•ng tiá»n", "NgÃ y nháº­n", "Thá»i gian Ä‘áº·t", "Tráº¡ng thÃ¡i"});
+        {"ID", "Tài khoản", "Mã KS", "Số phòng", "Loại phòng",
+         "Số đêm", "Tổng tiền", "Ngày nhận", "Thời gian đặt", "Trạng thái"});
     employeeBookingTable->setSelectionBehavior(QAbstractItemView::SelectRows);
     employeeBookingTable->setEditTriggers(QAbstractItemView::NoEditTriggers);
     employeeBookingTable->setAlternatingRowColors(true);
@@ -2327,7 +2327,7 @@ QWidget *MainWindow::createEmployeePortalPage()
     employeeBookingTable->horizontalHeader()->setMinimumHeight(42);
     employeeBookingTable->verticalHeader()->setDefaultSectionSize(42);
     btLayout->addWidget(employeeBookingTable, 1);
-    employeeTabs->addTab(bookingTab, "Quáº£n lÃ½ Ä‘áº·t phÃ²ng");
+    employeeTabs->addTab(bookingTab, "Quản lý đặt phòng");
 
     // Tab 2: Service requests
     QWidget *serviceTab = new QWidget;
@@ -2336,9 +2336,9 @@ QWidget *MainWindow::createEmployeePortalPage()
     stLayout->setContentsMargins(16, 14, 16, 14);
     stLayout->setSpacing(12);
     QHBoxLayout *sActions = new QHBoxLayout;
-    QPushButton *approveService = new QPushButton("âœ“  Duyá»‡t yÃªu cáº§u");
-    QPushButton *rejectService = new QPushButton("âœ–  Tá»« chá»‘i");
-    QPushButton *completeService = new QPushButton("â˜…  XÃ¡c nháº­n hoÃ n thÃ nh");
+    QPushButton *approveService = new QPushButton("✓  Duyệt yêu cầu");
+    QPushButton *rejectService = new QPushButton("✖  Từ chối");
+    QPushButton *completeService = new QPushButton("★  Xác nhận hoàn thành");
     approveService->setObjectName("SuccessBtn");
     rejectService->setObjectName("DangerBtn");
     for (QPushButton *b : {approveService, rejectService, completeService}) {
@@ -2347,17 +2347,17 @@ QWidget *MainWindow::createEmployeePortalPage()
         sActions->addWidget(b);
     }
     sActions->addStretch();
-    QLabel *multiHint = new QLabel("Máº¹o: giá»¯ Ctrl Ä‘á»ƒ chá»n nhiá»u dÃ²ng, hoáº·c báº¥m nÃºt Ä‘á»ƒ má»Ÿ danh sÃ¡ch chá»n nhiá»u.");
-    multiHint->setStyleSheet("color: #64748B; font-size: 12px;");
+    QLabel *multiHint = new QLabel("Mẹo: giữ Ctrl để chọn nhiều dòng, hoặc bấm nút để mở danh sách chọn nhiều.");
+    multiHint->setStyleSheet("color: #A8DFFF; font-size: 12px;");
     sActions->addWidget(multiHint);
     stLayout->addLayout(sActions);
 
     employeeServiceTable = new QTableWidget;
     employeeServiceTable->setColumnCount(11);
     employeeServiceTable->setHorizontalHeaderLabels(
-        {"MÃ£ YC", "Booking", "KhÃ¡ch hÃ ng", "MÃ£ KS", "Dá»‹ch vá»¥",
-         "Sá»‘ lÆ°á»£ng", "ÄÆ¡n vá»‹", "Tá»•ng tiá»n", "Ghi chÃº", "Tráº¡ng thÃ¡i",
-         "Thá»i gian Ä‘áº·t"});
+        {"Mã YC", "Booking", "Khách hàng", "Mã KS", "Dịch vụ",
+         "Số lượng", "Đơn vị", "Tổng tiền", "Ghi chú", "Trạng thái",
+         "Thời gian đặt"});
     employeeServiceTable->setSelectionBehavior(QAbstractItemView::SelectRows);
     employeeServiceTable->setSelectionMode(QAbstractItemView::ExtendedSelection);
     employeeServiceTable->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -2367,7 +2367,7 @@ QWidget *MainWindow::createEmployeePortalPage()
     employeeServiceTable->horizontalHeader()->setMinimumHeight(42);
     employeeServiceTable->verticalHeader()->setDefaultSectionSize(42);
     stLayout->addWidget(employeeServiceTable, 1);
-    employeeTabs->addTab(serviceTab, "YÃªu cáº§u dá»‹ch vá»¥");
+    employeeTabs->addTab(serviceTab, "Yêu cầu dịch vụ");
 
     layout->addWidget(employeeTabs, 1);
 
@@ -2399,27 +2399,27 @@ QWidget *MainWindow::createTablePage(const QString &title,
     QVBoxLayout *titleCol = new QVBoxLayout;
     titleCol->setSpacing(2);
     QLabel *titleLabel = new QLabel(title);
-    titleLabel->setStyleSheet("font-size: 22px; font-weight: 800; color: #0F172A;");
-    QLabel *sub = new QLabel("Quáº£n lÃ½ dá»¯ liá»‡u " + title.toLower() + " trong há»‡ thá»‘ng");
-    sub->setStyleSheet("color: #64748B; font-size: 13px;");
+    titleLabel->setStyleSheet("font-size: 22px; font-weight: 800; color: #A8DFFF;");
+    QLabel *sub = new QLabel("Quản lý dữ liệu " + title.toLower() + " trong hệ thống");
+    sub->setStyleSheet("color: #A8DFFF; font-size: 13px;");
     titleCol->addWidget(titleLabel);
     titleCol->addWidget(sub);
     top->addLayout(titleCol);
     top->addStretch();
 
     if (hasAddButton) {
-        QPushButton *add = new QPushButton("+ ThÃªm má»›i");
+        QPushButton *add = new QPushButton("+ Thêm mới");
         add->setCursor(Qt::PointingHandCursor);
         add->setMinimumHeight(38);
-        if (title == "KhÃ¡ch sáº¡n")
+        if (title == "Khách sạn")
             connect(add, &QPushButton::clicked, this, &MainWindow::addHotel);
-        else if (title == "PhÃ²ng")
+        else if (title == "Phòng")
             connect(add, &QPushButton::clicked, this, &MainWindow::addRoom);
-        else if (title == "KhÃ¡ch hÃ ng")
+        else if (title == "Khách hàng")
             connect(add, &QPushButton::clicked, this, &MainWindow::addCustomer);
-        else if (title == "Äáº·t phÃ²ng")
+        else if (title == "Đặt phòng")
             connect(add, &QPushButton::clicked, this, &MainWindow::addBooking);
-        else if (title == "Dá»‹ch vá»¥")
+        else if (title == "Dịch vụ")
             connect(add, &QPushButton::clicked, this, &MainWindow::addService);
         top->addWidget(add);
     }
@@ -2432,25 +2432,25 @@ QWidget *MainWindow::createTablePage(const QString &title,
         connect(button, &QPushButton::clicked, this, handler);
         top->addWidget(button);
     };
-    if (title == "KhÃ¡ch sáº¡n") {
-        addAction("Sá»­a", &MainWindow::editHotel);
-        addAction("XÃ³a", &MainWindow::deleteHotel, "DangerBtn");
-    } else if (title == "PhÃ²ng") {
-        addAction("Sá»­a", &MainWindow::editRoom);
-        addAction("XÃ³a", &MainWindow::deleteRoom, "DangerBtn");
-    } else if (title == "KhÃ¡ch hÃ ng") {
-        addAction("Sá»­a", &MainWindow::editCustomer);
-        addAction("XÃ³a", &MainWindow::deleteCustomer, "DangerBtn");
-    } else if (title == "Äáº·t phÃ²ng") {
-        addAction("Sá»­a", &MainWindow::editBooking);
-        addAction("Há»§y", &MainWindow::cancelBooking, "DangerBtn");
-        addAction("XÃ³a", &MainWindow::deleteBooking, "DangerBtn");
-    } else if (title == "Dá»‹ch vá»¥") {
-        addAction("Sá»­a", &MainWindow::editService);
-        addAction("XÃ³a", &MainWindow::deleteService, "DangerBtn");
-        addAction("Duyá»‡t yÃªu cáº§u", &MainWindow::approveServiceRequest, "SuccessBtn");
-        addAction("Tá»« chá»‘i yÃªu cáº§u", &MainWindow::rejectServiceRequest, "DangerBtn");
-        addAction("Quáº£n lÃ½ Ä‘á»“ dÃ¹ng & áº£nh", &MainWindow::manageAmenityMenu);
+    if (title == "Khách sạn") {
+        addAction("Sửa", &MainWindow::editHotel);
+        addAction("Xóa", &MainWindow::deleteHotel, "DangerBtn");
+    } else if (title == "Phòng") {
+        addAction("Sửa", &MainWindow::editRoom);
+        addAction("Xóa", &MainWindow::deleteRoom, "DangerBtn");
+    } else if (title == "Khách hàng") {
+        addAction("Sửa", &MainWindow::editCustomer);
+        addAction("Xóa", &MainWindow::deleteCustomer, "DangerBtn");
+    } else if (title == "Đặt phòng") {
+        addAction("Sửa", &MainWindow::editBooking);
+        addAction("Hủy", &MainWindow::cancelBooking, "DangerBtn");
+        addAction("Xóa", &MainWindow::deleteBooking, "DangerBtn");
+    } else if (title == "Dịch vụ") {
+        addAction("Sửa", &MainWindow::editService);
+        addAction("Xóa", &MainWindow::deleteService, "DangerBtn");
+        addAction("Duyệt yêu cầu", &MainWindow::approveServiceRequest, "SuccessBtn");
+        addAction("Từ chối yêu cầu", &MainWindow::rejectServiceRequest, "DangerBtn");
+        addAction("Quản lý đồ dùng & ảnh", &MainWindow::manageAmenityMenu);
     }
     layout->addLayout(top);
 
@@ -2556,7 +2556,7 @@ void MainWindow::saveLines(const QString &fileName,
 {
     QFile file(dataFilePath(fileName));
     if (!file.open(QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate)) {
-        QMessageBox::warning(this, "Lá»—i", "KhÃ´ng thá»ƒ lÆ°u " + fileName);
+        QMessageBox::warning(this, "Lỗi", "Không thể lưu " + fileName);
         return;
     }
     QTextStream stream(&file);
@@ -2572,7 +2572,7 @@ void MainWindow::loadHotels()
         for (int c = 0; c < rows[r].size() && c < hotelTable->columnCount(); ++c) {
             QString value = rows[r][c];
             if (c == 3)
-                value = value.isEmpty() ? "ChÆ°a cÃ³" : "CÃ³ áº£nh";
+                value = value.isEmpty() ? "Chưa có" : "Có ảnh";
             hotelTable->setItem(r, c, new QTableWidgetItem(value));
         }
     }
@@ -2590,9 +2590,9 @@ void MainWindow::loadRooms()
         if (displayed.size() >= 4)
             displayed[3] = formatMoney(displayed[3]);
         if (displayed.size() >= 5)
-            displayed[4] = (displayed[4] == "1") ? "Trá»‘ng" : "ÄÃ£ Ä‘áº·t";
+            displayed[4] = (displayed[4] == "1") ? "Trống" : "Đã đặt";
         if (displayed.size() >= 6)
-            displayed[5] = displayed[5].isEmpty() ? "ChÆ°a cÃ³" : "CÃ³ áº£nh";
+            displayed[5] = displayed[5].isEmpty() ? "Chưa có" : "Có ảnh";
         for (int c = 0; c < displayed.size(); ++c)
             roomTable->setItem(r, c, new QTableWidgetItem(displayed[c]));
     }
@@ -2631,12 +2631,12 @@ void MainWindow::loadBookings()
             ++checkedInCount;
         if (row[12] == "1")
             ++checkedOutCount;
-        const QString status = row[12] == "1" ? "ÄÃ£ check-out"
-            : row[6] == "0" ? "ÄÃ£ há»§y"
-            : row[7] == "1" ? "ÄÃ£ check-in"
-            : row[3] == "0" ? "ChÆ°a cÃ³ phÃ²ng" : "Chá» check-in";
-        const QString displayedRoom = row[3] == "0" ? "ChÆ°a cÃ³ phÃ²ng" : row[3];
-        QString checkinTime = "ChÆ°a check-in";
+        const QString status = row[12] == "1" ? "Đã check-out"
+            : row[6] == "0" ? "Đã hủy"
+            : row[7] == "1" ? "Đã check-in"
+            : row[3] == "0" ? "Chưa có phòng" : "Chờ check-in";
+        const QString displayedRoom = row[3] == "0" ? "Chưa có phòng" : row[3];
+        QString checkinTime = "Chưa check-in";
         if (row[7] == "1") {
             bool timestampOk = false;
             const qint64 timestamp = row[9].toLongLong(&timestampOk);
@@ -2644,9 +2644,9 @@ void MainWindow::loadBookings()
                 ? QDateTime::fromSecsSinceEpoch(timestamp) : QDateTime();
             checkinTime = checkedInAt.isValid()
                 ? checkedInAt.toString("dd/MM/yyyy HH:mm:ss")
-                : "KhÃ´ng cÃ³ dá»¯ liá»‡u";
+                : "Không có dữ liệu";
         }
-        QString checkoutTime = "ChÆ°a check-out";
+        QString checkoutTime = "Chưa check-out";
         if (row[12] == "1") {
             bool timestampOk = false;
             const qint64 timestamp = row[13].toLongLong(&timestampOk);
@@ -2654,16 +2654,16 @@ void MainWindow::loadBookings()
                 ? QDateTime::fromSecsSinceEpoch(timestamp) : QDateTime();
             checkoutTime = checkedOutAt.isValid()
                 ? checkedOutAt.toString("dd/MM/yyyy HH:mm:ss")
-                : "KhÃ´ng cÃ³ dá»¯ liá»‡u";
+                : "Không có dữ liệu";
         }
-        const QString arrivalTime = row[14].isEmpty() ? "ChÆ°a chá»n" : row[14];
+        const QString arrivalTime = row[14].isEmpty() ? "Chưa chọn" : row[14];
         bool bookingTimeOk = false;
         const qint64 bookingTimestamp = originalFieldCount >= 9
             ? row[8].toLongLong(&bookingTimeOk) : 0;
         const QString bookingTime = bookingTimeOk && bookingTimestamp > 0
             ? QDateTime::fromSecsSinceEpoch(bookingTimestamp)
                   .toString("dd/MM/yyyy HH:mm:ss")
-            : "KhÃ´ng cÃ³ dá»¯ liá»‡u";
+            : "Không có dữ liệu";
         const QString plannedArrival = row[10] +
             (row[14].isEmpty() ? QString() : " " + row[14]);
         const QStringList displayed = {row[0], row[1], row[2], displayedRoom,
@@ -2831,15 +2831,15 @@ void MainWindow::updateSupportUnreadBadge()
     // Employee Inbox Button + Prominent Alert Banner + Sidebar Nav Badge
     if (employeeInboxButton) {
         if (empUnread > 0) {
-            employeeInboxButton->setText(QString("ðŸ””  Há»™p thÆ° CSKH  (%1 Má»šI)").arg(empUnread));
+            employeeInboxButton->setText(QString("🔔  Hộp thư CSKH  (%1 MỚI)").arg(empUnread));
             employeeInboxButton->setStyleSheet(
-                "QPushButton { background: #DC2626; color: white; border: 2px solid #991B1B;"
+                "QPushButton { background: #DC2626; color: #A8DFFF; border: 2px solid #991B1B;"
                 " border-radius: 9px; padding: 8px 16px; font-weight: 800; }"
                 "QPushButton:hover { background: #B91C1C; }");
         } else {
-            employeeInboxButton->setText("ðŸ’¬  Há»™p thÆ° CSKH");
+            employeeInboxButton->setText("💬  Hộp thư CSKH");
             employeeInboxButton->setStyleSheet(
-                "QPushButton { background: #4F46E5; color: white; border: none;"
+                "QPushButton { background: #4F46E5; color: #A8DFFF; border: none;"
                 " border-radius: 9px; padding: 8px 16px; font-weight: 600; }"
                 "QPushButton:hover { background: #4338CA; }");
         }
@@ -2848,15 +2848,15 @@ void MainWindow::updateSupportUnreadBadge()
         employeeUnreadBanner->setVisible(empUnread > 0);
         if (empUnread > 0)
             employeeUnreadBannerLabel->setText(
-                QString("ðŸ””  THÃ”NG BÃO: Báº¡n cÃ³ %1 tin nháº¯n má»›i tá»« khÃ¡ch hÃ ng Ä‘ang chá» pháº£n há»“i!")
+                QString("🔔  THÔNG BÁO: Bạn có %1 tin nhắn mới từ khách hàng đang chờ phản hồi!")
                     .arg(empUnread));
     }
     if (employeeNavButton) {
         if (empUnread > 0) {
-            employeeNavButton->setText(QString("  ðŸ””  Khu vá»±c nhÃ¢n viÃªn  (%1)").arg(empUnread));
+            employeeNavButton->setText(QString("  🔔  Khu vực nhân viên  (%1)").arg(empUnread));
             employeeNavButton->setProperty("hasUnread", true);
         } else {
-            employeeNavButton->setText("  â™§   Khu vá»±c nhÃ¢n viÃªn");
+            employeeNavButton->setText("  ♧   Khu vực nhân viên");
             employeeNavButton->setProperty("hasUnread", false);
         }
         employeeNavButton->style()->unpolish(employeeNavButton);
@@ -2866,38 +2866,38 @@ void MainWindow::updateSupportUnreadBadge()
         empUnreadMsgValue->setText(QString::number(empUnread));
         empUnreadMsgValue->setStyleSheet(empUnread > 0
             ? "color: #DC2626; font-size: 20px; font-weight: 800; border: none; background: transparent;"
-            : "color: #0F172A; font-size: 20px; font-weight: 800; border: none; background: transparent;");
+            : "color: #A8DFFF; font-size: 20px; font-weight: 800; border: none; background: transparent;");
     }
 
     // Customer Care Button + Prominent Alert Banner + Sidebar Nav Badge
     if (customerCareButton) {
         if (custUnread > 0) {
-            customerCareButton->setText(QString("ðŸ””  Xem %1 tin nháº¯n má»›i").arg(custUnread));
+            customerCareButton->setText(QString("🔔  Xem %1 tin nhắn mới").arg(custUnread));
             customerCareButton->setStyleSheet(
-                "QPushButton { background: #DC2626; color: white; border: none;"
+                "QPushButton { background: #DC2626; color: #A8DFFF; border: none;"
                 " border-radius: 8px; font-weight: 700; padding: 6px 14px; }"
                 "QPushButton:hover { background: #B91C1C; }");
         } else {
-            customerCareButton->setText("Má»Ÿ CSKH");
+            customerCareButton->setText("Mở CSKH");
             customerCareButton->setStyleSheet(
-                "QPushButton { background: #F1F5F9; color: #334155; border: none;"
+                "QPushButton { background: #F1F5F9; color: #A8DFFF; border: none;"
                 " border-radius: 8px; font-weight: 600; padding: 6px 14px; }"
-                "QPushButton:hover { background: #4F46E5; color: white; }");
+                "QPushButton:hover { background: #4F46E5; color: #A8DFFF; }");
         }
     }
     if (customerUnreadBanner && customerUnreadBannerLabel) {
         customerUnreadBanner->setVisible(custUnread > 0);
         if (custUnread > 0)
             customerUnreadBannerLabel->setText(
-                QString("ðŸ””  THÃ”NG BÃO: Báº¡n cÃ³ %1 tin nháº¯n má»›i tá»« lá»… tÃ¢n!")
+                QString("🔔  THÔNG BÁO: Bạn có %1 tin nhắn mới từ lễ tân!")
                     .arg(custUnread));
     }
     if (customerPortalButton) {
         if (custUnread > 0) {
-            customerPortalButton->setText(QString("  ðŸ””  Khu vá»±c khÃ¡ch  (%1)").arg(custUnread));
+            customerPortalButton->setText(QString("  🔔  Khu vực khách  (%1)").arg(custUnread));
             customerPortalButton->setProperty("hasUnread", true);
         } else {
-            customerPortalButton->setText("  â˜º   Khu vá»±c khÃ¡ch hÃ ng");
+            customerPortalButton->setText("  ☺   Khu vực khách hàng");
             customerPortalButton->setProperty("hasUnread", false);
         }
         customerPortalButton->style()->unpolish(customerPortalButton);
@@ -2930,10 +2930,10 @@ void MainWindow::refreshPortalSummaries()
     if (empCheckedInValue) empCheckedInValue->setText(QString::number(activeStays));
     if (empPendingServiceValue) empPendingServiceValue->setText(QString::number(pendingServices));
     if (employeeTabs && employeeTabs->count() >= 2) {
-        employeeTabs->setTabText(0, QString("Quáº£n lÃ½ Ä‘áº·t phÃ²ng  (%1)").arg(bookings.size()));
+        employeeTabs->setTabText(0, QString("Quản lý đặt phòng  (%1)").arg(bookings.size()));
         employeeTabs->setTabText(1, pendingServices > 0
-            ? QString("YÃªu cáº§u dá»‹ch vá»¥  (%1 chá» duyá»‡t)").arg(pendingServices)
-            : QString("YÃªu cáº§u dá»‹ch vá»¥  (%1)").arg(requests.size()));
+            ? QString("Yêu cầu dịch vụ  (%1 chờ duyệt)").arg(pendingServices)
+            : QString("Yêu cầu dịch vụ  (%1)").arg(requests.size()));
     }
 
     // Customer KPIs
@@ -2968,13 +2968,13 @@ void MainWindow::refreshAll()
         for (const QStringList &c : readPipeFile("customers.txt"))
             if (c.size() >= 3 && c[0] == currentCustomer) { fullName = c[2]; break; }
         customerSessionLabel->setText(currentCustomer.isEmpty()
-                                           ? "ChÆ°a Ä‘Äƒng nháº­p"
-                                           : QString("Xin chÃ o, %1 (@%2)").arg(fullName, currentCustomer));
+                                           ? "Chưa đăng nhập"
+                                           : QString("Xin chào, %1 (@%2)").arg(fullName, currentCustomer));
     }
     if (employeeSessionLabel) {
-        QString empInfo = "ChÆ°a Ä‘Äƒng nháº­p nhÃ¢n viÃªn";
+        QString empInfo = "Chưa đăng nhập nhân viên";
         if (currentAdmin) {
-            empInfo = "Quyá»n Quáº£n trá»‹ viÃªn â€¢ ToÃ n bá»™ há»‡ thá»‘ng khÃ¡ch sáº¡n";
+            empInfo = "Quyền Quản trị viên • Toàn bộ hệ thống khách sạn";
         } else if (!currentEmployee.isEmpty()) {
             QString fullName = currentEmployee;
             QString hotelId;
@@ -2984,25 +2984,25 @@ void MainWindow::refreshAll()
                     if (e.size() >= 5) hotelId = e[4];
                     break;
                 }
-            empInfo = QString("Xin chÃ o, %1 (@%2)%3")
+            empInfo = QString("Xin chào, %1 (@%2)%3")
                           .arg(fullName, currentEmployee,
-                               hotelId.isEmpty() ? "" : "  â€¢  Phá»¥ trÃ¡ch: " + hotelId);
+                               hotelId.isEmpty() ? "" : "  •  Phụ trách: " + hotelId);
         }
         employeeSessionLabel->setText(empInfo);
     }
     if (sidebarUserName && sidebarUserRole) {
         if (currentAdmin) {
-            sidebarUserName->setText("Quáº£n trá»‹ viÃªn");
-            sidebarUserRole->setText("ADMIN â€¢ @admin");
+            sidebarUserName->setText("Quản trị viên");
+            sidebarUserRole->setText("ADMIN • @admin");
         } else if (!currentEmployee.isEmpty()) {
             sidebarUserName->setText(currentEmployee);
-            sidebarUserRole->setText("NHÃ‚N VIÃŠN Lá»„ TÃ‚N");
+            sidebarUserRole->setText("NHÂN VIÊN LỄ TÂN");
         } else if (!currentCustomer.isEmpty()) {
             sidebarUserName->setText(currentCustomer);
-            sidebarUserRole->setText("KHÃCH HÃ€NG");
+            sidebarUserRole->setText("KHÁCH HÀNG");
         } else {
-            sidebarUserName->setText("ChÆ°a Ä‘Äƒng nháº­p");
-            sidebarUserRole->setText("KhÃ¡ch");
+            sidebarUserName->setText("Chưa đăng nhập");
+            sidebarUserRole->setText("Khách");
         }
     }
     refreshPortalSummaries();
@@ -3082,7 +3082,7 @@ void MainWindow::showEmployeePortal()
 int MainWindow::selectedRow(QTableWidget *table)
 {
     if (!table || !table->selectionModel() || !table->selectionModel()->hasSelection()) {
-        QMessageBox::information(this, "Chá»n dá»¯ liá»‡u", "HÃ£y chá»n má»™t dÃ²ng trÆ°á»›c.");
+        QMessageBox::information(this, "Chọn dữ liệu", "Hãy chọn một dòng trước.");
         return -1;
     }
     return table->selectionModel()->selectedRows().first().row();
@@ -3101,7 +3101,7 @@ void MainWindow::loadServices()
     for (int r = 0; r < rows.size(); ++r) {
         if (rows[r].size() < 5)
             continue;
-        const QString status = rows[r][4] == "1" ? "Äang hoáº¡t Ä‘á»™ng" : "Táº¡m dá»«ng";
+        const QString status = rows[r][4] == "1" ? "Đang hoạt động" : "Tạm dừng";
         const QStringList displayed = {rows[r][0], rows[r][1], rows[r][2],
                                        formatMoney(rows[r][3]), status};
         for (int c = 0; c < displayed.size(); ++c)
@@ -3159,18 +3159,18 @@ void MainWindow::loadServiceRequests()
                 hotelId = booking[2];
                 break;
             }
-        QString serviceName = "Dá»‹ch vá»¥ #" + request[2];
+        QString serviceName = "Dịch vụ #" + request[2];
         for (const QStringList &service : services)
             if (service.size() >= 2 && service[0] == request[2]) {
                 serviceName = service[1];
                 break;
             }
         const QString approvalStatus = request[8];
-        const QString status = approvalStatus == "1" ? "ÄÃ£ duyá»‡t"
-                             : approvalStatus == "2" ? "ÄÃ£ tá»« chá»‘i"
-                             : approvalStatus == "3" ? "ÄÃ£ há»§y"
-                             : approvalStatus == "4" ? "ÄÃ£ hoÃ n thÃ nh"
-                                                     : "Chá» duyá»‡t";
+        const QString status = approvalStatus == "1" ? "Đã duyệt"
+                             : approvalStatus == "2" ? "Đã từ chối"
+                             : approvalStatus == "3" ? "Đã hủy"
+                             : approvalStatus == "4" ? "Đã hoàn thành"
+                                                     : "Chờ duyệt";
         const QString note = request.size() >= 12 ? request[11] : "";
         bool requestTimeOk = false;
         const qint64 requestTimestamp = request.size() >= 13
@@ -3178,7 +3178,7 @@ void MainWindow::loadServiceRequests()
         const QString requestTime = requestTimeOk && requestTimestamp > 0
             ? QDateTime::fromSecsSinceEpoch(requestTimestamp)
                   .toString("dd/MM/yyyy HH:mm:ss")
-            : "KhÃ´ng cÃ³ dá»¯ liá»‡u";
+            : "Không có dữ liệu";
         const QStringList displayed = {
             request[0], request[1], request[3], hotelId, serviceName,
             request.size() >= 10 ? request[9] : "",
@@ -3200,32 +3200,32 @@ void MainWindow::loadServiceRequests()
 void MainWindow::manageAmenityMenu()
 {
     if (!currentAdmin) {
-        QMessageBox::information(this, "Quáº£n lÃ½ Ä‘á»“ dÃ¹ng",
-                                 "Chá»©c nÄƒng nÃ y chá»‰ dÃ nh cho quáº£n trá»‹ viÃªn.");
+        QMessageBox::information(this, "Quản lý đồ dùng",
+                                 "Chức năng này chỉ dành cho quản trị viên.");
         return;
     }
 
     QList<AmenityMenuItem> items = loadAmenityMenu();
     QDialog dialog(this);
-    dialog.setWindowTitle("Quáº£n lÃ½ Ä‘á»“ dÃ¹ng & áº£nh máº·t hÃ ng");
+    dialog.setWindowTitle("Quản lý đồ dùng & ảnh mặt hàng");
     dialog.resize(980, 620);
     dialog.setStyleSheet("QDialog { background: #F1F5F9; }");
     QVBoxLayout *layout = new QVBoxLayout(&dialog);
     layout->setContentsMargins(22, 18, 22, 18);
     layout->setSpacing(12);
 
-    QLabel *title = new QLabel("Danh má»¥c Ä‘á»“ dÃ¹ng khÃ¡ch sáº¡n");
-    title->setStyleSheet("font-size: 20px; font-weight: 800; color: #0F172A;");
+    QLabel *title = new QLabel("Danh mục đồ dùng khách sạn");
+    title->setStyleSheet("font-size: 20px; font-weight: 800; color: #A8DFFF;");
     QLabel *subtitle = new QLabel(
-        "ThÃªm loáº¡i Ä‘á»“ dÃ¹ng, nháº­p giÃ¡ vÃ  chá»n áº£nh Ä‘á»ƒ khÃ¡ch hÃ ng dá»… nháº­n diá»‡n.");
-    subtitle->setStyleSheet("color: #64748B;");
+        "Thêm loại đồ dùng, nhập giá và chọn ảnh để khách hàng dễ nhận diện.");
+    subtitle->setStyleSheet("color: #A8DFFF;");
     layout->addWidget(title);
     layout->addWidget(subtitle);
 
     QTableWidget *table = new QTableWidget;
     table->setColumnCount(6);
     table->setHorizontalHeaderLabels(
-        {"TÃªn máº·t hÃ ng", "ÄÆ¡n vá»‹", "Danh má»¥c", "GiÃ¡", "áº¢nh", "Tráº¡ng thÃ¡i"});
+        {"Tên mặt hàng", "Đơn vị", "Danh mục", "Giá", "Ảnh", "Trạng thái"});
     table->setSelectionBehavior(QAbstractItemView::SelectRows);
     table->setSelectionMode(QAbstractItemView::SingleSelection);
     table->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -3249,8 +3249,8 @@ void MainWindow::manageAmenityMenu()
             table->setItem(i, 3, new QTableWidgetItem(
                                formatMoney(QString::number(item.price, 'f', 0)) + " VND"));
             table->setItem(i, 4, new QTableWidgetItem(
-                               item.imagePath.isEmpty() ? "ChÆ°a cÃ³ áº£nh" : item.imagePath));
-            table->setItem(i, 5, new QTableWidgetItem("Hiá»ƒn thá»‹"));
+                               item.imagePath.isEmpty() ? "Chưa có ảnh" : item.imagePath));
+            table->setItem(i, 5, new QTableWidgetItem("Hiển thị"));
         }
     };
     refreshTable();
@@ -3259,34 +3259,34 @@ void MainWindow::manageAmenityMenu()
         AmenityMenuItem item = index >= 0 ? items[index] : AmenityMenuItem{};
         bool ok = false;
         const QString name = QInputDialog::getText(
-            &dialog, index >= 0 ? "Sá»­a Ä‘á»“ dÃ¹ng" : "ThÃªm Ä‘á»“ dÃ¹ng",
-            "TÃªn máº·t hÃ ng:", QLineEdit::Normal, item.name, &ok).trimmed();
+            &dialog, index >= 0 ? "Sửa đồ dùng" : "Thêm đồ dùng",
+            "Tên mặt hàng:", QLineEdit::Normal, item.name, &ok).trimmed();
         if (!ok || name.isEmpty() || name.contains('|'))
             return;
         const QString unit = QInputDialog::getText(
-            &dialog, "ÄÆ¡n vá»‹", "VÃ­ dá»¥: chai, lon, gÃ³i, cÃ¡i:",
-            QLineEdit::Normal, item.unit.isEmpty() ? "cÃ¡i" : item.unit, &ok).trimmed();
+            &dialog, "Đơn vị", "Ví dụ: chai, lon, gói, cái:",
+            QLineEdit::Normal, item.unit.isEmpty() ? "cái" : item.unit, &ok).trimmed();
         if (!ok || unit.isEmpty() || unit.contains('|'))
             return;
-        const QStringList categories = {"Äá»“ uá»‘ng", "Äá»“ Äƒn nháº¹", "Vá»‡ sinh cÃ¡ nhÃ¢n",
-                                        "Tiá»‡n Ã­ch phÃ²ng", "Äá»“ Äƒn nháº¹ & Tiá»‡n Ã­ch"};
+        const QStringList categories = {"Đồ uống", "Đồ ăn nhẹ", "Vệ sinh cá nhân",
+                                        "Tiện ích phòng", "Đồ ăn nhẹ & Tiện ích"};
         QString category;
-        if (!chooseVisibleCard(&dialog, "Danh má»¥c",
-                               "Chá»n danh má»¥c:",
+        if (!chooseVisibleCard(&dialog, "Danh mục",
+                               "Chọn danh mục:",
                                categories, category))
             return;
         const double price = QInputDialog::getDouble(
-            &dialog, "GiÃ¡", "GiÃ¡ bÃ¡n:", item.price, 0, 100000000, 0, &ok);
+            &dialog, "Giá", "Giá bán:", item.price, 0, 100000000, 0, &ok);
         if (!ok)
             return;
 
-        if (QMessageBox::question(&dialog, "áº¢nh máº·t hÃ ng",
-                                   "Báº¡n cÃ³ muá»‘n chá»n áº£nh cho máº·t hÃ ng nÃ y?",
+        if (QMessageBox::question(&dialog, "Ảnh mặt hàng",
+                                   "Bạn có muốn chọn ảnh cho mặt hàng này?",
                                    QMessageBox::Yes | QMessageBox::No) == QMessageBox::Yes) {
             QString safeName = name;
             safeName.replace(QRegularExpression("[^a-zA-Z0-9_-]"), "_");
             const QString imagePath = chooseAndStoreImage(
-                &dialog, "Chá»n áº£nh máº·t hÃ ng",
+                &dialog, "Chọn ảnh mặt hàng",
                 "amenity_" + safeName);
             if (!imagePath.isEmpty())
                 item.imagePath = imagePath;
@@ -3296,7 +3296,7 @@ void MainWindow::manageAmenityMenu()
         item.unit = unit;
         item.category = category;
         item.price = price;
-        if (item.iconText.isEmpty()) item.iconText = "ðŸ›";
+        if (item.iconText.isEmpty()) item.iconText = "🛍";
         if (item.iconBg.isEmpty()) item.iconBg = "#E0E7FF";
         if (item.iconFg.isEmpty()) item.iconFg = "#4338CA";
 
@@ -3309,12 +3309,12 @@ void MainWindow::manageAmenityMenu()
     };
 
     QHBoxLayout *buttons = new QHBoxLayout;
-    QPushButton *add = new QPushButton("+ ThÃªm Ä‘á»“ dÃ¹ng");
-    QPushButton *edit = new QPushButton("Sá»­a");
+    QPushButton *add = new QPushButton("+ Thêm đồ dùng");
+    QPushButton *edit = new QPushButton("Sửa");
     edit->setObjectName("SecondaryBtn");
-    QPushButton *remove = new QPushButton("XÃ³a");
+    QPushButton *remove = new QPushButton("Xóa");
     remove->setObjectName("DangerBtn");
-    QPushButton *close = new QPushButton("ÄÃ³ng");
+    QPushButton *close = new QPushButton("Đóng");
     close->setObjectName("SecondaryBtn");
     buttons->addWidget(add);
     buttons->addWidget(edit);
@@ -3327,8 +3327,8 @@ void MainWindow::manageAmenityMenu()
     QObject::connect(edit, &QPushButton::clicked, &dialog, [&] {
         const int row = table->currentRow();
         if (row < 0) {
-            QMessageBox::information(&dialog, "Chá»n máº·t hÃ ng",
-                                     "HÃ£y chá»n má»™t dÃ²ng cáº§n sá»­a.");
+            QMessageBox::information(&dialog, "Chọn mặt hàng",
+                                     "Hãy chọn một dòng cần sửa.");
             return;
         }
         editItem(row);
@@ -3336,12 +3336,12 @@ void MainWindow::manageAmenityMenu()
     QObject::connect(remove, &QPushButton::clicked, &dialog, [&] {
         const int row = table->currentRow();
         if (row < 0) {
-            QMessageBox::information(&dialog, "Chá»n máº·t hÃ ng",
-                                     "HÃ£y chá»n má»™t dÃ²ng cáº§n xÃ³a.");
+            QMessageBox::information(&dialog, "Chọn mặt hàng",
+                                     "Hãy chọn một dòng cần xóa.");
             return;
         }
-        if (QMessageBox::question(&dialog, "XÃ³a Ä‘á»“ dÃ¹ng",
-                                  "Báº¡n cÃ³ cháº¯c muá»‘n xÃ³a \"" + items[row].name + "\"?")
+        if (QMessageBox::question(&dialog, "Xóa đồ dùng",
+                                  "Bạn có chắc muốn xóa \"" + items[row].name + "\"?")
             != QMessageBox::Yes)
             return;
         items.removeAt(row);
@@ -3355,11 +3355,11 @@ void MainWindow::manageAmenityMenu()
 void MainWindow::addService()
 {
     bool ok = false;
-    const QString id = QInputDialog::getText(this, "ThÃªm dá»‹ch vá»¥", "MÃ£ dá»‹ch vá»¥:",
+    const QString id = QInputDialog::getText(this, "Thêm dịch vụ", "Mã dịch vụ:",
                                              QLineEdit::Normal, "", &ok).trimmed();
     if (!ok || id.isEmpty())
         return;
-    const QString name = QInputDialog::getText(this, "ThÃªm dá»‹ch vá»¥", "TÃªn dá»‹ch vá»¥:",
+    const QString name = QInputDialog::getText(this, "Thêm dịch vụ", "Tên dịch vụ:",
                                                QLineEdit::Normal, "", &ok).trimmed();
     if (!ok || name.isEmpty())
         return;
@@ -3368,23 +3368,23 @@ void MainWindow::addService()
                                "CONCIERGE", "MOTORBIKE", "CAR_RENTAL",
                                "CHAUFFEUR", "RIDE", "SHUTTLE"};
     QString type;
-    if (!chooseVisibleCard(this, "ThÃªm dá»‹ch vá»¥",
-                           "Chá»n loáº¡i dá»‹ch vá»¥:",
+    if (!chooseVisibleCard(this, "Thêm dịch vụ",
+                           "Chọn loại dịch vụ:",
                            types, type))
         return;
-    const double price = QInputDialog::getDouble(this, "ThÃªm dá»‹ch vá»¥",
-                                                 "ÄÆ¡n giÃ¡:", 0, 0, 100000000, 0, &ok);
+    const double price = QInputDialog::getDouble(this, "Thêm dịch vụ",
+                                                 "Đơn giá:", 0, 0, 100000000, 0, &ok);
     if (!ok)
         return;
     if (id.contains('|') || name.contains('|') || type.contains('|')) {
-        QMessageBox::warning(this, "Dá»¯ liá»‡u khÃ´ng há»£p lá»‡",
-                             "ThÃ´ng tin dá»‹ch vá»¥ khÃ´ng Ä‘Æ°á»£c chá»©a kÃ½ tá»± |.");
+        QMessageBox::warning(this, "Dữ liệu không hợp lệ",
+                             "Thông tin dịch vụ không được chứa ký tự |.");
         return;
     }
     QList<QStringList> rows = readPipeFile("services.txt");
     for (const QStringList &row : rows)
         if (!row.isEmpty() && row[0] == id) {
-            QMessageBox::warning(this, "TrÃ¹ng dá»¯ liá»‡u", "MÃ£ dá»‹ch vá»¥ Ä‘Ã£ tá»“n táº¡i.");
+            QMessageBox::warning(this, "Trùng dữ liệu", "Mã dịch vụ đã tồn tại.");
             return;
         }
     rows.append({id, name, type, QString::number(price, 'f', 0), "1"});
@@ -3403,28 +3403,28 @@ void MainWindow::editService()
         if (record.size() < 5 || record[0] != id)
             continue;
         bool ok = false;
-        const QString name = QInputDialog::getText(this, "Sá»­a dá»‹ch vá»¥", "TÃªn:",
+        const QString name = QInputDialog::getText(this, "Sửa dịch vụ", "Tên:",
                                                    QLineEdit::Normal, record[1], &ok).trimmed();
         if (!ok)
             return;
-        const double price = QInputDialog::getDouble(this, "Sá»­a dá»‹ch vá»¥", "ÄÆ¡n giÃ¡:",
+        const double price = QInputDialog::getDouble(this, "Sửa dịch vụ", "Đơn giá:",
                                                      record[3].toDouble(), 0, 100000000,
                                                      0, &ok);
         if (!ok)
             return;
-        const QStringList states = {"Táº¡m dá»«ng", "Äang hoáº¡t Ä‘á»™ng"};
+        const QStringList states = {"Tạm dừng", "Đang hoạt động"};
         QString state;
-        if (!chooseVisibleCard(this, "Sá»­a dá»‹ch vá»¥",
-                               "Chá»n tráº¡ng thÃ¡i:",
+        if (!chooseVisibleCard(this, "Sửa dịch vụ",
+                               "Chọn trạng thái:",
                                states, state))
             return;
         if (name.isEmpty() || name.contains('|')) {
-            QMessageBox::warning(this, "Dá»¯ liá»‡u khÃ´ng há»£p lá»‡", "TÃªn dá»‹ch vá»¥ khÃ´ng há»£p lá»‡.");
+            QMessageBox::warning(this, "Dữ liệu không hợp lệ", "Tên dịch vụ không hợp lệ.");
             return;
         }
         record[1] = name;
         record[3] = QString::number(price, 'f', 0);
-        record[4] = state == "Äang hoáº¡t Ä‘á»™ng" ? "1" : "0";
+        record[4] = state == "Đang hoạt động" ? "1" : "0";
         saveLines("services.txt", rows);
         refreshAll();
         return;
@@ -3437,8 +3437,8 @@ void MainWindow::deleteService()
     if (row < 0)
         return;
     const QString id = serviceTable->item(row, 0)->text();
-    if (QMessageBox::question(this, "XÃ³a dá»‹ch vá»¥",
-                              "XÃ¡c nháº­n xÃ³a dá»‹ch vá»¥ nÃ y?")
+    if (QMessageBox::question(this, "Xóa dịch vụ",
+                              "Xác nhận xóa dịch vụ này?")
         != QMessageBox::Yes)
         return;
     QList<QStringList> rows = readPipeFile("services.txt");
@@ -3452,7 +3452,7 @@ void MainWindow::deleteService()
 void MainWindow::customerRequestService()
 {
     if (currentCustomer.isEmpty()) {
-        QMessageBox::information(this, "Dá»‹ch vá»¥", "HÃ£y Ä‘Äƒng nháº­p tÃ i khoáº£n khÃ¡ch hÃ ng.");
+        QMessageBox::information(this, "Dịch vụ", "Hãy đăng nhập tài khoản khách hàng.");
         return;
     }
 
@@ -3465,8 +3465,8 @@ void MainWindow::customerRequestService()
             checkedInBookings.append(booking);
     }
     if (checkedInBookings.isEmpty()) {
-        QMessageBox::information(this, "Dá»‹ch vá»¥",
-                                 "Báº¡n cáº§n cÃ³ phÃ²ng Ä‘ang check-in Ä‘á»ƒ Ä‘áº·t dá»‹ch vá»¥.");
+        QMessageBox::information(this, "Dịch vụ",
+                                 "Bạn cần có phòng đang check-in để đặt dịch vụ.");
         return;
     }
 
@@ -3492,7 +3492,7 @@ void MainWindow::customerRequestService()
     }
 
     QDialog dialog(this);
-    dialog.setWindowTitle("Äáº·t dá»‹ch vá»¥ & Menu Ä‘á»“ dÃ¹ng thÃªm");
+    dialog.setWindowTitle("Đặt dịch vụ & Menu đồ dùng thêm");
     dialog.resize(1020, 760);
     dialog.setStyleSheet("QDialog { background: #F1F5F9; }");
     QVBoxLayout *root = new QVBoxLayout(&dialog);
@@ -3502,10 +3502,10 @@ void MainWindow::customerRequestService()
     // Header
     QVBoxLayout *hdr = new QVBoxLayout;
     hdr->setSpacing(2);
-    QLabel *title = new QLabel("Äáº·t dá»‹ch vá»¥ & Äá»“ dÃ¹ng thÃªm");
-    title->setStyleSheet("font-size: 20px; font-weight: 800; color: #0F172A;");
-    QLabel *sub = new QLabel("Táº¥t cáº£ phÃ²ng, dá»‹ch vá»¥ vÃ  menu mÃ³n Äƒn/nÆ°á»›c uá»‘ng Ä‘á»u hiá»ƒn thá»‹ sáºµn â€” chá»n NHIá»€U má»¥c cÃ¹ng lÃºc trong má»™t láº§n gá»­i.");
-    sub->setStyleSheet("color: #64748B; font-size: 13px;");
+    QLabel *title = new QLabel("Đặt dịch vụ & Đồ dùng thêm");
+    title->setStyleSheet("font-size: 20px; font-weight: 800; color: #A8DFFF;");
+    QLabel *sub = new QLabel("Tất cả phòng, dịch vụ và menu món ăn/nước uống đều hiển thị sẵn — chọn NHIỀU mục cùng lúc trong một lần gửi.");
+    sub->setStyleSheet("color: #A8DFFF; font-size: 13px;");
     hdr->addWidget(title);
     hdr->addWidget(sub);
     root->addLayout(hdr);
@@ -3519,14 +3519,14 @@ void MainWindow::customerRequestService()
     bl->setContentsMargins(2, 2, 10, 8);
     bl->setSpacing(16);
 
-    // 1. Booking selector â€” ALL checked-in bookings visible directly on screen
+    // 1. Booking selector — ALL checked-in bookings visible directly on screen
     QFrame *bookingBox = new QFrame;
     bookingBox->setStyleSheet("QFrame { background: #18150F; border: 1px solid #725826; border-radius: 14px; }");
     QVBoxLayout *bkl = new QVBoxLayout(bookingBox);
     bkl->setContentsMargins(16, 14, 16, 14);
     bkl->setSpacing(10);
-    QLabel *bkTitle = new QLabel("1. Chá»n phÃ²ng Ä‘ang lÆ°u trÃº (cÃ³ thá»ƒ chá»n nhiá»u phÃ²ng)");
-    bkTitle->setStyleSheet("font-size: 14px; font-weight: 700; color: #0F172A; border: none; background: transparent;");
+    QLabel *bkTitle = new QLabel("1. Chọn phòng đang lưu trú (có thể chọn nhiều phòng)");
+    bkTitle->setStyleSheet("font-size: 14px; font-weight: 700; color: #A8DFFF; border: none; background: transparent;");
     bkl->addWidget(bkTitle);
 
     QGridLayout *bkGrid = new QGridLayout;
@@ -3543,10 +3543,10 @@ void MainWindow::customerRequestService()
         QHBoxLayout *bcl = new QHBoxLayout(bCard);
         bcl->setContentsMargins(12, 8, 12, 8);
         QCheckBox *chk = new QCheckBox(
-            QString("Booking #%1  â€¢  PhÃ²ng %2 (%3)  â€¢  %4")
-                .arg(b[0], b[3] == "0" ? "ChÆ°a xáº¿p" : b[3], b[11], hotelName));
+            QString("Booking #%1  •  Phòng %2 (%3)  •  %4")
+                .arg(b[0], b[3] == "0" ? "Chưa xếp" : b[3], b[11], hotelName));
         chk->setCursor(Qt::PointingHandCursor);
-        chk->setStyleSheet("QCheckBox { font-weight: 600; color: #0F172A; background: transparent; border: none; }");
+        chk->setStyleSheet("QCheckBox { font-weight: 600; color: #A8DFFF; background: transparent; border: none; }");
         if (i == 0) chk->setChecked(true);
         QObject::connect(chk, &QCheckBox::toggled, bCard, [bCard](bool checked) {
             bCard->setStyleSheet(checked
@@ -3564,11 +3564,11 @@ void MainWindow::customerRequestService()
 
     // Track total live summary
     QLabel *footerSummary = new QLabel;
-    footerSummary->setStyleSheet("font-size: 13px; font-weight: 700; color: #334155; border: none; background: transparent;");
+    footerSummary->setStyleSheet("font-size: 13px; font-weight: 700; color: #A8DFFF; border: none; background: transparent;");
     QLabel *footerTotal = new QLabel;
     footerTotal->setStyleSheet("font-size: 18px; font-weight: 800; color: #4F46E5; border: none; background: transparent;");
 
-    // 2. Restaurant / Cafe Menu for Äá»“ dÃ¹ng thÃªm (AMENITY)
+    // 2. Restaurant / Cafe Menu for Đồ dùng thêm (AMENITY)
     const QList<AmenityMenuItem> menuItems = loadAmenityMenu();
     QList<QuantityStepper> amenitySteppers;
     QList<QFrame *> amenityCards;
@@ -3585,13 +3585,13 @@ void MainWindow::customerRequestService()
     QHBoxLayout *menuHeader = new QHBoxLayout;
     QVBoxLayout *mhLeft = new QVBoxLayout;
     mhLeft->setSpacing(2);
-    QLabel *menuTitle = new QLabel("Menu Ä‘á»“ dÃ¹ng thÃªm");
-    menuTitle->setStyleSheet("font-size: 15px; font-weight: 800; color: #0F172A; border: none; background: transparent;");
-    QLabel *menuSub = new QLabel("Thiáº¿t káº¿ dáº¡ng menu quÃ¡n Äƒn: nháº­p trá»±c tiáº¿p sá»‘ lÆ°á»£ng hoáº·c báº¥m dáº¥u - / + cáº¡nh tá»«ng mÃ³n.");
-    menuSub->setStyleSheet("font-size: 12px; color: #64748B; border: none; background: transparent;");
+    QLabel *menuTitle = new QLabel("Menu đồ dùng thêm");
+    menuTitle->setStyleSheet("font-size: 15px; font-weight: 800; color: #A8DFFF; border: none; background: transparent;");
+    QLabel *menuSub = new QLabel("Thiết kế dạng menu quán ăn: nhập trực tiếp số lượng hoặc bấm dấu - / + cạnh từng món.");
+    menuSub->setStyleSheet("font-size: 12px; color: #A8DFFF; border: none; background: transparent;");
     mhLeft->addWidget(menuTitle);
     mhLeft->addWidget(menuSub);
-    QPushButton *resetMenuBtn = new QPushButton("Äáº·t láº¡i menu (0)");
+    QPushButton *resetMenuBtn = new QPushButton("Đặt lại menu (0)");
     resetMenuBtn->setCursor(Qt::PointingHandCursor);
     resetMenuBtn->setObjectName("SecondaryBtn");
     menuHeader->addLayout(mhLeft);
@@ -3604,12 +3604,12 @@ void MainWindow::customerRequestService()
     menuColHeader->setStyleSheet("QFrame { background: #18150F; border: 1px solid #725826; border-radius: 8px; }");
     QHBoxLayout *mchl = new QHBoxLayout(menuColHeader);
     mchl->setContentsMargins(12, 6, 12, 6);
-    QLabel *ch1 = new QLabel("MÃ“N / Sáº¢N PHáº¨M");
-    QLabel *ch2 = new QLabel("ÄÆ N GIÃ");
-    QLabel *ch3 = new QLabel("Sá» LÆ¯á»¢NG (- / NHáº¬P / +)");
-    QLabel *ch4 = new QLabel("THÃ€NH TIá»€N");
+    QLabel *ch1 = new QLabel("MÓN / SẢN PHẨM");
+    QLabel *ch2 = new QLabel("ĐƠN GIÁ");
+    QLabel *ch3 = new QLabel("SỐ LƯỢNG (- / NHẬP / +)");
+    QLabel *ch4 = new QLabel("THÀNH TIỀN");
     for (QLabel *lbl : {ch1, ch2, ch3, ch4})
-        lbl->setStyleSheet("font-size: 11px; font-weight: 700; color: #64748B; border: none; background: transparent;");
+        lbl->setStyleSheet("font-size: 11px; font-weight: 700; color: #A8DFFF; border: none; background: transparent;");
     ch2->setFixedWidth(120); ch2->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
     ch3->setFixedWidth(155); ch3->setAlignment(Qt::AlignCenter);
     ch4->setFixedWidth(120); ch4->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
@@ -3657,21 +3657,21 @@ void MainWindow::customerRequestService()
         QVBoxLayout *nameCol = new QVBoxLayout;
         nameCol->setSpacing(2);
         QLabel *nameLbl = new QLabel(item.name);
-        nameLbl->setStyleSheet("font-size: 14px; font-weight: 700; color: #0F172A; border: none; background: transparent;");
-        QLabel *unitLbl = new QLabel("ÄÆ¡n vá»‹ tÃ­nh: " + item.unit);
-        unitLbl->setStyleSheet("font-size: 12px; color: #64748B; border: none; background: transparent;");
+        nameLbl->setStyleSheet("font-size: 14px; font-weight: 700; color: #A8DFFF; border: none; background: transparent;");
+        QLabel *unitLbl = new QLabel("Đơn vị tính: " + item.unit);
+        unitLbl->setStyleSheet("font-size: 12px; color: #A8DFFF; border: none; background: transparent;");
         nameCol->addWidget(nameLbl);
         nameCol->addWidget(unitLbl);
 
         QLabel *priceLbl = new QLabel(formatMoney(QString::number(item.price, 'f', 0)) + " VND");
         priceLbl->setFixedWidth(120);
         priceLbl->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
-        priceLbl->setStyleSheet("font-size: 14px; font-weight: 700; color: #334155; border: none; background: transparent;");
+        priceLbl->setStyleSheet("font-size: 14px; font-weight: 700; color: #A8DFFF; border: none; background: transparent;");
 
         QLabel *subtotalLbl = new QLabel("0 VND");
         subtotalLbl->setFixedWidth(120);
         subtotalLbl->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
-        subtotalLbl->setStyleSheet("font-size: 14px; font-weight: 700; color: #94A3B8; border: none; background: transparent;");
+        subtotalLbl->setStyleSheet("font-size: 14px; font-weight: 700; color: #A8DFFF; border: none; background: transparent;");
 
         QuantityStepper stepper = createQuantityStepper(0, 0, 99, [&updateTotals](int) {
             if (updateTotals) updateTotals();
@@ -3696,7 +3696,7 @@ void MainWindow::customerRequestService()
         amenitySubtotals.append(subtotalLbl);
     }
 
-    QLabel *menuSubtotalBar = new QLabel("Táº¡m tÃ­nh Ä‘á»“ dÃ¹ng thÃªm: 0 mÃ³n â€¢ 0 VND");
+    QLabel *menuSubtotalBar = new QLabel("Tạm tính đồ dùng thêm: 0 món • 0 VND");
     menuSubtotalBar->setAlignment(Qt::AlignRight);
     menuSubtotalBar->setStyleSheet(
         "background: #EEF2FF; color: #3730A3; border-radius: 9px;"
@@ -3704,7 +3704,7 @@ void MainWindow::customerRequestService()
     ml->addWidget(menuSubtotalBar);
     bl->addWidget(menuBox);
 
-    // 3. Other Services â€” ALL active services displayed directly with multi-select checkboxes + inline stepper
+    // 3. Other Services — ALL active services displayed directly with multi-select checkboxes + inline stepper
     struct ServiceRowUI {
         QStringList data;
         QString unit;
@@ -3716,9 +3716,9 @@ void MainWindow::customerRequestService()
     QList<ServiceRowUI> serviceRows;
 
     auto unitForService = [](const QString &type) -> QString {
-        if (type == "MOTORBIKE" || type == "CAR_RENTAL") return "ngÃ y";
+        if (type == "MOTORBIKE" || type == "CAR_RENTAL") return "ngày";
         if (type == "RIDE" || type == "CHAUFFEUR" || type == "SHUTTLE") return "km";
-        return "yÃªu cáº§u";
+        return "yêu cầu";
     };
 
     auto addServiceSection = [&](const QString &sectionTitle, const QList<QStringList> &list) {
@@ -3729,7 +3729,7 @@ void MainWindow::customerRequestService()
         sl->setContentsMargins(16, 14, 16, 14);
         sl->setSpacing(10);
         QLabel *st = new QLabel(sectionTitle);
-        st->setStyleSheet("font-size: 14px; font-weight: 700; color: #0F172A; border: none; background: transparent;");
+        st->setStyleSheet("font-size: 14px; font-weight: 700; color: #A8DFFF; border: none; background: transparent;");
         sl->addWidget(st);
 
         QGridLayout *sg = new QGridLayout;
@@ -3751,19 +3751,19 @@ void MainWindow::customerRequestService()
             chk->setMinimumHeight(26);
             chk->setStyleSheet(
                 "QCheckBox { text-align: left; font-size: 13px; font-weight: 700;"
-                " color: #0F172A; background: transparent; border: none;"
+                " color: #A8DFFF; background: transparent; border: none;"
                 " padding: 2px 0; }"
                 "QCheckBox::indicator { width: 0px; height: 0px; }");
             QObject::connect(chk, &QCheckBox::toggled, chk, [chk](bool checked) {
                 QString name = chk->text();
-                name.remove(QRegularExpression("^[+âœ“] "));
-                chk->setText((checked ? "âœ“ " : "+ ") + name);
+                name.remove(QRegularExpression("^[+✓] "));
+                chk->setText((checked ? "✓ " : "+ ") + name);
             });
 
             QHBoxLayout *priceRow = new QHBoxLayout;
             QLabel *pr = new QLabel(price > 0
                 ? formatMoney(svc[3]) + " VND / " + unit
-                : "Miá»…n phÃ­ / theo thá»±c táº¿");
+                : "Miễn phí / theo thực tế");
             pr->setStyleSheet("font-size: 12px; color: #4F46E5; font-weight: 600; border: none; background: transparent;");
             QLabel *subLbl = new QLabel("");
             subLbl->setStyleSheet("font-size: 12px; color: #15803D; font-weight: 700; border: none; background: transparent;");
@@ -3774,12 +3774,12 @@ void MainWindow::customerRequestService()
             QLineEdit *serviceNote = new QLineEdit;
             serviceNote->setPlaceholderText(
                 svc[2] == "RESTAURANT"
-                    ? "TÃªn mÃ³n, ngÃ y giá», sá»‘ ngÆ°á»i..."
-                    : "Ghi chÃº yÃªu cáº§u cho nhÃ¢n viÃªn...");
+                    ? "Tên món, ngày giờ, số người..."
+                    : "Ghi chú yêu cầu cho nhân viên...");
             serviceNote->setMinimumHeight(34);
             serviceNote->setStyleSheet(
                 "QLineEdit { background: #18150F; border: 1px solid #725826;"
-                " border-radius: 8px; padding: 6px 10px; color: #B9E6FF; }");
+                " border-radius: 8px; padding: 6px 10px; color: #A8DFFF; }");
 
             QObject::connect(chk, &QCheckBox::toggled, card, [&updateTotals](bool) {
                 if (updateTotals) updateTotals();
@@ -3795,18 +3795,18 @@ void MainWindow::customerRequestService()
         bl->addWidget(box);
     };
 
-    addServiceSection("3. Dá»‹ch vá»¥ trong khÃ¡ch sáº¡n (chá»n nhiá»u)", hotelServices);
-    addServiceSection("4. Dá»‹ch vá»¥ ngoÃ i & PhÆ°Æ¡ng tiá»‡n (chá»n nhiá»u)", outsideServices);
+    addServiceSection("3. Dịch vụ trong khách sạn (chọn nhiều)", hotelServices);
+    addServiceSection("4. Dịch vụ ngoài & Phương tiện (chọn nhiều)", outsideServices);
 
     // Note box
     QFrame *noteBox = new QFrame;
     noteBox->setStyleSheet("QFrame { background: #18150F; border: 1px solid #725826; border-radius: 14px; }");
     QHBoxLayout *nl = new QHBoxLayout(noteBox);
     nl->setContentsMargins(16, 12, 16, 12);
-    QLabel *noteLbl = new QLabel("Ghi chÃº thÃªm:");
-    noteLbl->setStyleSheet("font-weight: 700; color: #334155; border: none; background: transparent;");
+    QLabel *noteLbl = new QLabel("Ghi chú thêm:");
+    noteLbl->setStyleSheet("font-weight: 700; color: #A8DFFF; border: none; background: transparent;");
     QLineEdit *noteEdit = new QLineEdit;
-    noteEdit->setPlaceholderText("VÃ­ dá»¥: Ã­t Ä‘Ã¡, mang lÃªn lÃºc 19:00, thÃªm khÄƒn...");
+    noteEdit->setPlaceholderText("Ví dụ: ít đá, mang lên lúc 19:00, thêm khăn...");
     nl->addWidget(noteLbl);
     nl->addWidget(noteEdit, 1);
     bl->addWidget(noteBox);
@@ -3825,10 +3825,10 @@ void MainWindow::customerRequestService()
     fCol->addWidget(footerTotal);
     fl->addLayout(fCol);
     fl->addStretch();
-    QPushButton *cancelBtn = new QPushButton("ÄÃ³ng");
+    QPushButton *cancelBtn = new QPushButton("Đóng");
     cancelBtn->setObjectName("SecondaryBtn");
     cancelBtn->setMinimumHeight(42);
-    QPushButton *submitBtn = new QPushButton("Gá»­i táº¥t cáº£ yÃªu cáº§u");
+    QPushButton *submitBtn = new QPushButton("Gửi tất cả yêu cầu");
     submitBtn->setCursor(Qt::PointingHandCursor);
     submitBtn->setMinimumHeight(42);
     submitBtn->setMinimumWidth(190);
@@ -3847,12 +3847,12 @@ void MainWindow::customerRequestService()
             amenitySubtotals[i]->setText(formatMoney(QString::number(line, 'f', 0)) + " VND");
             amenitySubtotals[i]->setStyleSheet(q > 0
                 ? "font-size: 14px; font-weight: 800; color: #4F46E5; border: none; background: transparent;"
-                : "font-size: 14px; font-weight: 600; color: #94A3B8; border: none; background: transparent;");
+                : "font-size: 14px; font-weight: 600; color: #A8DFFF; border: none; background: transparent;");
             amenityCards[i]->setStyleSheet(q > 0
                 ? "QFrame { background: #EEF2FF; border: 2px solid #4F46E5; border-radius: 11px; }"
                 : "QFrame { background: #18150F; border: 1px solid #725826; border-radius: 11px; }");
         }
-        menuSubtotalBar->setText(QString("Táº¡m tÃ­nh Ä‘á»“ dÃ¹ng thÃªm: %1 mÃ³n  â€¢  %2 VND")
+        menuSubtotalBar->setText(QString("Tạm tính đồ dùng thêm: %1 món  •  %2 VND")
                                      .arg(amenityQty)
                                      .arg(formatMoney(QString::number(amenityTotal, 'f', 0))));
 
@@ -3869,7 +3869,7 @@ void MainWindow::customerRequestService()
                 svcTotal += line;
                 row.subtotal->setText(line > 0
                     ? formatMoney(QString::number(line, 'f', 0)) + " VND"
-                    : "ÄÃ£ chá»n");
+                    : "Đã chọn");
             } else {
                 row.subtotal->setText("");
             }
@@ -3879,9 +3879,9 @@ void MainWindow::customerRequestService()
         for (QCheckBox *c : bookingChecks) if (c->isChecked()) ++selectedBookings;
         const double perBooking = amenityTotal + svcTotal;
         const double grand = perBooking * qMax(0, selectedBookings);
-        footerSummary->setText(QString("ÄÃ£ chá»n: %1 phÃ²ng  â€¢  %2 mÃ³n Ä‘á»“ dÃ¹ng  â€¢  %3 dá»‹ch vá»¥")
+        footerSummary->setText(QString("Đã chọn: %1 phòng  •  %2 món đồ dùng  •  %3 dịch vụ")
                                    .arg(selectedBookings).arg(amenityQty).arg(svcCount));
-        footerTotal->setText("Tá»•ng dá»± kiáº¿n: " + formatMoney(QString::number(grand, 'f', 0)) + " VND");
+        footerTotal->setText("Tổng dự kiến: " + formatMoney(QString::number(grand, 'f', 0)) + " VND");
     };
 
     QObject::connect(resetMenuBtn, &QPushButton::clicked, &dialog, [&] {
@@ -3895,12 +3895,12 @@ void MainWindow::customerRequestService()
             if (bookingChecks[i]->isChecked())
                 chosenBookings.append(checkedInBookings[i][0]);
         if (chosenBookings.isEmpty()) {
-            QMessageBox::information(&dialog, "Dá»‹ch vá»¥", "HÃ£y chá»n Ã­t nháº¥t 1 phÃ²ng Ä‘ang lÆ°u trÃº.");
+            QMessageBox::information(&dialog, "Dịch vụ", "Hãy chọn ít nhất 1 phòng đang lưu trú.");
             return;
         }
         const QString userNote = noteEdit->text().trimmed();
         if (userNote.contains('|')) {
-            QMessageBox::warning(&dialog, "Dá»¯ liá»‡u khÃ´ng há»£p lá»‡", "Ghi chÃº khÃ´ng Ä‘Æ°á»£c chá»©a kÃ½ tá»± |.");
+            QMessageBox::warning(&dialog, "Dữ liệu không hợp lệ", "Ghi chú không được chứa ký tự |.");
             return;
         }
 
@@ -3922,8 +3922,8 @@ void MainWindow::customerRequestService()
             if (row.check->isChecked()) ++selectedServices;
 
         if (amenityQty == 0 && selectedServices == 0) {
-            QMessageBox::information(&dialog, "Dá»‹ch vá»¥",
-                                     "HÃ£y chá»n Ã­t nháº¥t 1 mÃ³n Ä‘á»“ dÃ¹ng thÃªm hoáº·c 1 dá»‹ch vá»¥.");
+            QMessageBox::information(&dialog, "Dịch vụ",
+                                     "Hãy chọn ít nhất 1 món đồ dùng thêm hoặc 1 dịch vụ.");
             return;
         }
 
@@ -3938,12 +3938,12 @@ void MainWindow::customerRequestService()
         for (const QString &bId : chosenBookings) {
             if (amenityQty > 0) {
                 QString note = amenityDetails.join(", ");
-                if (!userNote.isEmpty()) note += " | Ghi chÃº: " + userNote;
+                if (!userNote.isEmpty()) note += " | Ghi chú: " + userNote;
                 note.replace('|', ';');
                 requests.append({QString::number(nextId++), bId, amenityServiceId, currentCustomer,
                                  "0", "0.0", "0",
                                  QString::number(amenityTotal, 'f', 0), "0",
-                                 QString::number(amenityQty, 'f', 1), "mÃ³n", note,
+                                 QString::number(amenityQty, 'f', 1), "món", note,
                                  QString::number(now)});
                 ++createdCount;
             }
@@ -3953,15 +3953,15 @@ void MainWindow::customerRequestService()
                 const double total = unitPrice;
                 QString serviceNote = row.noteEdit->text().trimmed();
                 if (!serviceNote.isEmpty())
-                    serviceNote = "YÃªu cáº§u: " + serviceNote;
+                    serviceNote = "Yêu cầu: " + serviceNote;
                 if (!userNote.isEmpty()) {
                     if (!serviceNote.isEmpty()) serviceNote += " | ";
-                    serviceNote += "Ghi chÃº chung: " + userNote;
+                    serviceNote += "Ghi chú chung: " + userNote;
                 }
                 requests.append({QString::number(nextId++), bId, row.data[0], currentCustomer,
                                  "0", "0.0", QString::number(unitPrice, 'f', 0),
                                  QString::number(total, 'f', 0), "0",
-                                 "1.0", "yÃªu cáº§u", serviceNote,
+                                 "1.0", "yêu cầu", serviceNote,
                                  QString::number(now)});
                 ++createdCount;
             }
@@ -3969,8 +3969,8 @@ void MainWindow::customerRequestService()
 
         saveLines("rentals.txt", requests);
         refreshAll();
-        QMessageBox::information(&dialog, "Äáº·t dá»‹ch vá»¥ thÃ nh cÃ´ng",
-                                 QString("ÄÃ£ gá»­i %1 yÃªu cáº§u dá»‹ch vá»¥/Ä‘á»“ dÃ¹ng thÃªm.").arg(createdCount));
+        QMessageBox::information(&dialog, "Đặt dịch vụ thành công",
+                                 QString("Đã gửi %1 yêu cầu dịch vụ/đồ dùng thêm.").arg(createdCount));
         dialog.accept();
     });
 
@@ -3981,8 +3981,8 @@ void MainWindow::customerRequestService()
 void MainWindow::customerCare()
 {
     if (currentCustomer.isEmpty()) {
-        QMessageBox::information(this, "ChÄƒm sÃ³c khÃ¡ch hÃ ng",
-                                 "HÃ£y Ä‘Äƒng nháº­p tÃ i khoáº£n khÃ¡ch hÃ ng trÆ°á»›c.");
+        QMessageBox::information(this, "Chăm sóc khách hàng",
+                                 "Hãy đăng nhập tài khoản khách hàng trước.");
         return;
     }
 
@@ -3999,18 +3999,18 @@ void MainWindow::customerCare()
                 hotelName = hotel[1];
                 break;
             }
-        bookingChoices.append(QString("Booking #%1 | %2 | PhÃ²ng %3")
+        bookingChoices.append(QString("Booking #%1 | %2 | Phòng %3")
                                   .arg(booking[0], hotelName, booking[3]));
     }
     if (bookingChoices.isEmpty()) {
-        QMessageBox::information(this, "ChÄƒm sÃ³c khÃ¡ch hÃ ng",
-            "TÃ­nh nÄƒng nÃ y chá»‰ dÃ¹ng Ä‘Æ°á»£c khi báº¡n cÃ³ booking Ä‘ang check-in.");
+        QMessageBox::information(this, "Chăm sóc khách hàng",
+            "Tính năng này chỉ dùng được khi bạn có booking đang check-in.");
         return;
     }
 
     QString bookingChoice;
-    if (!chooseVisibleCard(this, "Chá»n booking",
-                           "Chá»n booking Ä‘ang lÆ°u trÃº:",
+    if (!chooseVisibleCard(this, "Chọn booking",
+                           "Chọn booking đang lưu trú:",
                            bookingChoices, bookingChoice))
         return;
     const QString bookingId = bookingChoice.section('|', 0, 0).mid(9).trimmed();
@@ -4025,39 +4025,39 @@ void MainWindow::customerCare()
             employees.append(QString("%1 | %2 | %3")
                                  .arg(employee[2], employee[3], employee[0]));
     if (employees.isEmpty()) {
-        QMessageBox::information(this, "ChÄƒm sÃ³c khÃ¡ch hÃ ng",
-            "KhÃ¡ch sáº¡n nÃ y chÆ°a cÃ³ tÃ i khoáº£n nhÃ¢n viÃªn lá»… tÃ¢n.");
+        QMessageBox::information(this, "Chăm sóc khách hàng",
+            "Khách sạn này chưa có tài khoản nhân viên lễ tân.");
         return;
     }
 
     QString action;
-    if (!chooseVisibleCard(this, "ChÄƒm sÃ³c khÃ¡ch hÃ ng",
-                           "Chá»n cÃ¡ch liÃªn há»‡:",
-                           {"Gá»i Ä‘iá»‡n", "Nháº¯n tin"}, action))
+    if (!chooseVisibleCard(this, "Chăm sóc khách hàng",
+                           "Chọn cách liên hệ:",
+                           {"Gọi điện", "Nhắn tin"}, action))
         return;
-    if (action == "Gá»i Ä‘iá»‡n") {
+    if (action == "Gọi điện") {
         QStringList contacts;
         for (const QString &employee : employees)
             contacts.append(employee.section('|', 0, 1).trimmed());
-        QMessageBox::information(this, "NhÃ¢n viÃªn lá»… tÃ¢n",
-                                 "Sá»‘ Ä‘iá»‡n thoáº¡i nhÃ¢n viÃªn phá»¥ trÃ¡ch:\n\n" +
+        QMessageBox::information(this, "Nhân viên lễ tân",
+                                 "Số điện thoại nhân viên phụ trách:\n\n" +
                                  contacts.join('\n'));
         return;
     }
 
     QString employeeChoice;
-    if (!chooseVisibleCard(this, "Chá»n nhÃ¢n viÃªn",
-                           "Chá»n nhÃ¢n viÃªn Ä‘á»ƒ nháº¯n tin:",
+    if (!chooseVisibleCard(this, "Chọn nhân viên",
+                           "Chọn nhân viên để nhắn tin:",
                            employees, employeeChoice))
         return;
     const QString employeeUsername = employeeChoice.section('|', 2, 2).trimmed();
 
     QDialog dialog(this);
-    dialog.setWindowTitle("TrÃ² chuyá»‡n vá»›i chÄƒm sÃ³c khÃ¡ch hÃ ng");
+    dialog.setWindowTitle("Trò chuyện với chăm sóc khách hàng");
     dialog.resize(650, 500);
     QVBoxLayout *layout = new QVBoxLayout(&dialog);
-    QLabel *heading = new QLabel("Trao Ä‘á»•i vá»›i " + employeeChoice.section('|', 0, 0).trimmed());
-    heading->setStyleSheet("font-size: 18px; font-weight: 700; color: #172033;");
+    QLabel *heading = new QLabel("Trao đổi với " + employeeChoice.section('|', 0, 0).trimmed());
+    heading->setStyleSheet("font-size: 18px; font-weight: 700; color: #A8DFFF;");
     QScrollArea *historyScroll = new QScrollArea;
     historyScroll->setWidgetResizable(true);
     historyScroll->setStyleSheet(
@@ -4070,13 +4070,13 @@ void MainWindow::customerCare()
     historyLayout->addStretch();
     historyScroll->setWidget(history);
     QLineEdit *message = new QLineEdit;
-    message->setPlaceholderText("Nháº­p tin nháº¯n tiáº¿ng Viá»‡tâ€¦");
-    QPushButton *send = new QPushButton("Gá»­i tin nháº¯n");
+    message->setPlaceholderText("Nhập tin nhắn tiếng Việt…");
+    QPushButton *send = new QPushButton("Gửi tin nhắn");
     QHBoxLayout *composer = new QHBoxLayout;
     composer->addWidget(message, 1);
     composer->addWidget(send);
     QHBoxLayout *quickReplies = new QHBoxLayout;
-    for (const QString reply : {"TÃ´i cáº§n há»— trá»£", "ÄÃ£ rÃµ, cáº£m Æ¡n", "TÃ´i cáº§n nhÃ¢n viÃªn Ä‘áº¿n phÃ²ng"}) {
+    for (const QString reply : {"Tôi cần hỗ trợ", "Đã rõ, cảm ơn", "Tôi cần nhân viên đến phòng"}) {
         QPushButton *quick = new QPushButton(reply);
         quick->setStyleSheet(
             "background: #EEF2FF; color: #4454C4; border: none;"
@@ -4148,12 +4148,12 @@ void MainWindow::customerCare()
             QLabel *body = new QLabel(fields[4]);
             body->setWordWrap(true);
             body->setStyleSheet(mine
-                ? "color: white; background: transparent;"
-                : "color: #26324B; background: transparent;");
+                ? "color: #A8DFFF; background: transparent;"
+                : "color: #A8DFFF; background: transparent;");
             QLabel *meta = new QLabel(fields[3]);
             meta->setStyleSheet(mine
                 ? "color: #DDE3FF; background: transparent; font-size: 10px;"
-                : "color: #69758B; background: transparent; font-size: 10px;");
+                : "color: #A8DFFF; background: transparent; font-size: 10px;");
             bubbleLayout->addWidget(body);
             bubbleLayout->addWidget(meta, 0, Qt::AlignRight);
             historyLayout->addWidget(bubble, 0,
@@ -4175,7 +4175,7 @@ void MainWindow::customerCare()
             return;
         QFile file(dataFilePath("support_chats.txt"));
         if (!file.open(QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text)) {
-            QMessageBox::warning(this, "ChÄƒm sÃ³c khÃ¡ch hÃ ng", "KhÃ´ng thá»ƒ lÆ°u tin nháº¯n.");
+            QMessageBox::warning(this, "Chăm sóc khách hàng", "Không thể lưu tin nhắn.");
             return;
         }
         QTextStream stream(&file);
@@ -4206,7 +4206,7 @@ void MainWindow::customerCancelService()
         if (request.size() < 9 || request[3] != currentCustomer ||
             (request[8] != "0" && request[8] != "1"))
             continue;
-        QString serviceName = "Dá»‹ch vá»¥ #" + request[2];
+        QString serviceName = "Dịch vụ #" + request[2];
         for (const QStringList &service : services)
             if (service.size() >= 2 && service[0] == request[2]) {
                 serviceName = service[1];
@@ -4215,21 +4215,21 @@ void MainWindow::customerCancelService()
         choices.append(QString("#%1 | %2 | %3 VND | %4")
                            .arg(request[0], serviceName,
                                 formatMoney(request.value(7)),
-                                request[8] == "0" ? "Chá» xÃ¡c nháº­n" : "ÄÃ£ xÃ¡c nháº­n"));
+                                request[8] == "0" ? "Chờ xác nhận" : "Đã xác nhận"));
     }
     if (choices.isEmpty()) {
-        QMessageBox::information(this, "YÃªu cáº§u dá»‹ch vá»¥",
-                                 "KhÃ´ng cÃ³ dá»‹ch vá»¥ nÃ o cÃ²n cÃ³ thá»ƒ há»§y.");
+        QMessageBox::information(this, "Yêu cầu dịch vụ",
+                                 "Không có dịch vụ nào còn có thể hủy.");
         return;
     }
     QString choice;
-    if (!chooseVisibleCard(this, "Há»§y dá»‹ch vá»¥",
-                           "Chá»n má»™t yÃªu cáº§u cáº§n há»§y:",
+    if (!chooseVisibleCard(this, "Hủy dịch vụ",
+                           "Chọn một yêu cầu cần hủy:",
                            choices, choice))
         return;
     const QString id = choice.section('|', 0, 0).remove('#').trimmed();
-    if (QMessageBox::question(this, "XÃ¡c nháº­n há»§y",
-                              "Báº¡n muá»‘n há»§y yÃªu cáº§u dá»‹ch vá»¥ nÃ y?") != QMessageBox::Yes)
+    if (QMessageBox::question(this, "Xác nhận hủy",
+                              "Bạn muốn hủy yêu cầu dịch vụ này?") != QMessageBox::Yes)
         return;
     for (QStringList &request : requests)
         if (request.size() >= 9 && request[0] == id &&
@@ -4238,7 +4238,7 @@ void MainWindow::customerCancelService()
             request[8] = "3";
             saveLines("rentals.txt", requests);
             refreshAll();
-            QMessageBox::information(this, "YÃªu cáº§u dá»‹ch vá»¥", "ÄÃ£ há»§y yÃªu cáº§u dá»‹ch vá»¥.");
+            QMessageBox::information(this, "Yêu cầu dịch vụ", "Đã hủy yêu cầu dịch vụ.");
             return;
         }
 }
@@ -4246,8 +4246,8 @@ void MainWindow::customerCancelService()
 void MainWindow::employeeChatInbox()
 {
     if (currentEmployee.isEmpty() || currentAdmin) {
-        QMessageBox::information(this, "Há»™p thÆ° CSKH",
-                                 "HÃ£y Ä‘Äƒng nháº­p báº±ng tÃ i khoáº£n nhÃ¢n viÃªn.");
+        QMessageBox::information(this, "Hộp thư CSKH",
+                                 "Hãy đăng nhập bằng tài khoản nhân viên.");
         return;
     }
     QStringList conversations;
@@ -4272,20 +4272,20 @@ void MainWindow::employeeChatInbox()
         }
     }
     if (conversations.isEmpty()) {
-        QMessageBox::information(this, "Há»™p thÆ° CSKH", "ChÆ°a cÃ³ tin nháº¯n khÃ¡ch hÃ ng.");
+        QMessageBox::information(this, "Hộp thư CSKH", "Chưa có tin nhắn khách hàng.");
         return;
     }
     QDialog inboxDialog(this);
-    inboxDialog.setWindowTitle("Há»™p thÆ° chÄƒm sÃ³c khÃ¡ch hÃ ng");
+    inboxDialog.setWindowTitle("Hộp thư chăm sóc khách hàng");
     inboxDialog.resize(760, 580);
     inboxDialog.setStyleSheet("QDialog { background: #F1F5F9; }");
     QVBoxLayout *inboxLayout = new QVBoxLayout(&inboxDialog);
     inboxLayout->setContentsMargins(22, 18, 22, 18);
     inboxLayout->setSpacing(12);
-    QLabel *inboxTitle = new QLabel("Cuá»™c trÃ² chuyá»‡n vá»›i khÃ¡ch hÃ ng");
-    inboxTitle->setStyleSheet("font-size: 20px; font-weight: 800; color: #0F172A;");
-    QLabel *inboxSub = new QLabel("Chá»n má»™t cuá»™c trÃ² chuyá»‡n Ä‘á»ƒ xem toÃ n bá»™ tin nháº¯n vÃ  pháº£n há»“i.");
-    inboxSub->setStyleSheet("color: #64748B;");
+    QLabel *inboxTitle = new QLabel("Cuộc trò chuyện với khách hàng");
+    inboxTitle->setStyleSheet("font-size: 20px; font-weight: 800; color: #A8DFFF;");
+    QLabel *inboxSub = new QLabel("Chọn một cuộc trò chuyện để xem toàn bộ tin nhắn và phản hồi.");
+    inboxSub->setStyleSheet("color: #A8DFFF;");
     inboxLayout->addWidget(inboxTitle);
     inboxLayout->addWidget(inboxSub);
 
@@ -4313,16 +4313,16 @@ void MainWindow::employeeChatInbox()
         avatar->setFixedSize(46, 46);
         avatar->setAlignment(Qt::AlignCenter);
         avatar->setStyleSheet(
-            "background: #4F46E5; color: white; border-radius: 23px;"
+            "background: #4F46E5; color: #A8DFFF; border-radius: 23px;"
             "font-size: 18px; font-weight: 800;");
         QVBoxLayout *textCol = new QVBoxLayout;
         QLabel *name = new QLabel(customer);
-        name->setStyleSheet("font-size: 14px; font-weight: 800; color: #0F172A; background: transparent; border: none;");
+        name->setStyleSheet("font-size: 14px; font-weight: 800; color: #A8DFFF; background: transparent; border: none;");
         QLabel *latest = new QLabel(latestMessageByCustomer.value(customer));
         latest->setWordWrap(true);
-        latest->setStyleSheet("font-size: 12px; color: #64748B; background: transparent; border: none;");
+        latest->setStyleSheet("font-size: 12px; color: #A8DFFF; background: transparent; border: none;");
         QLabel *time = new QLabel(latestTimeByCustomer.value(customer));
-        time->setStyleSheet("font-size: 11px; color: #94A3B8; background: transparent; border: none;");
+        time->setStyleSheet("font-size: 11px; color: #A8DFFF; background: transparent; border: none;");
         textCol->addWidget(name);
         textCol->addWidget(latest);
         textCol->addWidget(time);
@@ -4334,14 +4334,14 @@ void MainWindow::employeeChatInbox()
             badge->setFixedSize(30, 30);
             badge->setAlignment(Qt::AlignCenter);
             badge->setStyleSheet(
-                "background: #DC2626; color: white; border-radius: 15px;"
+                "background: #DC2626; color: #A8DFFF; border-radius: 15px;"
                 "font-size: 12px; font-weight: 800;");
             cardLayout->addWidget(badge);
         }
-        QPushButton *openCard = new QPushButton("Má»Ÿ");
+        QPushButton *openCard = new QPushButton("Mở");
         openCard->setFixedHeight(36);
         openCard->setStyleSheet(
-            "QPushButton { background: #4F46E5; color: white; border: none;"
+            "QPushButton { background: #4F46E5; color: #A8DFFF; border: none;"
             " border-radius: 8px; padding: 6px 14px; font-weight: 700; }"
             "QPushButton:hover { background: #4338CA; }");
         cardLayout->addWidget(openCard);
@@ -4355,7 +4355,7 @@ void MainWindow::employeeChatInbox()
     inboxBodyLayout->addStretch();
     inboxScroll->setWidget(inboxBody);
     inboxLayout->addWidget(inboxScroll, 1);
-    QPushButton *closeInbox = new QPushButton("ÄÃ³ng");
+    QPushButton *closeInbox = new QPushButton("Đóng");
     closeInbox->setObjectName("SecondaryBtn");
     inboxLayout->addWidget(closeInbox, 0, Qt::AlignRight);
     QObject::connect(closeInbox, &QPushButton::clicked, &inboxDialog, &QDialog::reject);
@@ -4364,11 +4364,11 @@ void MainWindow::employeeChatInbox()
     const QString customerUsername = selectedCustomer;
 
     QDialog dialog(this);
-    dialog.setWindowTitle("ChÄƒm sÃ³c khÃ¡ch hÃ ng Â· " + customerUsername);
+    dialog.setWindowTitle("Chăm sóc khách hàng · " + customerUsername);
     dialog.resize(650, 500);
     QVBoxLayout *layout = new QVBoxLayout(&dialog);
-    QLabel *heading = new QLabel("Cuá»™c trÃ² chuyá»‡n vá»›i " + customerUsername);
-    heading->setStyleSheet("font-size: 18px; font-weight: 700; color: #172033;");
+    QLabel *heading = new QLabel("Cuộc trò chuyện với " + customerUsername);
+    heading->setStyleSheet("font-size: 18px; font-weight: 700; color: #A8DFFF;");
     QScrollArea *historyScroll = new QScrollArea;
     historyScroll->setWidgetResizable(true);
     historyScroll->setStyleSheet(
@@ -4381,13 +4381,13 @@ void MainWindow::employeeChatInbox()
     historyLayout->addStretch();
     historyScroll->setWidget(history);
     QLineEdit *message = new QLineEdit;
-    message->setPlaceholderText("Nháº­p ná»™i dung tráº£ lá»iâ€¦");
-    QPushButton *send = new QPushButton("Gá»­i tráº£ lá»i");
+    message->setPlaceholderText("Nhập nội dung trả lời…");
+    QPushButton *send = new QPushButton("Gửi trả lời");
     QHBoxLayout *composer = new QHBoxLayout;
     composer->addWidget(message, 1);
     composer->addWidget(send);
     QHBoxLayout *quickReplies = new QHBoxLayout;
-    for (const QString reply : {"ÄÃ£ ghi nháº­n yÃªu cáº§u", "NhÃ¢n viÃªn sáº½ há»— trá»£ ngay", "Xin quÃ½ khÃ¡ch vui lÃ²ng Ä‘á»£i"}) {
+    for (const QString reply : {"Đã ghi nhận yêu cầu", "Nhân viên sẽ hỗ trợ ngay", "Xin quý khách vui lòng đợi"}) {
         QPushButton *quick = new QPushButton(reply);
         quick->setStyleSheet(
             "background: #EEF2FF; color: #4454C4; border: none;"
@@ -4458,12 +4458,12 @@ void MainWindow::employeeChatInbox()
             QLabel *body = new QLabel(fields[4]);
             body->setWordWrap(true);
             body->setStyleSheet(mine
-                ? "color: white; background: transparent;"
-                : "color: #26324B; background: transparent;");
+                ? "color: #A8DFFF; background: transparent;"
+                : "color: #A8DFFF; background: transparent;");
             QLabel *meta = new QLabel(fields[3]);
             meta->setStyleSheet(mine
                 ? "color: #DDE3FF; background: transparent; font-size: 10px;"
-                : "color: #69758B; background: transparent; font-size: 10px;");
+                : "color: #A8DFFF; background: transparent; font-size: 10px;");
             bubbleLayout->addWidget(body);
             bubbleLayout->addWidget(meta, 0, Qt::AlignRight);
             historyLayout->addWidget(bubble, 0,
@@ -4485,7 +4485,7 @@ void MainWindow::employeeChatInbox()
             return;
         QFile chatFile(dataFilePath("support_chats.txt"));
         if (!chatFile.open(QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text)) {
-            QMessageBox::warning(this, "Há»™p thÆ° CSKH", "KhÃ´ng thá»ƒ lÆ°u tin nháº¯n.");
+            QMessageBox::warning(this, "Hộp thư CSKH", "Không thể lưu tin nhắn.");
             return;
         }
         QTextStream stream(&chatFile);
@@ -4510,8 +4510,8 @@ void MainWindow::updateOwnAccount()
     const bool customerAccount = !currentCustomer.isEmpty();
     const bool employeeAccount = !currentEmployee.isEmpty() && !currentAdmin;
     if (!currentAdmin && !customerAccount && !employeeAccount) {
-        QMessageBox::information(this, "TÃ i khoáº£n",
-                                 "HÃ£y Ä‘Äƒng nháº­p trÆ°á»›c khi cáº­p nháº­t tÃ i khoáº£n.");
+        QMessageBox::information(this, "Tài khoản",
+                                 "Hãy đăng nhập trước khi cập nhật tài khoản.");
         return;
     }
 
@@ -4524,7 +4524,7 @@ void MainWindow::updateOwnAccount()
     QStringList account;
     if (currentAdmin) {
         account = accounts.isEmpty()
-            ? QStringList({"admin", "123", "Quáº£n trá»‹ viÃªn", "0900000000"})
+            ? QStringList({"admin", "123", "Quản trị viên", "0900000000"})
             : accounts[0];
     } else {
         for (const QStringList &row : accounts)
@@ -4534,25 +4534,25 @@ void MainWindow::updateOwnAccount()
             }
     }
     if (account.size() < 4) {
-        QMessageBox::warning(this, "TÃ i khoáº£n",
-                             "KhÃ´ng tÃ¬m tháº¥y há»“ sÆ¡ tÃ i khoáº£n.");
+        QMessageBox::warning(this, "Tài khoản",
+                             "Không tìm thấy hồ sơ tài khoản.");
         return;
     }
 
     QDialog dialog(this);
-    dialog.setWindowTitle("Cáº­p nháº­t tÃ i khoáº£n");
+    dialog.setWindowTitle("Cập nhật tài khoản");
     dialog.resize(520, 430);
     dialog.setStyleSheet("QDialog { background: #F1F5F9; }");
     QVBoxLayout *root = new QVBoxLayout(&dialog);
     root->setContentsMargins(24, 20, 24, 20);
     root->setSpacing(14);
 
-    QLabel *title = new QLabel("Cáº­p nháº­t thÃ´ng tin tÃ i khoáº£n");
-    title->setStyleSheet("font-size: 20px; font-weight: 800; color: #0F172A;");
+    QLabel *title = new QLabel("Cập nhật thông tin tài khoản");
+    title->setStyleSheet("font-size: 20px; font-weight: 800; color: #A8DFFF;");
     QLabel *subtitle = new QLabel(
-        "Cáº­p nháº­t há» tÃªn, sá»‘ Ä‘iá»‡n thoáº¡i vÃ  máº­t kháº©u táº¡i má»™t mÃ n hÃ¬nh.");
+        "Cập nhật họ tên, số điện thoại và mật khẩu tại một màn hình.");
     subtitle->setWordWrap(true);
-    subtitle->setStyleSheet("color: #64748B;");
+    subtitle->setStyleSheet("color: #A8DFFF;");
     root->addWidget(title);
     root->addWidget(subtitle);
 
@@ -4569,30 +4569,30 @@ void MainWindow::updateOwnAccount()
     phoneEdit->setMinimumHeight(38);
     QLineEdit *oldPasswordEdit = new QLineEdit;
     oldPasswordEdit->setEchoMode(QLineEdit::Password);
-    oldPasswordEdit->setPlaceholderText("Nháº­p máº­t kháº©u hiá»‡n táº¡i");
+    oldPasswordEdit->setPlaceholderText("Nhập mật khẩu hiện tại");
     oldPasswordEdit->setMinimumHeight(38);
     QLineEdit *newPasswordEdit = new QLineEdit;
     newPasswordEdit->setEchoMode(QLineEdit::Password);
-    newPasswordEdit->setPlaceholderText("Äá»ƒ trá»‘ng náº¿u khÃ´ng Ä‘á»•i máº­t kháº©u");
+    newPasswordEdit->setPlaceholderText("Để trống nếu không đổi mật khẩu");
     newPasswordEdit->setMinimumHeight(38);
     QLineEdit *confirmPasswordEdit = new QLineEdit;
     confirmPasswordEdit->setEchoMode(QLineEdit::Password);
-    confirmPasswordEdit->setPlaceholderText("Nháº­p láº¡i máº­t kháº©u má»›i");
+    confirmPasswordEdit->setPlaceholderText("Nhập lại mật khẩu mới");
     confirmPasswordEdit->setMinimumHeight(38);
 
-    form->addRow("Há» vÃ  tÃªn:", nameEdit);
-    form->addRow("Sá»‘ Ä‘iá»‡n thoáº¡i:", phoneEdit);
-    form->addRow("Máº­t kháº©u cÅ©:", oldPasswordEdit);
-    form->addRow("Máº­t kháº©u má»›i:", newPasswordEdit);
-    form->addRow("XÃ¡c nháº­n máº­t kháº©u:", confirmPasswordEdit);
+    form->addRow("Họ và tên:", nameEdit);
+    form->addRow("Số điện thoại:", phoneEdit);
+    form->addRow("Mật khẩu cũ:", oldPasswordEdit);
+    form->addRow("Mật khẩu mới:", newPasswordEdit);
+    form->addRow("Xác nhận mật khẩu:", confirmPasswordEdit);
     root->addWidget(formCard);
 
     QHBoxLayout *buttons = new QHBoxLayout;
     buttons->addStretch();
-    QPushButton *cancel = new QPushButton("Há»§y");
+    QPushButton *cancel = new QPushButton("Hủy");
     cancel->setObjectName("SecondaryBtn");
     cancel->setMinimumHeight(40);
-    QPushButton *save = new QPushButton("LÆ°u thay Ä‘á»•i");
+    QPushButton *save = new QPushButton("Lưu thay đổi");
     save->setMinimumHeight(40);
     buttons->addWidget(cancel);
     buttons->addWidget(save);
@@ -4607,34 +4607,34 @@ void MainWindow::updateOwnAccount()
         const QString confirmPassword = confirmPasswordEdit->text();
 
         if (name.isEmpty() || name.contains('|') || phone.contains('|')) {
-            QMessageBox::warning(&dialog, "TÃ i khoáº£n",
-                                 "Há» tÃªn vÃ  sá»‘ Ä‘iá»‡n thoáº¡i khÃ´ng há»£p lá»‡.");
+            QMessageBox::warning(&dialog, "Tài khoản",
+                                 "Họ tên và số điện thoại không hợp lệ.");
             return;
         }
         if (oldPassword.isEmpty()) {
-            QMessageBox::warning(&dialog, "TÃ i khoáº£n",
-                                 "Vui lÃ²ng nháº­p máº­t kháº©u cÅ© Ä‘á»ƒ xÃ¡c nháº­n.");
+            QMessageBox::warning(&dialog, "Tài khoản",
+                                 "Vui lòng nhập mật khẩu cũ để xác nhận.");
             return;
         }
         if (oldPassword != account[1]) {
-            QMessageBox::warning(&dialog, "TÃ i khoáº£n",
-                                 "Máº­t kháº©u cÅ© khÃ´ng chÃ­nh xÃ¡c.");
+            QMessageBox::warning(&dialog, "Tài khoản",
+                                 "Mật khẩu cũ không chính xác.");
             return;
         }
         if (!newPassword.isEmpty()) {
             if (newPassword.contains('|')) {
-                QMessageBox::warning(&dialog, "TÃ i khoáº£n",
-                                     "Máº­t kháº©u khÃ´ng há»£p lá»‡.");
+                QMessageBox::warning(&dialog, "Tài khoản",
+                                     "Mật khẩu không hợp lệ.");
                 return;
             }
             if (newPassword != confirmPassword) {
-                QMessageBox::warning(&dialog, "TÃ i khoáº£n",
-                                     "Máº­t kháº©u má»›i vÃ  xÃ¡c nháº­n máº­t kháº©u khÃ´ng khá»›p.");
+                QMessageBox::warning(&dialog, "Tài khoản",
+                                     "Mật khẩu mới và xác nhận mật khẩu không khớp.");
                 return;
             }
         } else if (!confirmPassword.isEmpty()) {
-            QMessageBox::warning(&dialog, "TÃ i khoáº£n",
-                                 "Vui lÃ²ng nháº­p máº­t kháº©u má»›i.");
+            QMessageBox::warning(&dialog, "Tài khoản",
+                                 "Vui lòng nhập mật khẩu mới.");
             return;
         }
 
@@ -4655,8 +4655,8 @@ void MainWindow::updateOwnAccount()
             saveLines(roleFile, rows);
         }
         refreshAll();
-        QMessageBox::information(&dialog, "TÃ i khoáº£n",
-                                 "ÄÃ£ cáº­p nháº­t thÃ´ng tin tÃ i khoáº£n.");
+        QMessageBox::information(&dialog, "Tài khoản",
+                                 "Đã cập nhật thông tin tài khoản.");
         dialog.accept();
     });
 
@@ -4666,7 +4666,7 @@ void MainWindow::updateOwnAccount()
 void MainWindow::approveServiceRequest()
 {
     bool ok = false;
-    const int id = QInputDialog::getInt(this, "Dá»‹ch vá»¥", "MÃ£ yÃªu cáº§u:",
+    const int id = QInputDialog::getInt(this, "Dịch vụ", "Mã yêu cầu:",
                                         1, 1, 1000000, 1, &ok);
     if (!ok)
         return;
@@ -4676,16 +4676,16 @@ void MainWindow::approveServiceRequest()
             row[8] = "1";
             saveLines("rentals.txt", rows);
             refreshAll();
-            QMessageBox::information(this, "Dá»‹ch vá»¥", "ÄÃ£ duyá»‡t yÃªu cáº§u.");
+            QMessageBox::information(this, "Dịch vụ", "Đã duyệt yêu cầu.");
             return;
         }
-    QMessageBox::warning(this, "Dá»‹ch vá»¥", "KhÃ´ng tÃ¬m tháº¥y yÃªu cáº§u.");
+    QMessageBox::warning(this, "Dịch vụ", "Không tìm thấy yêu cầu.");
 }
 
 void MainWindow::rejectServiceRequest()
 {
     bool ok = false;
-    const int id = QInputDialog::getInt(this, "Dá»‹ch vá»¥", "MÃ£ yÃªu cáº§u:",
+    const int id = QInputDialog::getInt(this, "Dịch vụ", "Mã yêu cầu:",
                                         1, 1, 1000000, 1, &ok);
     if (!ok)
         return;
@@ -4695,17 +4695,17 @@ void MainWindow::rejectServiceRequest()
             row[8] = "2";
             saveLines("rentals.txt", rows);
             refreshAll();
-            QMessageBox::information(this, "Dá»‹ch vá»¥", "ÄÃ£ tá»« chá»‘i yÃªu cáº§u.");
+            QMessageBox::information(this, "Dịch vụ", "Đã từ chối yêu cầu.");
             return;
         }
-    QMessageBox::warning(this, "Dá»‹ch vá»¥", "KhÃ´ng tÃ¬m tháº¥y yÃªu cáº§u.");
+    QMessageBox::warning(this, "Dịch vụ", "Không tìm thấy yêu cầu.");
 }
 
 void MainWindow::completeServiceRequest()
 {
     if (currentEmployee.isEmpty()) {
-        QMessageBox::information(this, "Dá»‹ch vá»¥",
-                                 "HÃ£y Ä‘Äƒng nháº­p tÃ i khoáº£n nhÃ¢n viÃªn trÆ°á»›c.");
+        QMessageBox::information(this, "Dịch vụ",
+                                 "Hãy đăng nhập tài khoản nhân viên trước.");
         return;
     }
     const int row = selectedRow(employeeServiceTable);
@@ -4717,48 +4717,48 @@ void MainWindow::completeServiceRequest()
         if (request.isEmpty() || request[0] != id || request.size() < 9)
             continue;
         if (request[8] != "1") {
-            QMessageBox::warning(this, "Dá»‹ch vá»¥",
-                                 "Chá»‰ xÃ¡c nháº­n hoÃ n thÃ nh yÃªu cáº§u Ä‘Ã£ Ä‘Æ°á»£c duyá»‡t.");
+            QMessageBox::warning(this, "Dịch vụ",
+                                 "Chỉ xác nhận hoàn thành yêu cầu đã được duyệt.");
             return;
         }
-        if (QMessageBox::question(this, "HoÃ n thÃ nh dá»‹ch vá»¥",
-                                  "XÃ¡c nháº­n Ä‘Ã£ hoÃ n thÃ nh yÃªu cáº§u dá»‹ch vá»¥ nÃ y?")
+        if (QMessageBox::question(this, "Hoàn thành dịch vụ",
+                                  "Xác nhận đã hoàn thành yêu cầu dịch vụ này?")
             != QMessageBox::Yes)
             return;
         request[8] = "4";
         saveLines("rentals.txt", requests);
         refreshAll();
-        QMessageBox::information(this, "Dá»‹ch vá»¥",
-                                 "ÄÃ£ xÃ¡c nháº­n hoÃ n thÃ nh yÃªu cáº§u #" + id + ".");
+        QMessageBox::information(this, "Dịch vụ",
+                                 "Đã xác nhận hoàn thành yêu cầu #" + id + ".");
         return;
     }
-    QMessageBox::warning(this, "Dá»‹ch vá»¥", "KhÃ´ng tÃ¬m tháº¥y yÃªu cáº§u.");
+    QMessageBox::warning(this, "Dịch vụ", "Không tìm thấy yêu cầu.");
 }
 
 void MainWindow::addHotel()
 {
     bool ok = false;
-    const QString id = QInputDialog::getText(this, "ThÃªm khÃ¡ch sáº¡n", "MÃ£ khÃ¡ch sáº¡n:", QLineEdit::Normal, "", &ok);
+    const QString id = QInputDialog::getText(this, "Thêm khách sạn", "Mã khách sạn:", QLineEdit::Normal, "", &ok);
     if (!ok || id.trimmed().isEmpty()) return;
-    const QString name = QInputDialog::getText(this, "ThÃªm khÃ¡ch sáº¡n", "TÃªn khÃ¡ch sáº¡n:", QLineEdit::Normal, "", &ok);
+    const QString name = QInputDialog::getText(this, "Thêm khách sạn", "Tên khách sạn:", QLineEdit::Normal, "", &ok);
     if (!ok || name.trimmed().isEmpty()) return;
-    const QString address = QInputDialog::getText(this, "ThÃªm khÃ¡ch sáº¡n", "Äá»‹a chá»‰:", QLineEdit::Normal, "", &ok);
+    const QString address = QInputDialog::getText(this, "Thêm khách sạn", "Địa chỉ:", QLineEdit::Normal, "", &ok);
     if (!ok) return;
     if (id.contains('|') || name.contains('|') || address.contains('|')) {
-        QMessageBox::warning(this, "Dá»¯ liá»‡u khÃ´ng há»£p lá»‡", "ThÃ´ng tin khÃ´ng Ä‘Æ°á»£c chá»©a kÃ½ tá»± |.");
+        QMessageBox::warning(this, "Dữ liệu không hợp lệ", "Thông tin không được chứa ký tự |.");
         return;
     }
 
     QList<QStringList> rows = readPipeFile("hotels.txt");
     for (const QStringList &row : rows)
         if (!row.isEmpty() && row[0] == id.trimmed()) {
-            QMessageBox::warning(this, "TrÃ¹ng dá»¯ liá»‡u", "MÃ£ khÃ¡ch sáº¡n Ä‘Ã£ tá»“n táº¡i.");
+            QMessageBox::warning(this, "Trùng dữ liệu", "Mã khách sạn đã tồn tại.");
             return;
         }
     const QString imagePath = chooseAndStoreImage(
-        this, "Chá»n áº£nh khÃ¡ch sáº¡n", "hotel_" + id.trimmed());
+        this, "Chọn ảnh khách sạn", "hotel_" + id.trimmed());
     if (imagePath.contains('|')) {
-        QMessageBox::warning(this, "Dá»¯ liá»‡u khÃ´ng há»£p lá»‡", "ÄÆ°á»ng dáº«n áº£nh khÃ´ng há»£p lá»‡.");
+        QMessageBox::warning(this, "Dữ liệu không hợp lệ", "Đường dẫn ảnh không hợp lệ.");
         return;
     }
     rows.append({id.trimmed(), name.trimmed(), address.trimmed(), imagePath});
@@ -4769,13 +4769,13 @@ void MainWindow::addHotel()
 void MainWindow::addRoom()
 {
     bool ok = false;
-    const QString numberText = QInputDialog::getText(this, "ThÃªm phÃ²ng", "Sá»‘ phÃ²ng:", QLineEdit::Normal, "", &ok);
+    const QString numberText = QInputDialog::getText(this, "Thêm phòng", "Số phòng:", QLineEdit::Normal, "", &ok);
     if (!ok || numberText.trimmed().isEmpty()) return;
-    const QString hotelId = QInputDialog::getText(this, "ThÃªm phÃ²ng", "MÃ£ khÃ¡ch sáº¡n:", QLineEdit::Normal, "", &ok);
+    const QString hotelId = QInputDialog::getText(this, "Thêm phòng", "Mã khách sạn:", QLineEdit::Normal, "", &ok);
     if (!ok || hotelId.trimmed().isEmpty()) return;
-    const QString type = QInputDialog::getText(this, "ThÃªm phÃ²ng", "Loáº¡i phÃ²ng:", QLineEdit::Normal, "", &ok);
+    const QString type = QInputDialog::getText(this, "Thêm phòng", "Loại phòng:", QLineEdit::Normal, "", &ok);
     if (!ok || type.trimmed().isEmpty()) return;
-    const QString price = QInputDialog::getText(this, "ThÃªm phÃ²ng", "GiÃ¡ má»—i Ä‘Ãªm:", QLineEdit::Normal, "", &ok);
+    const QString price = QInputDialog::getText(this, "Thêm phòng", "Giá mỗi đêm:", QLineEdit::Normal, "", &ok);
     if (!ok || price.trimmed().isEmpty()) return;
 
     bool priceOk = false;
@@ -4787,22 +4787,22 @@ void MainWindow::addRoom()
         if (!hotel.isEmpty() && hotel[0] == hotelId.trimmed()) hotelExists = true;
     if (!hotelExists || !roomNumberOk || !priceOk || priceValue <= 0 ||
         numberText.contains('|') || hotelId.contains('|') || type.contains('|')) {
-        QMessageBox::warning(this, "Dá»¯ liá»‡u khÃ´ng há»£p lá»‡",
-                             "KhÃ¡ch sáº¡n pháº£i tá»“n táº¡i, giÃ¡ pháº£i dÆ°Æ¡ng vÃ  thÃ´ng tin khÃ´ng Ä‘Æ°á»£c chá»©a |.");
+        QMessageBox::warning(this, "Dữ liệu không hợp lệ",
+                             "Khách sạn phải tồn tại, giá phải dương và thông tin không được chứa |.");
         return;
     }
     QList<QStringList> rows = readPipeFile("rooms.txt");
     for (const QStringList &room : rows)
         if (room.size() >= 2 && room[0] == numberText.trimmed() &&
             room[1] == hotelId.trimmed()) {
-            QMessageBox::warning(this, "TrÃ¹ng dá»¯ liá»‡u", "Sá»‘ phÃ²ng Ä‘Ã£ tá»“n táº¡i táº¡i khÃ¡ch sáº¡n nÃ y.");
+            QMessageBox::warning(this, "Trùng dữ liệu", "Số phòng đã tồn tại tại khách sạn này.");
             return;
         }
     const QString imagePath = chooseAndStoreImage(
-        this, "Chá»n áº£nh phÃ²ng",
+        this, "Chọn ảnh phòng",
         "room_" + hotelId.trimmed() + "_" + numberText.trimmed());
     if (imagePath.contains('|')) {
-        QMessageBox::warning(this, "Dá»¯ liá»‡u khÃ´ng há»£p lá»‡", "ÄÆ°á»ng dáº«n áº£nh khÃ´ng há»£p lá»‡.");
+        QMessageBox::warning(this, "Dữ liệu không hợp lệ", "Đường dẫn ảnh không hợp lệ.");
         return;
     }
     rows.append({numberText.trimmed(), hotelId.trimmed(), type.trimmed(),
@@ -4814,30 +4814,30 @@ void MainWindow::addRoom()
 void MainWindow::addCustomer()
 {
     bool ok = false;
-    const QString username = QInputDialog::getText(this, "ThÃªm khÃ¡ch hÃ ng", "TÃ i khoáº£n:", QLineEdit::Normal, "", &ok);
+    const QString username = QInputDialog::getText(this, "Thêm khách hàng", "Tài khoản:", QLineEdit::Normal, "", &ok);
     if (!ok || username.trimmed().isEmpty()) return;
-    const QString password = QInputDialog::getText(this, "ThÃªm khÃ¡ch hÃ ng", "Máº­t kháº©u:", QLineEdit::Normal, "", &ok);
+    const QString password = QInputDialog::getText(this, "Thêm khách hàng", "Mật khẩu:", QLineEdit::Normal, "", &ok);
     if (!ok || password.trimmed().isEmpty()) return;
-    const QString name = QInputDialog::getText(this, "ThÃªm khÃ¡ch hÃ ng", "Há» tÃªn:", QLineEdit::Normal, "", &ok);
+    const QString name = QInputDialog::getText(this, "Thêm khách hàng", "Họ tên:", QLineEdit::Normal, "", &ok);
     if (!ok || name.trimmed().isEmpty()) return;
-    const QString phone = QInputDialog::getText(this, "ThÃªm khÃ¡ch hÃ ng", "Sá»‘ Ä‘iá»‡n thoáº¡i:", QLineEdit::Normal, "", &ok);
+    const QString phone = QInputDialog::getText(this, "Thêm khách hàng", "Số điện thoại:", QLineEdit::Normal, "", &ok);
     if (!ok) return;
 
     QList<QStringList> rows = readPipeFile("customers.txt");
     for (const QStringList &row : rows)
         if (!row.isEmpty() && row[0] == username.trimmed()) {
-            QMessageBox::warning(this, "TrÃ¹ng dá»¯ liá»‡u", "TÃ i khoáº£n Ä‘Ã£ tá»“n táº¡i.");
+            QMessageBox::warning(this, "Trùng dữ liệu", "Tài khoản đã tồn tại.");
             return;
         }
     for (const QStringList &employee : readPipeFile("employees.txt"))
         if (!employee.isEmpty() && employee[0] == username.trimmed()) {
-            QMessageBox::warning(this, "TrÃ¹ng dá»¯ liá»‡u",
-                                 "TÃ i khoáº£n Ä‘Ã£ Ä‘Æ°á»£c nhÃ¢n viÃªn sá»­ dá»¥ng.");
+            QMessageBox::warning(this, "Trùng dữ liệu",
+                                 "Tài khoản đã được nhân viên sử dụng.");
             return;
         }
     if (username.contains('|') || password.contains('|') ||
         name.contains('|') || phone.contains('|')) {
-        QMessageBox::warning(this, "Dá»¯ liá»‡u khÃ´ng há»£p lá»‡", "ThÃ´ng tin khÃ´ng Ä‘Æ°á»£c chá»©a kÃ½ tá»± |.");
+        QMessageBox::warning(this, "Dữ liệu không hợp lệ", "Thông tin không được chứa ký tự |.");
         return;
     }
     rows.append({username.trimmed(), password.trimmed(), name.trimmed(), phone.trimmed()});
@@ -4849,7 +4849,7 @@ void MainWindow::addBooking()
 {
     bool ok = false;
     const QString username = QInputDialog::getText(
-        this, "Äáº·t phÃ²ng", "TÃ i khoáº£n khÃ¡ch hÃ ng:",
+        this, "Đặt phòng", "Tài khoản khách hàng:",
         QLineEdit::Normal, "", &ok);
     if (!ok || username.trimmed().isEmpty())
         return;
@@ -4862,29 +4862,29 @@ void MainWindow::addBooking()
         }
     }
     if (!customerExists) {
-        QMessageBox::warning(this, "KhÃ´ng há»£p lá»‡", "TÃ i khoáº£n khÃ¡ch hÃ ng khÃ´ng tá»“n táº¡i.");
+        QMessageBox::warning(this, "Không hợp lệ", "Tài khoản khách hàng không tồn tại.");
         return;
     }
 
     const QString hotelId = QInputDialog::getText(
-        this, "Äáº·t phÃ²ng", "MÃ£ khÃ¡ch sáº¡n:",
+        this, "Đặt phòng", "Mã khách sạn:",
         QLineEdit::Normal, "", &ok);
     if (!ok || hotelId.trimmed().isEmpty())
         return;
 
     const QString roomNumber = QInputDialog::getText(
-        this, "Äáº·t phÃ²ng", "Sá»‘ phÃ²ng:",
+        this, "Đặt phòng", "Số phòng:",
         QLineEdit::Normal, "", &ok);
     if (!ok || roomNumber.trimmed().isEmpty())
         return;
 
     const int nights = QInputDialog::getInt(
-        this, "Äáº·t phÃ²ng", "Sá»‘ Ä‘Ãªm:", 1, 1, 365, 1, &ok);
+        this, "Đặt phòng", "Số đêm:", 1, 1, 365, 1, &ok);
     if (!ok)
         return;
 
     const QString arrivalDate = QInputDialog::getText(
-        this, "Äáº·t phÃ²ng", "NgÃ y nháº­n phÃ²ng (dd/MM/yyyy):",
+        this, "Đặt phòng", "Ngày nhận phòng (dd/MM/yyyy):",
         QLineEdit::Normal, QDate::currentDate().toString("dd/MM/yyyy"), &ok);
     if (!ok || arrivalDate.trimmed().isEmpty())
         return;
@@ -4892,20 +4892,20 @@ void MainWindow::addBooking()
     if (!parsedArrival.isValid() ||
         parsedArrival.toString("dd/MM/yyyy") != arrivalDate.trimmed() ||
         parsedArrival <= QDate::currentDate()) {
-        QMessageBox::warning(this, "KhÃ´ng há»£p lá»‡",
-                             "NgÃ y nháº­n phÃ²ng pháº£i lÃ  ngÃ y há»£p lá»‡ trong tÆ°Æ¡ng lai (dd/MM/yyyy).");
+        QMessageBox::warning(this, "Không hợp lệ",
+                             "Ngày nhận phòng phải là ngày hợp lệ trong tương lai (dd/MM/yyyy).");
         return;
     }
     const QString arrivalTime = QInputDialog::getText(
-        this, "Äáº·t phÃ²ng", "Giá» nháº­n phÃ²ng dá»± kiáº¿n (HH:mm):",
+        this, "Đặt phòng", "Giờ nhận phòng dự kiến (HH:mm):",
         QLineEdit::Normal, "14:00", &ok).trimmed();
     if (!ok)
         return;
     const QTime parsedArrivalTime = QTime::fromString(arrivalTime, "HH:mm");
     if (!parsedArrivalTime.isValid() ||
         parsedArrivalTime.toString("HH:mm") != arrivalTime) {
-        QMessageBox::warning(this, "KhÃ´ng há»£p lá»‡",
-                             "Giá» nháº­n phÃ²ng pháº£i theo Ä‘á»‹nh dáº¡ng 24 giá» HH:mm.");
+        QMessageBox::warning(this, "Không hợp lệ",
+                             "Giờ nhận phòng phải theo định dạng 24 giờ HH:mm.");
         return;
     }
     bool hotelExists = false;
@@ -4913,7 +4913,7 @@ void MainWindow::addBooking()
         if (!hotel.isEmpty() && hotel[0] == hotelId.trimmed()) hotelExists = true;
     if (!hotelExists || username.contains('|') || hotelId.contains('|') ||
         roomNumber.contains('|')) {
-        QMessageBox::warning(this, "KhÃ´ng há»£p lá»‡", "KhÃ¡ch sáº¡n hoáº·c thÃ´ng tin booking khÃ´ng há»£p lá»‡.");
+        QMessageBox::warning(this, "Không hợp lệ", "Khách sạn hoặc thông tin booking không hợp lệ.");
         return;
     }
 
@@ -4931,11 +4931,11 @@ void MainWindow::addBooking()
         }
     }
     if (roomIndex < 0) {
-        QMessageBox::warning(this, "KhÃ´ng há»£p lá»‡", "KhÃ´ng tÃ¬m tháº¥y phÃ²ng trong khÃ¡ch sáº¡n nÃ y.");
+        QMessageBox::warning(this, "Không hợp lệ", "Không tìm thấy phòng trong khách sạn này.");
         return;
     }
     if (rooms[roomIndex][4] != "1") {
-        QMessageBox::warning(this, "PhÃ²ng Ä‘Ã£ Ä‘Æ°á»£c Ä‘áº·t", "PhÃ²ng nÃ y hiá»‡n khÃ´ng cÃ²n trá»‘ng.");
+        QMessageBox::warning(this, "Phòng đã được đặt", "Phòng này hiện không còn trống.");
         return;
     }
 
@@ -4948,7 +4948,7 @@ void MainWindow::addBooking()
 
     const qint64 bookedAt = QDateTime::currentSecsSinceEpoch();
     if (price <= 0) {
-        QMessageBox::warning(this, "Lá»—i dá»¯ liá»‡u", "GiÃ¡ phÃ²ng khÃ´ng há»£p lá»‡.");
+        QMessageBox::warning(this, "Lỗi dữ liệu", "Giá phòng không hợp lệ.");
         return;
     }
     const double total = price * nights;
@@ -4976,8 +4976,8 @@ void MainWindow::addBooking()
     refreshAll();
 
     QMessageBox::information(
-        this, "Äáº·t phÃ²ng thÃ nh cÃ´ng",
-        QString("ÄÃ£ táº¡o booking #%1 cho tÃ i khoáº£n %2.")
+        this, "Đặt phòng thành công",
+        QString("Đã tạo booking #%1 cho tài khoản %2.")
             .arg(nextId)
             .arg(username.trimmed()));
 }
@@ -4991,23 +4991,23 @@ void MainWindow::editHotel()
     for (QStringList &hotel : hotels) {
     if (hotel.size() < 3 || hotel[0] != id) continue;
     bool ok = false;
-    const QString name = QInputDialog::getText(this, "Sá»­a khÃ¡ch sáº¡n", "TÃªn:",
+    const QString name = QInputDialog::getText(this, "Sửa khách sạn", "Tên:",
                                                 QLineEdit::Normal, hotel[1], &ok);
     if (!ok) return;
-    const QString address = QInputDialog::getText(this, "Sá»­a khÃ¡ch sáº¡n", "Äá»‹a chá»‰:",
+    const QString address = QInputDialog::getText(this, "Sửa khách sạn", "Địa chỉ:",
                                                    QLineEdit::Normal, hotel[2], &ok);
     if (!ok) return;
     if (name.trimmed().isEmpty() || address.contains('|')) {
-        QMessageBox::warning(this, "Dá»¯ liá»‡u khÃ´ng há»£p lá»‡", "TÃªn/Ä‘á»‹a chá»‰ khÃ´ng há»£p lá»‡.");
+        QMessageBox::warning(this, "Dữ liệu không hợp lệ", "Tên/địa chỉ không hợp lệ.");
         return;
     }
     hotel[1] = name.trimmed();
     hotel[2] = address.trimmed();
-    if (QMessageBox::question(this, "áº¢nh khÃ¡ch sáº¡n",
-                              "Báº¡n cÃ³ muá»‘n thay Ä‘á»•i áº£nh khÃ¡ch sáº¡n?",
+    if (QMessageBox::question(this, "Ảnh khách sạn",
+                              "Bạn có muốn thay đổi ảnh khách sạn?",
                               QMessageBox::Yes | QMessageBox::No) == QMessageBox::Yes) {
         const QString imagePath = chooseAndStoreImage(
-            this, "Chá»n áº£nh khÃ¡ch sáº¡n", "hotel_" + hotel[0]);
+            this, "Chọn ảnh khách sạn", "hotel_" + hotel[0]);
         if (!imagePath.isEmpty()) {
             if (hotel.size() < 4)
                 hotel.append(imagePath);
@@ -5036,11 +5036,11 @@ void MainWindow::deleteHotel()
     };
     if (referencesHotel(rooms, 1) || referencesHotel(bookings, 2) ||
     referencesHotel(reviews, 1)) {
-    QMessageBox::warning(this, "KhÃ´ng thá»ƒ xÃ³a",
-                         "KhÃ¡ch sáº¡n cÃ²n phÃ²ng, booking hoáº·c Ä‘Ã¡nh giÃ¡ liÃªn quan.");
+    QMessageBox::warning(this, "Không thể xóa",
+                         "Khách sạn còn phòng, booking hoặc đánh giá liên quan.");
     return;
     }
-    if (QMessageBox::question(this, "XÃ³a khÃ¡ch sáº¡n", "XÃ¡c nháº­n xÃ³a khÃ¡ch sáº¡n nÃ y?")
+    if (QMessageBox::question(this, "Xóa khách sạn", "Xác nhận xóa khách sạn này?")
     != QMessageBox::Yes) return;
     QList<QStringList> hotels = readPipeFile("hotels.txt");
     for (int i = hotels.size() - 1; i >= 0; --i)
@@ -5059,24 +5059,24 @@ void MainWindow::editRoom()
     const int index = findRoomRow(rooms, hotelId, number);
     if (index < 0) return;
     bool ok = false;
-    const QString type = QInputDialog::getText(this, "Sá»­a phÃ²ng", "Loáº¡i phÃ²ng:",
+    const QString type = QInputDialog::getText(this, "Sửa phòng", "Loại phòng:",
                                             QLineEdit::Normal, rooms[index][2], &ok);
     if (!ok) return;
-    const double price = QInputDialog::getDouble(this, "Sá»­a phÃ²ng", "GiÃ¡ má»—i Ä‘Ãªm:",
+    const double price = QInputDialog::getDouble(this, "Sửa phòng", "Giá mỗi đêm:",
                                               rooms[index][3].toDouble(), 0.01,
                                               1000000000, 2, &ok);
     if (!ok) return;
     if (type.trimmed().isEmpty() || type.contains('|')) {
-    QMessageBox::warning(this, "Dá»¯ liá»‡u khÃ´ng há»£p lá»‡", "Loáº¡i phÃ²ng khÃ´ng há»£p lá»‡.");
+    QMessageBox::warning(this, "Dữ liệu không hợp lệ", "Loại phòng không hợp lệ.");
     return;
     }
     rooms[index][2] = type.trimmed();
     rooms[index][3] = QString::number(price, 'f', 2);
-    if (QMessageBox::question(this, "áº¢nh phÃ²ng",
-                              "Báº¡n cÃ³ muá»‘n thay Ä‘á»•i áº£nh phÃ²ng?",
+    if (QMessageBox::question(this, "Ảnh phòng",
+                              "Bạn có muốn thay đổi ảnh phòng?",
                               QMessageBox::Yes | QMessageBox::No) == QMessageBox::Yes) {
         const QString imagePath = chooseAndStoreImage(
-            this, "Chá»n áº£nh phÃ²ng",
+            this, "Chọn ảnh phòng",
             "room_" + hotelId + "_" + number);
         if (!imagePath.isEmpty()) {
             if (rooms[index].size() < 6)
@@ -5105,11 +5105,11 @@ void MainWindow::deleteRoom()
     return false;
     };
     if (referencesRoom(bookings, 2, 3) || referencesRoom(reviews, 1, 2)) {
-    QMessageBox::warning(this, "KhÃ´ng thá»ƒ xÃ³a",
-                         "PhÃ²ng Ä‘Ã£ Ä‘Æ°á»£c tham chiáº¿u bá»Ÿi booking hoáº·c Ä‘Ã¡nh giÃ¡.");
+    QMessageBox::warning(this, "Không thể xóa",
+                         "Phòng đã được tham chiếu bởi booking hoặc đánh giá.");
     return;
     }
-    if (QMessageBox::question(this, "XÃ³a phÃ²ng", "XÃ¡c nháº­n xÃ³a phÃ²ng nÃ y?")
+    if (QMessageBox::question(this, "Xóa phòng", "Xác nhận xóa phòng này?")
     != QMessageBox::Yes) return;
     QList<QStringList> rooms = readPipeFile("rooms.txt");
     for (int i = rooms.size() - 1; i >= 0; --i)
@@ -5128,18 +5128,18 @@ void MainWindow::editCustomer()
     for (QStringList &customer : customers) {
     if (customer.size() < 4 || customer[0] != username) continue;
     bool ok = false;
-    const QString password = QInputDialog::getText(this, "Sá»­a khÃ¡ch hÃ ng", "Máº­t kháº©u má»›i:",
+    const QString password = QInputDialog::getText(this, "Sửa khách hàng", "Mật khẩu mới:",
                                                     QLineEdit::Password, "", &ok);
     if (!ok) return;
-    const QString name = QInputDialog::getText(this, "Sá»­a khÃ¡ch hÃ ng", "Há» tÃªn:",
+    const QString name = QInputDialog::getText(this, "Sửa khách hàng", "Họ tên:",
                                                 QLineEdit::Normal, customer[2], &ok);
     if (!ok) return;
-    const QString phone = QInputDialog::getText(this, "Sá»­a khÃ¡ch hÃ ng", "Sá»‘ Ä‘iá»‡n thoáº¡i:",
+    const QString phone = QInputDialog::getText(this, "Sửa khách hàng", "Số điện thoại:",
                                                  QLineEdit::Normal, customer[3], &ok);
     if (!ok) return;
     if (password.isEmpty() || name.trimmed().isEmpty() ||
         name.contains('|') || phone.contains('|')) {
-        QMessageBox::warning(this, "Dá»¯ liá»‡u khÃ´ng há»£p lá»‡", "ThÃ´ng tin khÃ¡ch hÃ ng khÃ´ng há»£p lá»‡.");
+        QMessageBox::warning(this, "Dữ liệu không hợp lệ", "Thông tin khách hàng không hợp lệ.");
         return;
     }
     customer[1] = password;
@@ -5165,11 +5165,11 @@ void MainWindow::deleteCustomer()
         referencesCustomer("reviews.txt", 0) ||
         referencesCustomer("rentals.txt", 3) ||
         referencesCustomer("support_chats.txt", 0)) {
-    QMessageBox::warning(this, "KhÃ´ng thá»ƒ xÃ³a",
-                         "KhÃ¡ch hÃ ng cÃ²n booking, dá»‹ch vá»¥, Ä‘Ã¡nh giÃ¡ hoáº·c cuá»™c trÃ² chuyá»‡n liÃªn quan.");
+    QMessageBox::warning(this, "Không thể xóa",
+                         "Khách hàng còn booking, dịch vụ, đánh giá hoặc cuộc trò chuyện liên quan.");
     return;
     }
-    if (QMessageBox::question(this, "XÃ³a khÃ¡ch hÃ ng", "XÃ¡c nháº­n xÃ³a tÃ i khoáº£n nÃ y?")
+    if (QMessageBox::question(this, "Xóa khách hàng", "Xác nhận xóa tài khoản này?")
     != QMessageBox::Yes) return;
     QList<QStringList> customers = readPipeFile("customers.txt");
     for (int i = customers.size() - 1; i >= 0; --i)
@@ -5193,8 +5193,8 @@ void MainWindow::editBooking()
         if (booking.size() < 8 || booking[0] != id) continue;
         normalizeBooking(booking);
         if (booking[6] != "1" || booking[7] == "1") {
-            QMessageBox::warning(this, "KhÃ´ng thá»ƒ sá»­a",
-                                 "Chá»‰ sá»­a Ä‘Æ°á»£c booking cÃ²n hiá»‡u lá»±c vÃ  chÆ°a check-in.");
+            QMessageBox::warning(this, "Không thể sửa",
+                                 "Chỉ sửa được booking còn hiệu lực và chưa check-in.");
             return;
         }
         const auto rooms = readPipeFile("rooms.txt");
@@ -5216,11 +5216,11 @@ void MainWindow::editBooking()
             }
         }
         if (nightlyPrice <= 0) {
-            QMessageBox::warning(this, "Lá»—i dá»¯ liá»‡u", "KhÃ´ng tÃ¬m tháº¥y phÃ²ng cá»§a booking.");
+            QMessageBox::warning(this, "Lỗi dữ liệu", "Không tìm thấy phòng của booking.");
             return;
         }
         bool ok = false;
-        const int nights = QInputDialog::getInt(this, "Sá»­a booking", "Sá»‘ Ä‘Ãªm:",
+        const int nights = QInputDialog::getInt(this, "Sửa booking", "Số đêm:",
                                                 booking[4].toInt(), 1, 365, 1, &ok);
         if (!ok) return;
         booking[4] = QString::number(nights);
@@ -5247,11 +5247,11 @@ void MainWindow::cancelBooking()
     normalizeBooking(bookings[bookingIndex]);
     QStringList &booking = bookings[bookingIndex];
     if (booking[6] != "1" || booking[7] == "1") {
-        QMessageBox::warning(this, "KhÃ´ng thá»ƒ há»§y",
-                             "Booking Ä‘Ã£ há»§y hoáº·c Ä‘Ã£ check-in.");
+        QMessageBox::warning(this, "Không thể hủy",
+                             "Booking đã hủy hoặc đã check-in.");
         return;
     }
-    if (QMessageBox::question(this, "Há»§y booking", "XÃ¡c nháº­n há»§y booking nÃ y?")
+    if (QMessageBox::question(this, "Hủy booking", "Xác nhận hủy booking này?")
         != QMessageBox::Yes) return;
     booking[6] = "0";
     QList<QStringList> rooms = readPipeFile("rooms.txt");
@@ -5278,10 +5278,10 @@ void MainWindow::deleteBooking()
     normalizeBooking(bookings[bookingIndex]);
     const QStringList booking = bookings[bookingIndex];
     if (booking[7] == "1") {
-        QMessageBox::warning(this, "KhÃ´ng thá»ƒ xÃ³a", "KhÃ´ng thá»ƒ xÃ³a booking Ä‘Ã£ check-in.");
+        QMessageBox::warning(this, "Không thể xóa", "Không thể xóa booking đã check-in.");
         return;
     }
-    if (QMessageBox::question(this, "XÃ³a booking", "XÃ¡c nháº­n xÃ³a booking nÃ y?")
+    if (QMessageBox::question(this, "Xóa booking", "Xác nhận xóa booking này?")
         != QMessageBox::Yes) return;
     QList<QStringList> rooms = readPipeFile("rooms.txt");
     const int roomIndex = findRoomRow(rooms, booking[2], booking[3]);
@@ -5295,7 +5295,7 @@ void MainWindow::deleteBooking()
 void MainWindow::checkInBooking()
 {
     if (currentEmployee.isEmpty()) {
-        QMessageBox::information(this, "NhÃ¢n viÃªn", "HÃ£y Ä‘Äƒng nháº­p tÃ i khoáº£n nhÃ¢n viÃªn trÆ°á»›c.");
+        QMessageBox::information(this, "Nhân viên", "Hãy đăng nhập tài khoản nhân viên trước.");
         return;
     }
     const int row = selectedRow(employeeBookingTable);
@@ -5307,24 +5307,24 @@ void MainWindow::checkInBooking()
         normalizeBooking(booking);
         if (booking[6] != "1" || booking[7] == "1" ||
             booking[12] == "1" || booking[3] == "0") {
-            QMessageBox::warning(this, "KhÃ´ng há»£p lá»‡",
-                                 "Booking pháº£i cÃ²n hiá»‡u lá»±c, Ä‘Ã£ cÃ³ phÃ²ng vÃ  chÆ°a check-in.");
+            QMessageBox::warning(this, "Không hợp lệ",
+                                 "Booking phải còn hiệu lực, đã có phòng và chưa check-in.");
             return;
         }
         booking[7] = "1";
         booking[9] = QString::number(QDateTime::currentSecsSinceEpoch());
         saveLines("bookings.txt", bookings);
         refreshAll();
-        QMessageBox::information(this, "Check-in", "ÄÃ£ xÃ¡c nháº­n check-in.");
+        QMessageBox::information(this, "Check-in", "Đã xác nhận check-in.");
         return;
     }
-    QMessageBox::warning(this, "KhÃ´ng tÃ¬m tháº¥y", "KhÃ´ng tÃ¬m tháº¥y booking.");
+    QMessageBox::warning(this, "Không tìm thấy", "Không tìm thấy booking.");
 }
 
 void MainWindow::checkOutBooking()
 {
     if (currentEmployee.isEmpty()) {
-        QMessageBox::information(this, "NhÃ¢n viÃªn", "HÃ£y Ä‘Äƒng nháº­p tÃ i khoáº£n nhÃ¢n viÃªn trÆ°á»›c.");
+        QMessageBox::information(this, "Nhân viên", "Hãy đăng nhập tài khoản nhân viên trước.");
         return;
     }
     const int row = selectedRow(employeeBookingTable);
@@ -5337,13 +5337,13 @@ void MainWindow::checkOutBooking()
         normalizeBooking(booking);
         if (booking[6] != "1" || booking[7] != "1" || booking[12] == "1") {
             QMessageBox::warning(this, "Check-out",
-                                 "Chá»‰ check-out booking Ä‘ang lÆ°u trÃº vÃ  Ä‘Ã£ check-in.");
+                                 "Chỉ check-out booking đang lưu trú và đã check-in.");
             return;
         }
         QList<QStringList> rooms = readPipeFile("rooms.txt");
         const int actualRoomIndex = findRoomRow(rooms, booking[2], booking[3]);
         if (actualRoomIndex < 0) {
-            QMessageBox::warning(this, "Lá»—i dá»¯ liá»‡u", "KhÃ´ng tÃ¬m tháº¥y phÃ²ng cá»§a booking.");
+            QMessageBox::warning(this, "Lỗi dữ liệu", "Không tìm thấy phòng của booking.");
             return;
         }
         booking[6] = "0";
@@ -5355,30 +5355,30 @@ void MainWindow::checkOutBooking()
         refreshAll();
         if (!exportInvoiceForBooking(id)) {
             QMessageBox::warning(this, "Check-out",
-                                 "ÄÃ£ check-out vÃ  tráº£ phÃ²ng, nhÆ°ng khÃ´ng thá»ƒ ghi hÃ³a Ä‘Æ¡n.");
+                                 "Đã check-out và trả phòng, nhưng không thể ghi hóa đơn.");
             return;
         }
         QMessageBox::information(this, "Check-out",
-                                 "ÄÃ£ ghi nháº­n doanh thu, tráº£ phÃ²ng vÃ  xuáº¥t hÃ³a Ä‘Æ¡n.");
+                                 "Đã ghi nhận doanh thu, trả phòng và xuất hóa đơn.");
         return;
     }
-    QMessageBox::warning(this, "KhÃ´ng tÃ¬m tháº¥y", "KhÃ´ng tÃ¬m tháº¥y booking.");
+    QMessageBox::warning(this, "Không tìm thấy", "Không tìm thấy booking.");
 }
 
 void MainWindow::exportInvoice()
 {
     if (currentEmployee.isEmpty()) {
-        QMessageBox::information(this, "NhÃ¢n viÃªn", "HÃ£y Ä‘Äƒng nháº­p tÃ i khoáº£n nhÃ¢n viÃªn trÆ°á»›c.");
+        QMessageBox::information(this, "Nhân viên", "Hãy đăng nhập tài khoản nhân viên trước.");
         return;
     }
     const int row = selectedRow(employeeBookingTable);
     if (row < 0) return;
     const QString id = employeeBookingTable->item(row, 0)->text();
     if (!exportInvoiceForBooking(id))
-        QMessageBox::warning(this, "KhÃ´ng thá»ƒ xuáº¥t",
-                             "Chá»‰ xuáº¥t hÃ³a Ä‘Æ¡n cho booking Ä‘Ã£ check-in vÃ  cÃ³ Ä‘á»§ thÃ´ng tin.");
+        QMessageBox::warning(this, "Không thể xuất",
+                             "Chỉ xuất hóa đơn cho booking đã check-in và có đủ thông tin.");
     else
-        QMessageBox::information(this, "HÃ³a Ä‘Æ¡n", "ÄÃ£ xuáº¥t: invoice_" + id + ".txt");
+        QMessageBox::information(this, "Hóa đơn", "Đã xuất: invoice_" + id + ".txt");
 }
 
 bool MainWindow::exportInvoiceForBooking(const QString &id)
@@ -5394,7 +5394,7 @@ bool MainWindow::exportInvoiceForBooking(const QString &id)
     }
     if (booking.isEmpty() || booking[7] != "1")
         return false;
-    QString checkoutAt = "ChÆ°a check-out";
+    QString checkoutAt = "Chưa check-out";
     if (booking[12] == "1") {
         bool checkoutTimeOk = false;
         const qint64 checkoutTimestamp = booking[13].toLongLong(&checkoutTimeOk);
@@ -5448,7 +5448,7 @@ bool MainWindow::exportInvoiceForBooking(const QString &id)
 void MainWindow::serveNextCustomer()
 {
     if (currentEmployee.isEmpty()) {
-        QMessageBox::information(this, "NhÃ¢n viÃªn", "HÃ£y Ä‘Äƒng nháº­p tÃ i khoáº£n nhÃ¢n viÃªn trÆ°á»›c.");
+        QMessageBox::information(this, "Nhân viên", "Hãy đăng nhập tài khoản nhân viên trước.");
         return;
     }
     QString managedHotelId;
@@ -5465,18 +5465,18 @@ void MainWindow::serveNextCustomer()
             (managedHotelId.isEmpty() || row[1] == managedHotelId))
             visible.append(row);
     if (visible.isEmpty()) {
-        QMessageBox::information(this, "HÃ ng Ä‘á»£i", "Hiá»‡n khÃ´ng cÃ³ khÃ¡ch Ä‘ang chá».");
+        QMessageBox::information(this, "Hàng đợi", "Hiện không có khách đang chờ.");
         return;
     }
 
     QDialog dialog(this);
-    dialog.setWindowTitle("Danh sÃ¡ch khÃ¡ch hÃ ng chá»");
+    dialog.setWindowTitle("Danh sách khách hàng chờ");
     dialog.resize(820, 620);
     dialog.setStyleSheet("QDialog { background: #F1F5F9; }");
     QVBoxLayout *layout = new QVBoxLayout(&dialog);
     layout->setContentsMargins(22, 18, 22, 18);
     layout->setSpacing(12);
-    QLabel *title = new QLabel("YÃªu cáº§u Ä‘ang chá» tiáº¿p nháº­n");
+    QLabel *title = new QLabel("Yêu cầu đang chờ tiếp nhận");
     title->setStyleSheet("font-size: 20px; font-weight: 800;");
     layout->addWidget(title);
     QScrollArea *scroll = new QScrollArea;
@@ -5497,14 +5497,14 @@ void MainWindow::serveNextCustomer()
             "QFrame { background: #18150F; border: 1px solid #725826; border-radius: 12px; }");
         QVBoxLayout *cardLayout = new QVBoxLayout(card);
         cardLayout->setContentsMargins(14, 12, 14, 12);
-        QLabel *customer = new QLabel("KhÃ¡ch: " + row[0]);
+        QLabel *customer = new QLabel("Khách: " + row[0]);
         customer->setStyleSheet("font-size: 14px; font-weight: 800;");
-        QLabel *hotel = new QLabel("KhÃ¡ch sáº¡n: " + hotelName);
-        hotel->setStyleSheet("color: #64748B;");
-        QLabel *request = new QLabel("YÃªu cáº§u: " + row[2]);
+        QLabel *hotel = new QLabel("Khách sạn: " + hotelName);
+        hotel->setStyleSheet("color: #A8DFFF;");
+        QLabel *request = new QLabel("Yêu cầu: " + row[2]);
         request->setWordWrap(true);
         request->setStyleSheet("font-size: 13px;");
-        QPushButton *accept = new QPushButton("Tiáº¿p nháº­n & Nháº¯n tin");
+        QPushButton *accept = new QPushButton("Tiếp nhận & Nhắn tin");
         accept->setMinimumHeight(38);
         cardLayout->addWidget(customer);
         cardLayout->addWidget(hotel);
@@ -5527,7 +5527,7 @@ void MainWindow::serveNextCustomer()
                 stream << row[0] << '\t' << currentEmployee << '\t'
                        << currentEmployee << '\t'
                        << QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss")
-                       << "\tYÃªu cáº§u hÃ ng Ä‘á»£i: " << requestText
+                       << "\tYêu cầu hàng đợi: " << requestText
                        << "\t0\n";
             }
             refreshAll();
@@ -5539,7 +5539,7 @@ void MainWindow::serveNextCustomer()
     bodyLayout->addStretch();
     scroll->setWidget(body);
     layout->addWidget(scroll, 1);
-    QPushButton *close = new QPushButton("ÄÃ³ng");
+    QPushButton *close = new QPushButton("Đóng");
     close->setObjectName("SecondaryBtn");
     QObject::connect(close, &QPushButton::clicked, &dialog, &QDialog::reject);
     layout->addWidget(close, 0, Qt::AlignRight);
@@ -5549,30 +5549,30 @@ void MainWindow::serveNextCustomer()
 void MainWindow::manageEmployees()
 {
     if (!currentAdmin) {
-        QMessageBox::warning(this, "PhÃ¢n quyá»n",
-                             "Chá»©c nÄƒng nÃ y chá»‰ dÃ nh cho quáº£n trá»‹ viÃªn.");
+        QMessageBox::warning(this, "Phân quyền",
+                             "Chức năng này chỉ dành cho quản trị viên.");
         return;
     }
 
     QDialog dialog(this);
-    dialog.setWindowTitle("Quáº£n lÃ½ tÃ i khoáº£n nhÃ¢n viÃªn");
+    dialog.setWindowTitle("Quản lý tài khoản nhân viên");
     dialog.resize(880, 560);
     dialog.setStyleSheet("QDialog { background: #F1F5F9; }");
     QVBoxLayout *layout = new QVBoxLayout(&dialog);
     layout->setContentsMargins(22, 18, 22, 18);
     layout->setSpacing(12);
 
-    QLabel *title = new QLabel("TÃ i khoáº£n nhÃ¢n viÃªn");
-    title->setStyleSheet("font-size: 20px; font-weight: 800; color: #0F172A;");
-    QLabel *subtitle = new QLabel("Sá»­a há» tÃªn, sá»‘ Ä‘iá»‡n thoáº¡i, máº­t kháº©u hoáº·c xÃ³a tÃ i khoáº£n.");
-    subtitle->setStyleSheet("color: #64748B;");
+    QLabel *title = new QLabel("Tài khoản nhân viên");
+    title->setStyleSheet("font-size: 20px; font-weight: 800; color: #A8DFFF;");
+    QLabel *subtitle = new QLabel("Sửa họ tên, số điện thoại, mật khẩu hoặc xóa tài khoản.");
+    subtitle->setStyleSheet("color: #A8DFFF;");
     layout->addWidget(title);
     layout->addWidget(subtitle);
 
     QTableWidget *table = new QTableWidget;
     table->setColumnCount(5);
     table->setHorizontalHeaderLabels(
-        {"TÃ i khoáº£n", "Há» tÃªn", "Sá»‘ Ä‘iá»‡n thoáº¡i", "KhÃ¡ch sáº¡n phá»¥ trÃ¡ch", "Máº­t kháº©u"});
+        {"Tài khoản", "Họ tên", "Số điện thoại", "Khách sạn phụ trách", "Mật khẩu"});
     table->setSelectionBehavior(QAbstractItemView::SelectRows);
     table->setSelectionMode(QAbstractItemView::SingleSelection);
     table->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -5594,17 +5594,17 @@ void MainWindow::manageEmployees()
             table->setItem(i, 1, new QTableWidgetItem(e.value(2)));
             table->setItem(i, 2, new QTableWidgetItem(e.value(3)));
             table->setItem(i, 3, new QTableWidgetItem(hotelName));
-            table->setItem(i, 4, new QTableWidgetItem("â€¢â€¢â€¢â€¢â€¢â€¢"));
+            table->setItem(i, 4, new QTableWidgetItem("••••••"));
         }
     };
     reload();
 
     QHBoxLayout *buttons = new QHBoxLayout;
-    QPushButton *edit = new QPushButton("Sá»­a tÃ i khoáº£n");
+    QPushButton *edit = new QPushButton("Sửa tài khoản");
     edit->setObjectName("SecondaryBtn");
-    QPushButton *remove = new QPushButton("XÃ³a tÃ i khoáº£n");
+    QPushButton *remove = new QPushButton("Xóa tài khoản");
     remove->setObjectName("DangerBtn");
-    QPushButton *close = new QPushButton("ÄÃ³ng");
+    QPushButton *close = new QPushButton("Đóng");
     close->setObjectName("SecondaryBtn");
     buttons->addWidget(edit);
     buttons->addWidget(remove);
@@ -5615,8 +5615,8 @@ void MainWindow::manageEmployees()
     QObject::connect(edit, &QPushButton::clicked, &dialog, [&] {
         const int row = table->currentRow();
         if (row < 0) {
-            QMessageBox::information(&dialog, "Chá»n nhÃ¢n viÃªn",
-                                     "HÃ£y chá»n má»™t tÃ i khoáº£n nhÃ¢n viÃªn.");
+            QMessageBox::information(&dialog, "Chọn nhân viên",
+                                     "Hãy chọn một tài khoản nhân viên.");
             return;
         }
         QList<QStringList> employees = readPipeFile("employees.txt");
@@ -5624,12 +5624,12 @@ void MainWindow::manageEmployees()
             return;
         QStringList &employee = employees[row];
         QDialog editDialog(&dialog);
-        editDialog.setWindowTitle("Sá»­a tÃ i khoáº£n nhÃ¢n viÃªn");
+        editDialog.setWindowTitle("Sửa tài khoản nhân viên");
         editDialog.resize(520, 470);
         QVBoxLayout *editRoot = new QVBoxLayout(&editDialog);
         editRoot->setContentsMargins(24, 20, 24, 20);
         editRoot->setSpacing(12);
-        QLabel *editTitle = new QLabel("Cáº­p nháº­t nhÃ¢n viÃªn");
+        QLabel *editTitle = new QLabel("Cập nhật nhân viên");
         editTitle->setStyleSheet("font-size: 18px; font-weight: 800;");
         editRoot->addWidget(editTitle);
         QFrame *editCard = new QFrame;
@@ -5649,16 +5649,16 @@ void MainWindow::manageEmployees()
         int hotelIndex = hotelEdit->findData(employee.value(4));
         if (hotelIndex >= 0)
             hotelEdit->setCurrentIndex(hotelIndex);
-        editForm->addRow("Há» tÃªn:", nameEdit);
-        editForm->addRow("Sá»‘ Ä‘iá»‡n thoáº¡i:", phoneEdit);
-        editForm->addRow("Máº­t kháº©u:", passwordEdit);
-        editForm->addRow("KhÃ¡ch sáº¡n phá»¥ trÃ¡ch:", hotelEdit);
+        editForm->addRow("Họ tên:", nameEdit);
+        editForm->addRow("Số điện thoại:", phoneEdit);
+        editForm->addRow("Mật khẩu:", passwordEdit);
+        editForm->addRow("Khách sạn phụ trách:", hotelEdit);
         editRoot->addWidget(editCard);
         QHBoxLayout *editButtons = new QHBoxLayout;
         editButtons->addStretch();
-        QPushButton *editCancel = new QPushButton("Há»§y");
+        QPushButton *editCancel = new QPushButton("Hủy");
         editCancel->setObjectName("SecondaryBtn");
-        QPushButton *editSave = new QPushButton("LÆ°u thay Ä‘á»•i");
+        QPushButton *editSave = new QPushButton("Lưu thay đổi");
         editButtons->addWidget(editCancel);
         editButtons->addWidget(editSave);
         editRoot->addLayout(editButtons);
@@ -5670,8 +5670,8 @@ void MainWindow::manageEmployees()
             if (name.isEmpty() || phone.contains('|') || name.contains('|') ||
                 password.isEmpty() || password.contains('|') ||
                 hotelEdit->currentIndex() < 0) {
-                QMessageBox::warning(&editDialog, "Dá»¯ liá»‡u khÃ´ng há»£p lá»‡",
-                                     "HÃ£y nháº­p Ä‘áº§y Ä‘á»§ thÃ´ng tin há»£p lá»‡.");
+                QMessageBox::warning(&editDialog, "Dữ liệu không hợp lệ",
+                                     "Hãy nhập đầy đủ thông tin hợp lệ.");
                 return;
             }
             employee[1] = password;
@@ -5685,23 +5685,23 @@ void MainWindow::manageEmployees()
         saveLines("employees.txt", employees);
         reload();
         refreshAll();
-        QMessageBox::information(&dialog, "TÃ i khoáº£n",
-                                 "ÄÃ£ cáº­p nháº­t tÃ i khoáº£n nhÃ¢n viÃªn.");
+        QMessageBox::information(&dialog, "Tài khoản",
+                                 "Đã cập nhật tài khoản nhân viên.");
     });
 
     QObject::connect(remove, &QPushButton::clicked, &dialog, [&] {
         const int row = table->currentRow();
         if (row < 0) {
-            QMessageBox::information(&dialog, "Chá»n nhÃ¢n viÃªn",
-                                     "HÃ£y chá»n má»™t tÃ i khoáº£n nhÃ¢n viÃªn.");
+            QMessageBox::information(&dialog, "Chọn nhân viên",
+                                     "Hãy chọn một tài khoản nhân viên.");
             return;
         }
         QList<QStringList> employees = readPipeFile("employees.txt");
         if (row >= employees.size())
             return;
         const QString username = employees[row].value(0);
-        if (QMessageBox::question(&dialog, "XÃ³a nhÃ¢n viÃªn",
-                                  "XÃ¡c nháº­n xÃ³a tÃ i khoáº£n \"" + username + "\"?")
+        if (QMessageBox::question(&dialog, "Xóa nhân viên",
+                                  "Xác nhận xóa tài khoản \"" + username + "\"?")
             != QMessageBox::Yes)
             return;
 
@@ -5710,16 +5710,16 @@ void MainWindow::manageEmployees()
             if (chat.size() >= 2 && chat[1] == username)
                 hasReference = true;
         if (hasReference) {
-            QMessageBox::warning(&dialog, "KhÃ´ng thá»ƒ xÃ³a",
-                                 "NhÃ¢n viÃªn váº«n cÃ²n cuá»™c trÃ² chuyá»‡n liÃªn quan.");
+            QMessageBox::warning(&dialog, "Không thể xóa",
+                                 "Nhân viên vẫn còn cuộc trò chuyện liên quan.");
             return;
         }
         employees.removeAt(row);
         saveLines("employees.txt", employees);
         reload();
         refreshAll();
-        QMessageBox::information(&dialog, "TÃ i khoáº£n",
-                                 "ÄÃ£ xÃ³a tÃ i khoáº£n nhÃ¢n viÃªn.");
+        QMessageBox::information(&dialog, "Tài khoản",
+                                 "Đã xóa tài khoản nhân viên.");
     });
     QObject::connect(close, &QPushButton::clicked, &dialog, &QDialog::accept);
     dialog.exec();
@@ -5728,25 +5728,25 @@ void MainWindow::manageEmployees()
 void MainWindow::registerEmployee()
 {
     if (!currentAdmin) {
-        QMessageBox::warning(this, "PhÃ¢n quyá»n",
-                             "Chá»‰ quáº£n trá»‹ viÃªn má»›i Ä‘Æ°á»£c táº¡o tÃ i khoáº£n nhÃ¢n viÃªn.");
+        QMessageBox::warning(this, "Phân quyền",
+                             "Chỉ quản trị viên mới được tạo tài khoản nhân viên.");
         return;
     }
     bool ok = false;
     const QString username = QInputDialog::getText(
-        this, "Táº¡o tÃ i khoáº£n nhÃ¢n viÃªn", "TÃ i khoáº£n:", QLineEdit::Normal, "", &ok).trimmed();
+        this, "Tạo tài khoản nhân viên", "Tài khoản:", QLineEdit::Normal, "", &ok).trimmed();
     if (!ok || username.isEmpty())
         return;
     const QString password = QInputDialog::getText(
-        this, "Táº¡o tÃ i khoáº£n nhÃ¢n viÃªn", "Máº­t kháº©u:", QLineEdit::Password, "", &ok);
+        this, "Tạo tài khoản nhân viên", "Mật khẩu:", QLineEdit::Password, "", &ok);
     if (!ok || password.isEmpty())
         return;
     const QString fullName = QInputDialog::getText(
-        this, "Táº¡o tÃ i khoáº£n nhÃ¢n viÃªn", "Há» tÃªn:", QLineEdit::Normal, "", &ok).trimmed();
+        this, "Tạo tài khoản nhân viên", "Họ tên:", QLineEdit::Normal, "", &ok).trimmed();
     if (!ok || fullName.isEmpty())
         return;
     const QString phone = QInputDialog::getText(
-        this, "Táº¡o tÃ i khoáº£n nhÃ¢n viÃªn", "Sá»‘ Ä‘iá»‡n thoáº¡i:", QLineEdit::Normal, "", &ok).trimmed();
+        this, "Tạo tài khoản nhân viên", "Số điện thoại:", QLineEdit::Normal, "", &ok).trimmed();
     if (!ok)
         return;
     QStringList hotelChoices;
@@ -5754,36 +5754,36 @@ void MainWindow::registerEmployee()
         if (hotel.size() >= 2)
             hotelChoices.append(hotel[0] + " | " + hotel[1]);
     if (hotelChoices.isEmpty()) {
-        QMessageBox::warning(this, "Táº¡o tÃ i khoáº£n nhÃ¢n viÃªn",
-                             "ChÆ°a cÃ³ khach san. HÃ£y táº¡o khach san trÆ°á»›c.");
+        QMessageBox::warning(this, "Tạo tài khoản nhân viên",
+                             "Chưa có khach san. Hãy tạo khach san trước.");
         return;
     }
     QString hotelChoice;
-    if (!chooseVisibleCard(this, "Táº¡o tÃ i khoáº£n nhÃ¢n viÃªn",
-                           "Chá»n khÃ¡ch sáº¡n phá»¥ trÃ¡ch:",
+    if (!chooseVisibleCard(this, "Tạo tài khoản nhân viên",
+                           "Chọn khách sạn phụ trách:",
                            hotelChoices, hotelChoice))
         return;
     const QString hotelId = hotelChoice.section(" | ", 0, 0);
     if (username.contains('|') || password.contains('|') ||
         fullName.contains('|') || phone.contains('|') || username == "admin") {
-        QMessageBox::warning(this, "TÃ i khoáº£n khÃ´ng há»£p lá»‡",
-                             "ThÃ´ng tin khÃ´ng há»£p lá»‡ hoáº·c tÃ i khoáº£n Ä‘Ã£ Ä‘Æ°á»£c sá»­ dá»¥ng.");
+        QMessageBox::warning(this, "Tài khoản không hợp lệ",
+                             "Thông tin không hợp lệ hoặc tài khoản đã được sử dụng.");
         return;
     }
     for (const QStringList &employee : readPipeFile("employees.txt"))
         if (!employee.isEmpty() && employee[0] == username) {
-            QMessageBox::warning(this, "TrÃ¹ng tÃ i khoáº£n", "TÃ i khoáº£n nhÃ¢n viÃªn Ä‘Ã£ tá»“n táº¡i.");
+            QMessageBox::warning(this, "Trùng tài khoản", "Tài khoản nhân viên đã tồn tại.");
             return;
         }
     for (const QStringList &customer : readPipeFile("customers.txt"))
         if (!customer.isEmpty() && customer[0] == username) {
-            QMessageBox::warning(this, "TrÃ¹ng tÃ i khoáº£n", "TÃ i khoáº£n Ä‘Ã£ Ä‘Æ°á»£c khÃ¡ch hÃ ng sá»­ dá»¥ng.");
+            QMessageBox::warning(this, "Trùng tài khoản", "Tài khoản đã được khách hàng sử dụng.");
             return;
         }
     QList<QStringList> employees = readPipeFile("employees.txt");
     employees.append({username, password, fullName, phone, hotelId});
     saveLines("employees.txt", employees);
-    QMessageBox::information(this, "Táº¡o tÃ i khoáº£n", "ÄÃ£ táº¡o tÃ i khoáº£n nhÃ¢n viÃªn.");
+    QMessageBox::information(this, "Tạo tài khoản", "Đã tạo tài khoản nhân viên.");
 }
 
 void MainWindow::loginUnified()
@@ -5791,25 +5791,25 @@ void MainWindow::loginUnified()
     const QString username = loginUsernameEdit->text().trimmed();
     const QString password = loginPasswordEdit->text();
     if (username.isEmpty() || password.isEmpty()) {
-        QMessageBox::warning(this, "ÄÄƒng nháº­p", "Vui lÃ²ng nháº­p Ä‘áº§y Ä‘á»§ tÃ i khoáº£n vÃ  máº­t kháº©u.");
+        QMessageBox::warning(this, "Đăng nhập", "Vui lòng nhập đầy đủ tài khoản và mật khẩu.");
         return;
     }
 
     int loginRole = 0;
     QString successTitle;
     QStringList adminAccount = readPipeFile("admin.txt").isEmpty()
-        ? QStringList({"admin", "123", "Quáº£n trá»‹ viÃªn", "0900000000"})
+        ? QStringList({"admin", "123", "Quản trị viên", "0900000000"})
         : readPipeFile("admin.txt").first();
     if (username == "admin" &&
         password == (adminAccount.size() >= 2 ? adminAccount[1] : "123")) {
         loginRole = 1;
-        successTitle = "ÄÄƒng nháº­p quáº£n trá»‹ thÃ nh cÃ´ng.";
+        successTitle = "Đăng nhập quản trị thành công.";
     }
     else for (const QStringList &employee : readPipeFile("employees.txt")) {
         if (employee.size() >= 4 && employee[0] == username &&
             employee[0] != "admin" && employee[1] == password) {
             loginRole = 2;
-            successTitle = "ÄÄƒng nháº­p nhÃ¢n viÃªn thÃ nh cÃ´ng.";
+            successTitle = "Đăng nhập nhân viên thành công.";
             break;
         }
     }
@@ -5817,13 +5817,13 @@ void MainWindow::loginUnified()
         if (customer.size() >= 4 && customer[0] == username &&
             customer[1] == password) {
             loginRole = 3;
-            successTitle = "ÄÄƒng nháº­p khÃ¡ch hÃ ng thÃ nh cÃ´ng.";
+            successTitle = "Đăng nhập khách hàng thành công.";
             break;
         }
     }
 
     if (loginRole == 0) {
-        QMessageBox::warning(this, "ÄÄƒng nháº­p", "Sai tÃ i khoáº£n hoáº·c máº­t kháº©u.");
+        QMessageBox::warning(this, "Đăng nhập", "Sai tài khoản hoặc mật khẩu.");
         return;
     }
 
@@ -5843,7 +5843,7 @@ void MainWindow::loginUnified()
             currentAdmin = false;
         }
         refreshAll();
-        QMessageBox::information(this, "ÄÄƒng nháº­p", successTitle);
+        QMessageBox::information(this, "Đăng nhập", successTitle);
     });
 }
 
@@ -5852,7 +5852,7 @@ void MainWindow::loginAdmin()
     const QString username = loginUsernameEdit->text().trimmed();
     const QString password = loginPasswordEdit->text();
     QStringList adminAccount = readPipeFile("admin.txt").isEmpty()
-        ? QStringList({"admin", "123", "Quáº£n trá»‹ viÃªn", "0900000000"})
+        ? QStringList({"admin", "123", "Quản trị viên", "0900000000"})
         : readPipeFile("admin.txt").first();
     if (username == "admin" &&
         password == (adminAccount.size() >= 2 ? adminAccount[1] : "123")) {
@@ -5860,10 +5860,10 @@ void MainWindow::loginAdmin()
         currentAdmin = true;
         currentCustomer.clear();
         refreshAll();
-        QMessageBox::information(this, "ÄÄƒng nháº­p", "ÄÄƒng nháº­p quáº£n trá»‹ thÃ nh cÃ´ng.");
+        QMessageBox::information(this, "Đăng nhập", "Đăng nhập quản trị thành công.");
         return;
     }
-    QMessageBox::warning(this, "ÄÄƒng nháº­p", "Sai tÃ i khoáº£n hoáº·c máº­t kháº©u quáº£n trá»‹.");
+    QMessageBox::warning(this, "Đăng nhập", "Sai tài khoản hoặc mật khẩu quản trị.");
 }
 
 void MainWindow::loginEmployee()
@@ -5877,11 +5877,11 @@ void MainWindow::loginEmployee()
             currentAdmin = false;
             currentCustomer.clear();
             refreshAll();
-            QMessageBox::information(this, "ÄÄƒng nháº­p", "ÄÄƒng nháº­p nhÃ¢n viÃªn thÃ nh cÃ´ng.");
+            QMessageBox::information(this, "Đăng nhập", "Đăng nhập nhân viên thành công.");
             return;
         }
     }
-    QMessageBox::warning(this, "ÄÄƒng nháº­p", "Sai tÃ i khoáº£n hoáº·c máº­t kháº©u nhÃ¢n viÃªn.");
+    QMessageBox::warning(this, "Đăng nhập", "Sai tài khoản hoặc mật khẩu nhân viên.");
 }
 
 void MainWindow::logoutEmployee()
@@ -5903,11 +5903,11 @@ void MainWindow::loginCustomer()
             currentEmployee.clear();
             currentAdmin = false;
             refreshAll();
-            QMessageBox::information(this, "ÄÄƒng nháº­p", "ÄÄƒng nháº­p khÃ¡ch hÃ ng thÃ nh cÃ´ng.");
+            QMessageBox::information(this, "Đăng nhập", "Đăng nhập khách hàng thành công.");
             return;
         }
     }
-    QMessageBox::warning(this, "ÄÄƒng nháº­p", "Sai tÃ i khoáº£n hoáº·c máº­t kháº©u khÃ¡ch hÃ ng.");
+    QMessageBox::warning(this, "Đăng nhập", "Sai tài khoản hoặc mật khẩu khách hàng.");
 }
 
 void MainWindow::logoutCustomer()
@@ -5925,46 +5925,46 @@ void MainWindow::registerCustomer()
     const QString password = loginPasswordEdit->text();
     if (username.isEmpty() || password.isEmpty() ||
         username.contains('|') || password.contains('|')) {
-        QMessageBox::warning(this, "ÄÄƒng kÃ½", "Vui lÃ²ng nháº­p tÃ i khoáº£n vÃ  máº­t kháº©u há»£p lá»‡.");
+        QMessageBox::warning(this, "Đăng ký", "Vui lòng nhập tài khoản và mật khẩu hợp lệ.");
         return;
     }
     QList<QStringList> customers = readPipeFile("customers.txt");
     for (const QStringList &customer : customers)
         if (!customer.isEmpty() && customer[0] == username) {
-            QMessageBox::warning(this, "ÄÄƒng kÃ½", "TÃ i khoáº£n Ä‘Ã£ tá»“n táº¡i.");
+            QMessageBox::warning(this, "Đăng ký", "Tài khoản đã tồn tại.");
             return;
         }
     for (const QStringList &employee : readPipeFile("employees.txt"))
         if (!employee.isEmpty() && employee[0] == username) {
-            QMessageBox::warning(this, "ÄÄƒng kÃ½",
-                                 "TÃ i khoáº£n Ä‘Ã£ Ä‘Æ°á»£c nhÃ¢n viÃªn sá»­ dá»¥ng.");
+            QMessageBox::warning(this, "Đăng ký",
+                                 "Tài khoản đã được nhân viên sử dụng.");
             return;
         }
     bool ok = false;
-    const QString name = QInputDialog::getText(this, "ÄÄƒng kÃ½", "Há» tÃªn:",
+    const QString name = QInputDialog::getText(this, "Đăng ký", "Họ tên:",
                                                 QLineEdit::Normal, "", &ok);
     if (!ok) return;
-    const QString phone = QInputDialog::getText(this, "ÄÄƒng kÃ½", "Sá»‘ Ä‘iá»‡n thoáº¡i:",
+    const QString phone = QInputDialog::getText(this, "Đăng ký", "Số điện thoại:",
                                                  QLineEdit::Normal, "", &ok);
     if (!ok) return;
     if (name.trimmed().isEmpty() || name.contains('|') || phone.contains('|')) {
-        QMessageBox::warning(this, "ÄÄƒng kÃ½", "ThÃ´ng tin cÃ¡ nhÃ¢n khÃ´ng há»£p lá»‡.");
+        QMessageBox::warning(this, "Đăng ký", "Thông tin cá nhân không hợp lệ.");
         return;
     }
     customers.append({username, password, name.trimmed(), phone.trimmed()});
     saveLines("customers.txt", customers);
     refreshAll();
-    QMessageBox::information(this, "ÄÄƒng kÃ½", "Táº¡o tÃ i khoáº£n thÃ nh cÃ´ng. HÃ£y Ä‘Äƒng nháº­p.");
+    QMessageBox::information(this, "Đăng ký", "Tạo tài khoản thành công. Hãy đăng nhập.");
 }
 
 void MainWindow::customerBookRoom()
 {
     if (currentCustomer.isEmpty()) {
-        QMessageBox::information(this, "Äáº·t phÃ²ng", "HÃ£y Ä‘Äƒng nháº­p tÃ i khoáº£n khÃ¡ch hÃ ng trÆ°á»›c.");
+        QMessageBox::information(this, "Đặt phòng", "Hãy đăng nhập tài khoản khách hàng trước.");
         return;
     }
     if (readPipeFile("hotels.txt").isEmpty()) {
-        QMessageBox::information(this, "Äáº·t phÃ²ng", "ChÆ°a cÃ³ khÃ¡ch sáº¡n.");
+        QMessageBox::information(this, "Đặt phòng", "Chưa có khách sạn.");
         return;
     }
     QString hotelId;
@@ -6011,15 +6011,15 @@ void MainWindow::customerBookRoom()
             selectedNumbers += ", ";
         selectedNumbers += selectedRooms[i][0];
     }
-    QMessageBox::information(this, "Äáº·t phÃ²ng",
-                             QString("ÄÃ£ Ä‘áº·t %1 phÃ²ng: %2.")
+    QMessageBox::information(this, "Đặt phòng",
+                             QString("Đã đặt %1 phòng: %2.")
                                  .arg(quantity).arg(selectedNumbers));
 }
 
 void MainWindow::customerCancelBooking()
 {
     if (currentCustomer.isEmpty()) {
-        QMessageBox::information(this, "Há»§y booking", "HÃ£y Ä‘Äƒng nháº­p trÆ°á»›c.");
+        QMessageBox::information(this, "Hủy booking", "Hãy đăng nhập trước.");
         return;
     }
 
@@ -6060,22 +6060,22 @@ void MainWindow::customerCancelBooking()
             groupIndex = groups.size() - 1;
         }
         const QString roomText = booking[3] == "0"
-            ? "Loáº¡i " + booking[11] : "PhÃ²ng " + booking[3];
+            ? "Loại " + booking[11] : "Phòng " + booking[3];
         if (!groups[groupIndex].rooms.contains(roomText))
             groups[groupIndex].rooms.append(roomText);
     }
 
     if (groups.isEmpty()) {
-        QMessageBox::information(this, "Há»§y booking",
-                                 "KhÃ´ng cÃ³ booking chÆ°a check-in Ä‘á»ƒ há»§y.");
+        QMessageBox::information(this, "Hủy booking",
+                                 "Không có booking chưa check-in để hủy.");
         return;
     }
 
     QDialog dialog(this);
-    dialog.setWindowTitle("Chá»n booking cáº§n há»§y");
+    dialog.setWindowTitle("Chọn booking cần hủy");
     dialog.resize(760, 560);
     QVBoxLayout *layout = new QVBoxLayout(&dialog);
-    QLabel *title = new QLabel("Chá»n booking chÆ°a check-in");
+    QLabel *title = new QLabel("Chọn booking chưa check-in");
     QFont titleFont = title->font();
     titleFont.setPointSize(18);
     titleFont.setBold(true);
@@ -6094,7 +6094,7 @@ void MainWindow::customerCancelBooking()
         const QString displayId = group.batchKey.contains('|')
             ? group.firstId : group.batchKey;
         QPushButton *card = new QPushButton(
-            QString("MÃ£ booking #%1\nKhÃ¡ch sáº¡n: %2\n%3\nNgÃ y nháº­n: %4")
+            QString("Mã booking #%1\nKhách sạn: %2\n%3\nNgày nhận: %4")
                 .arg(displayId, group.hotelId, group.rooms.join(", "),
                      group.plannedArrival));
         card->setMinimumHeight(96);
@@ -6112,14 +6112,14 @@ void MainWindow::customerCancelBooking()
     listLayout->addStretch();
     scroll->setWidget(list);
     layout->addWidget(scroll);
-    QPushButton *closeButton = new QPushButton("ÄÃ³ng");
+    QPushButton *closeButton = new QPushButton("Đóng");
     layout->addWidget(closeButton, 0, Qt::AlignRight);
     QObject::connect(closeButton, &QPushButton::clicked, &dialog, &QDialog::reject);
     if (dialog.exec() != QDialog::Accepted || targetBatchKey.isEmpty())
         return;
 
-    if (QMessageBox::question(this, "XÃ¡c nháº­n há»§y booking",
-                              "Báº¡n cÃ³ xÃ¡c nháº­n há»§y booking Ä‘Ã£ chá»n khÃ´ng?",
+    if (QMessageBox::question(this, "Xác nhận hủy booking",
+                              "Bạn có xác nhận hủy booking đã chọn không?",
                               QMessageBox::Yes | QMessageBox::No,
                               QMessageBox::No) != QMessageBox::Yes)
         return;
@@ -6137,8 +6137,8 @@ void MainWindow::customerCancelBooking()
         if (batchKey != targetBatchKey)
             continue;
         if (booking[6] != "1" || booking[7] == "1") {
-            QMessageBox::warning(this, "Há»§y booking",
-                                 "Chá»‰ há»§y Ä‘Æ°á»£c booking cÃ²n hiá»‡u lá»±c cá»§a báº¡n, chÆ°a check-in.");
+            QMessageBox::warning(this, "Hủy booking",
+                                 "Chỉ hủy được booking còn hiệu lực của bạn, chưa check-in.");
             return;
         }
         booking[6] = "0";
@@ -6147,21 +6147,21 @@ void MainWindow::customerCancelBooking()
         ++cancelledCount;
     }
     if (cancelledCount == 0) {
-        QMessageBox::warning(this, "Há»§y booking", "KhÃ´ng tÃ¬m tháº¥y booking.");
+        QMessageBox::warning(this, "Hủy booking", "Không tìm thấy booking.");
         return;
     }
     saveLines("bookings.txt", bookings);
     saveLines("rooms.txt", rooms);
     refreshAll();
-    QMessageBox::information(this, "Há»§y booking",
-                             QString("ÄÃ£ há»§y %1 phÃ²ng trong mÃ£ booking #%2.")
+    QMessageBox::information(this, "Hủy booking",
+                             QString("Đã hủy %1 phòng trong mã booking #%2.")
                                  .arg(cancelledCount).arg(displaySelectedId));
 }
 
 void MainWindow::customerShowHistory()
 {
     if (currentCustomer.isEmpty()) {
-        QMessageBox::information(this, "Lá»‹ch sá»­", "HÃ£y Ä‘Äƒng nháº­p trÆ°á»›c.");
+        QMessageBox::information(this, "Lịch sử", "Hãy đăng nhập trước.");
         return;
     }
     struct HistoryGroup {
@@ -6179,15 +6179,15 @@ void MainWindow::customerShowHistory()
     for (QStringList booking : readPipeFile("bookings.txt")) {
         if (booking.size() < 8 || booking[1] != currentCustomer) continue;
         normalizeBooking(booking);
-        const QString status = booking[12] == "1" ? "ÄÃ£ check-out"
-                              : booking[6] == "0" ? "ÄÃ£ há»§y"
-                              : booking[7] == "1" ? "ÄÃ£ check-in"
-                              : booking[3] == "0" ? "ChÆ°a cÃ³ phÃ²ng" : "Chá» check-in";
+        const QString status = booking[12] == "1" ? "Đã check-out"
+                              : booking[6] == "0" ? "Đã hủy"
+                              : booking[7] == "1" ? "Đã check-in"
+                              : booking[3] == "0" ? "Chưa có phòng" : "Chờ check-in";
         bool timestampOk = false;
         const qint64 timestamp = booking[8].toLongLong(&timestampOk);
         const QString bookedAt = timestampOk && timestamp > 0
             ? QDateTime::fromSecsSinceEpoch(timestamp).toString("dd/MM/yyyy HH:mm:ss")
-            : "KhÃ´ng cÃ³ dá»¯ liá»‡u";
+            : "Không có dữ liệu";
         QString batchId = booking.size() >= 16 ? booking[15].trimmed() : QString();
         if (batchId.isEmpty())
             batchId = QString::number(timestamp) + "|" + booking[2] + "|" +
@@ -6214,66 +6214,66 @@ void MainWindow::customerShowHistory()
         }
         groups[groupIndex].total += booking[5].toDouble();
         const QString room = booking[3] == "0"
-            ? "Loáº¡i " + booking[11] + " (chá» xáº¿p)"
-            : "PhÃ²ng " + booking[3];
+            ? "Loại " + booking[11] + " (chờ xếp)"
+            : "Phòng " + booking[3];
         if (!groups[groupIndex].rooms.contains(room))
             groups[groupIndex].rooms.append(room);
         if (groups[groupIndex].status != status)
-            groups[groupIndex].status = "CÃ³ tráº¡ng thÃ¡i khÃ¡c nhau";
+            groups[groupIndex].status = "Có trạng thái khác nhau";
     }
     QStringList history;
     for (const HistoryGroup &group : groups) {
         const QString displayId = group.batchId.contains('|')
             ? group.firstId : group.batchId;
-        history.append(QString("#%1 | KS %2 | %3 | Nháº­n %4 | %5 Ä‘Ãªm | %6 VND | Äáº·t lÃºc %7 | %8")
+        history.append(QString("#%1 | KS %2 | %3 | Nhận %4 | %5 đêm | %6 VND | Đặt lúc %7 | %8")
                            .arg(displayId, group.hotelId, group.rooms.join(", "),
                                 group.plannedArrival, group.nights,
                                 formatMoney(QString::number(group.total, 'f', 0)),
                                 group.bookedAt, group.status));
     }
-    QMessageBox::information(this, "Lá»‹ch sá»­ Ä‘áº·t phÃ²ng",
-                             history.isEmpty() ? "Báº¡n chÆ°a cÃ³ booking." : history.join('\n'));
+    QMessageBox::information(this, "Lịch sử đặt phòng",
+                             history.isEmpty() ? "Bạn chưa có booking." : history.join('\n'));
 }
 
 void MainWindow::customerAddReview()
 {
     if (currentCustomer.isEmpty()) {
-        QMessageBox::information(this, "ÄÃ¡nh giÃ¡", "HÃ£y Ä‘Äƒng nháº­p trÆ°á»›c.");
+        QMessageBox::information(this, "Đánh giá", "Hãy đăng nhập trước.");
         return;
     }
     QStringList eligible;
     for (const QStringList &booking : readPipeFile("bookings.txt"))
         if (booking.size() >= 8 && booking[1] == currentCustomer &&
             booking[7] == "1")
-            eligible.append(QString("#%1 | KS %2 | PhÃ²ng %3")
+            eligible.append(QString("#%1 | KS %2 | Phòng %3")
                                 .arg(booking[0], booking[2], booking[3]));
     if (eligible.isEmpty()) {
-        QMessageBox::information(this, "ÄÃ¡nh giÃ¡", "Chá»‰ Ä‘Ã¡nh giÃ¡ Ä‘Æ°á»£c booking Ä‘Ã£ check-in.");
+        QMessageBox::information(this, "Đánh giá", "Chỉ đánh giá được booking đã check-in.");
         return;
     }
     QString selected;
-    if (!chooseVisibleCard(this, "ÄÃ¡nh giÃ¡",
-                           "Chá»n booking cáº§n Ä‘Ã¡nh giÃ¡:",
+    if (!chooseVisibleCard(this, "Đánh giá",
+                           "Chọn booking cần đánh giá:",
                            eligible, selected))
         return;
     bool ok = false;
     const QString id = selected.section(" | ", 0, 0).mid(1);
     QString ratingChoice;
-    if (!chooseVisibleCard(this, "Chá»n sá»‘ sao",
-                           "Cháº¡m vÃ o má»©c Ä‘Ã¡nh giÃ¡:",
-                           {"â˜…â˜…â˜…â˜…â˜… - 5 sao", "â˜…â˜…â˜…â˜…â˜† - 4 sao",
-                            "â˜…â˜…â˜…â˜†â˜† - 3 sao", "â˜…â˜…â˜†â˜†â˜† - 2 sao",
-                            "â˜…â˜†â˜†â˜†â˜† - 1 sao"}, ratingChoice))
+    if (!chooseVisibleCard(this, "Chọn số sao",
+                           "Chạm vào mức đánh giá:",
+                           {"★★★★★ - 5 sao", "★★★★☆ - 4 sao",
+                            "★★★☆☆ - 3 sao", "★★☆☆☆ - 2 sao",
+                            "★☆☆☆☆ - 1 sao"}, ratingChoice))
         return;
     const int rating = ratingChoice.contains("5 sao") ? 5
                      : ratingChoice.contains("4 sao") ? 4
                      : ratingChoice.contains("3 sao") ? 3
                      : ratingChoice.contains("2 sao") ? 2 : 1;
-    const QString comment = QInputDialog::getText(this, "ÄÃ¡nh giÃ¡", "Nháº­n xÃ©t:",
+    const QString comment = QInputDialog::getText(this, "Đánh giá", "Nhận xét:",
                                                    QLineEdit::Normal, "", &ok);
     if (!ok) return;
     if (comment.contains('|')) {
-        QMessageBox::warning(this, "ÄÃ¡nh giÃ¡", "Nháº­n xÃ©t khÃ´ng Ä‘Æ°á»£c chá»©a kÃ½ tá»± |.");
+        QMessageBox::warning(this, "Đánh giá", "Nhận xét không được chứa ký tự |.");
         return;
     }
     QStringList booking;
@@ -6285,14 +6285,14 @@ void MainWindow::customerAddReview()
                     QString::number(rating), comment.trimmed()});
     saveLines("reviews.txt", reviews);
     refreshAll();
-    QMessageBox::information(this, "ÄÃ¡nh giÃ¡", "Cáº£m Æ¡n báº¡n Ä‘Ã£ gá»­i Ä‘Ã¡nh giÃ¡.");
+    QMessageBox::information(this, "Đánh giá", "Cảm ơn bạn đã gửi đánh giá.");
 }
 
 void MainWindow::customerRestaurantGuide()
 {
     if (currentCustomer.isEmpty()) {
-        QMessageBox::information(this, "HÃ´m nay Äƒn gÃ¬?",
-                                 "HÃ£y Ä‘Äƒng nháº­p tÃ i khoáº£n khÃ¡ch hÃ ng.");
+        QMessageBox::information(this, "Hôm nay ăn gì?",
+                                 "Hãy đăng nhập tài khoản khách hàng.");
         return;
     }
 
@@ -6318,7 +6318,7 @@ void MainWindow::customerRestaurantGuide()
             row[1].trimmed(),
             row[2].trimmed(),
             rating,
-            row.size() >= 5 ? row[4].trimmed() : "Gá»£i Ã½",
+            row.size() >= 5 ? row[4].trimmed() : "Gợi ý",
             ""
         });
     }
@@ -6328,27 +6328,27 @@ void MainWindow::customerRestaurantGuide()
               });
 
     QDialog dialog(this);
-    dialog.setWindowTitle("HÃ´m nay Äƒn gÃ¬?");
+    dialog.setWindowTitle("Hôm nay ăn gì?");
     dialog.resize(980, 700);
     dialog.setStyleSheet("QDialog { background: #15120C; }");
     QVBoxLayout *root = new QVBoxLayout(&dialog);
     root->setContentsMargins(24, 20, 24, 20);
     root->setSpacing(14);
 
-    QLabel *title = new QLabel("HÃ´m nay Äƒn gÃ¬?");
-    title->setStyleSheet("font-size: 22px; font-weight: 800; color: #0F172A;");
+    QLabel *title = new QLabel("Hôm nay ăn gì?");
+    title->setStyleSheet("font-size: 22px; font-weight: 800; color: #A8DFFF;");
     QLabel *subtitle = new QLabel(
-        "TÃ¬m mÃ³n yÃªu thÃ­ch, xem quÃ¡n Ä‘Æ°á»£c Ä‘Ã¡nh giÃ¡ cao vÃ  má»Ÿ Ä‘Ãºng vá»‹ trÃ­ trÃªn Google Maps.");
-    subtitle->setStyleSheet("color: #64748B;");
+        "Tìm món yêu thích, xem quán được đánh giá cao và mở đúng vị trí trên Google Maps.");
+    subtitle->setStyleSheet("color: #A8DFFF;");
     root->addWidget(title);
     root->addWidget(subtitle);
 
     QLineEdit *search = new QLineEdit;
     search->setClearButtonEnabled(true);
-    search->setPlaceholderText("TÃ¬m mÃ³n, tÃªn quÃ¡n hoáº·c khu vá»±c...");
+    search->setPlaceholderText("Tìm món, tên quán hoặc khu vực...");
     search->setMinimumHeight(44);
     search->setStyleSheet(
-        "QLineEdit { background: #18150F; color: #B9E6FF; border: 1px solid #725826;"
+        "QLineEdit { background: #18150F; color: #A8DFFF; border: 1px solid #725826;"
         " border-radius: 10px; padding: 8px 14px; font-size: 14px; }"
         "QLineEdit:focus { border: 2px solid #4F46E5; }");
     QHBoxLayout *searchRow = new QHBoxLayout;
@@ -6356,18 +6356,18 @@ void MainWindow::customerRestaurantGuide()
     root->addLayout(searchRow);
 
     QHBoxLayout *quickRow = new QHBoxLayout;
-    QLabel *quickLabel = new QLabel("Gá»£i Ã½:");
-    quickLabel->setStyleSheet("font-weight: 700; color: #475569;");
+    QLabel *quickLabel = new QLabel("Gợi ý:");
+    quickLabel->setStyleSheet("font-weight: 700; color: #A8DFFF;");
     quickRow->addWidget(quickLabel);
-    for (const QString word : {"MÃ¬ Quáº£ng", "Háº£i sáº£n", "BÃ² nÆ°á»›ng",
-                               "MÃ³n Viá»‡t", "BÃ¡nh xÃ¨o", "MÃ³n nháº¹"}) {
+    for (const QString word : {"Mì Quảng", "Hải sản", "Bò nướng",
+                               "Món Việt", "Bánh xèo", "Món nhẹ"}) {
         QPushButton *chip = new QPushButton(word);
         chip->setCursor(Qt::PointingHandCursor);
         chip->setStyleSheet(
             "QPushButton { background: #EEF2FF; color: #4338CA;"
             " border: none; border-radius: 14px; padding: 7px 12px;"
             " font-weight: 600; }"
-            "QPushButton:hover { background: #4F46E5; color: white; }");
+            "QPushButton:hover { background: #4F46E5; color: #A8DFFF; }");
         QObject::connect(chip, &QPushButton::clicked, search, [search, word] {
             search->setText(word);
         });
@@ -6423,23 +6423,23 @@ void MainWindow::customerRestaurantGuide()
             info->setSpacing(4);
             QLabel *name = new QLabel(item.name);
             name->setStyleSheet(
-                "font-size: 16px; font-weight: 800; color: #0F172A;"
+                "font-size: 16px; font-weight: 800; color: #A8DFFF;"
                 "border: none; background: transparent;");
-            QLabel *dishes = new QLabel("MÃ³n gá»£i Ã½: " + item.dishes);
+            QLabel *dishes = new QLabel("Món gợi ý: " + item.dishes);
             dishes->setWordWrap(true);
             dishes->setStyleSheet(
-                "color: #475569; border: none; background: transparent;");
-            QLabel *address = new QLabel("ðŸ“ " + item.address);
+                "color: #A8DFFF; border: none; background: transparent;");
+            QLabel *address = new QLabel("📍 " + item.address);
             address->setWordWrap(true);
             address->setStyleSheet(
-                "color: #64748B; border: none; background: transparent;");
+                "color: #A8DFFF; border: none; background: transparent;");
             info->addWidget(name);
             info->addWidget(dishes);
             info->addWidget(address);
 
             QVBoxLayout *actions = new QVBoxLayout;
             QLabel *rating = new QLabel(
-                QString("â­ %1/5").arg(item.rating, 0, 'f', 1));
+                QString("⭐ %1/5").arg(item.rating, 0, 'f', 1));
             rating->setAlignment(Qt::AlignRight);
             rating->setStyleSheet(
                 "color: #B45309; font-size: 14px; font-weight: 800;"
@@ -6448,11 +6448,11 @@ void MainWindow::customerRestaurantGuide()
             category->setAlignment(Qt::AlignRight);
             category->setStyleSheet(
                 "color: #7C3AED; border: none; background: transparent;");
-            QPushButton *mapButton = new QPushButton("Má»Ÿ Google Maps");
+            QPushButton *mapButton = new QPushButton("Mở Google Maps");
             mapButton->setCursor(Qt::PointingHandCursor);
             mapButton->setMinimumHeight(38);
             mapButton->setStyleSheet(
-                "QPushButton { background: #4285F4; color: white;"
+                "QPushButton { background: #4285F4; color: #A8DFFF;"
                 " border: none; border-radius: 8px;"
                 " padding: 8px 14px; font-weight: 700; }"
                 "QPushButton:hover { background: #3367D6; }");
@@ -6483,7 +6483,7 @@ void MainWindow::customerRestaurantGuide()
         }
         if (shown == 0) {
             QLabel *empty = new QLabel(
-                "KhÃ´ng tÃ¬m tháº¥y mÃ³n hoáº·c quÃ¡n phÃ¹ há»£p. HÃ£y thá»­ tá»« khÃ³a khÃ¡c.");
+                "Không tìm thấy món hoặc quán phù hợp. Hãy thử từ khóa khác.");
             empty->setAlignment(Qt::AlignCenter);
             empty->setMinimumHeight(180);
             empty->setStyleSheet(
@@ -6502,7 +6502,7 @@ void MainWindow::customerRestaurantGuide()
     scroll->setWidget(body);
     root->addWidget(scroll, 1);
 
-    QPushButton *close = new QPushButton("ÄÃ³ng");
+    QPushButton *close = new QPushButton("Đóng");
     close->setObjectName("SecondaryBtn");
     close->setMinimumHeight(40);
     QObject::connect(close, &QPushButton::clicked, &dialog, &QDialog::accept);
@@ -6513,15 +6513,15 @@ void MainWindow::customerRestaurantGuide()
 void MainWindow::customerJoinQueue()
 {
     if (currentCustomer.isEmpty()) {
-        QMessageBox::information(this, "HÃ ng Ä‘á»£i", "HÃ£y Ä‘Äƒng nháº­p trÆ°á»›c.");
+        QMessageBox::information(this, "Hàng đợi", "Hãy đăng nhập trước.");
         return;
     }
     if (readPipeFile("hotels.txt").isEmpty()) {
-        QMessageBox::information(this, "HÃ ng Ä‘á»£i", "ChÆ°a cÃ³ khÃ¡ch sáº¡n.");
+        QMessageBox::information(this, "Hàng đợi", "Chưa có khách sạn.");
         return;
     }
     QString hotelId;
-    if (!chooseHotelForBooking(this, hotelId, "Chá»n khÃ¡ch sáº¡n vÃ o hÃ ng Ä‘á»£i"))
+    if (!chooseHotelForBooking(this, hotelId, "Chọn khách sạn vào hàng đợi"))
         return;
 
     QString hotelName = hotelId;
@@ -6532,26 +6532,26 @@ void MainWindow::customerJoinQueue()
         }
 
     QDialog dialog(this);
-    dialog.setWindowTitle("YÃªu cáº§u phá»¥c vá»¥");
+    dialog.setWindowTitle("Yêu cầu phục vụ");
     dialog.resize(580, 390);
     dialog.setStyleSheet("QDialog { background: #F1F5F9; }");
     QVBoxLayout *layout = new QVBoxLayout(&dialog);
     layout->setContentsMargins(24, 20, 24, 20);
     layout->setSpacing(14);
-    QLabel *title = new QLabel("Gá»­i yÃªu cáº§u Ä‘áº¿n lá»… tÃ¢n");
+    QLabel *title = new QLabel("Gửi yêu cầu đến lễ tân");
     title->setStyleSheet("font-size: 20px; font-weight: 800;");
-    QLabel *hotelLabel = new QLabel("KhÃ¡ch sáº¡n: " + hotelName);
-    hotelLabel->setStyleSheet("color: #64748B;");
+    QLabel *hotelLabel = new QLabel("Khách sạn: " + hotelName);
+    hotelLabel->setStyleSheet("color: #A8DFFF;");
     QFrame *card = new QFrame;
     card->setStyleSheet(
         "QFrame { background: white; border: 1px solid #E2E8F0; border-radius: 12px; }");
     QVBoxLayout *cardLayout = new QVBoxLayout(card);
     cardLayout->setContentsMargins(16, 14, 16, 14);
-    QLabel *requestLabel = new QLabel("Ná»™i dung yÃªu cáº§u:");
+    QLabel *requestLabel = new QLabel("Nội dung yêu cầu:");
     requestLabel->setStyleSheet("font-weight: 700;");
     QTextEdit *requestEdit = new QTextEdit;
     requestEdit->setPlaceholderText(
-        "VÃ­ dá»¥: cáº§n mang thÃªm khÄƒn, gá»i xe, há»— trá»£ hÃ nh lÃ½, yÃªu cáº§u tÆ° váº¥n...");
+        "Ví dụ: cần mang thêm khăn, gọi xe, hỗ trợ hành lý, yêu cầu tư vấn...");
     requestEdit->setMaximumHeight(150);
     cardLayout->addWidget(requestLabel);
     cardLayout->addWidget(requestEdit);
@@ -6560,9 +6560,9 @@ void MainWindow::customerJoinQueue()
     layout->addWidget(card);
     QHBoxLayout *buttons = new QHBoxLayout;
     buttons->addStretch();
-    QPushButton *cancel = new QPushButton("Há»§y");
+    QPushButton *cancel = new QPushButton("Hủy");
     cancel->setObjectName("SecondaryBtn");
-    QPushButton *submit = new QPushButton("Gá»­i yÃªu cáº§u");
+    QPushButton *submit = new QPushButton("Gửi yêu cầu");
     buttons->addWidget(cancel);
     buttons->addWidget(submit);
     layout->addLayout(buttons);
@@ -6571,8 +6571,8 @@ void MainWindow::customerJoinQueue()
     QObject::connect(submit, &QPushButton::clicked, &dialog, [&] {
         const QString request = requestEdit->toPlainText().trimmed();
         if (request.isEmpty() || request.contains('|')) {
-            QMessageBox::warning(&dialog, "YÃªu cáº§u",
-                                 "Vui lÃ²ng nháº­p ná»™i dung yÃªu cáº§u há»£p lá»‡.");
+            QMessageBox::warning(&dialog, "Yêu cầu",
+                                 "Vui lòng nhập nội dung yêu cầu hợp lệ.");
             return;
         }
         QList<QStringList> queue = readPipeFile("waiting_queue.txt");
@@ -6585,16 +6585,15 @@ void MainWindow::customerJoinQueue()
             "0", QString::number(QDateTime::currentSecsSinceEpoch())
         });
         saveLines("waiting_queue.txt", queue);
-        waitingQueue.append(currentCustomer + " táº¡i " + hotelName);
+        waitingQueue.append(currentCustomer + " tại " + hotelName);
         int hotelPosition = 0;
         for (const QStringList &row : queue)
             if (row.size() >= 5 && row[1] == hotelId && row[4] == "0")
                 ++hotelPosition;
         dialog.accept();
-        QMessageBox::information(this, "HÃ ng Ä‘á»£i",
-                                 QString("ÄÃ£ gá»­i yÃªu cáº§u táº¡i %1.\nVá»‹ trÃ­ hÃ ng Ä‘á»£i: %2")
+        QMessageBox::information(this, "Hàng đợi",
+                                 QString("Đã gửi yêu cầu tại %1.\nVị trí hàng đợi: %2")
                                      .arg(hotelName).arg(hotelPosition));
     });
     dialog.exec();
 }
-

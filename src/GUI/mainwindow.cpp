@@ -52,6 +52,67 @@
 #include <cmath>
 #include <functional>
 
+class SnowfallWidget : public QWidget
+{
+public:
+    explicit SnowfallWidget(QWidget *parent = nullptr)
+        : QWidget(parent)
+    {
+        setAttribute(Qt::WA_TransparentForMouseEvents);
+        setAttribute(Qt::WA_TranslucentBackground);
+        setStyleSheet("background: transparent;");
+        for (int i = 0; i < 90; ++i) {
+            Snowflake flake;
+            flake.x = (i * 37 % 997) / 997.0;
+            flake.y = (i * 61 % 991) / 991.0;
+            flake.speed = 0.0007 + (i % 8) * 0.00012;
+            flake.size = 2 + (i % 4);
+            flakes.append(flake);
+        }
+        timer = new QTimer(this);
+        connect(timer, &QTimer::timeout, this, [this] {
+            for (Snowflake &flake : flakes) {
+                flake.y += flake.speed;
+                flake.x += ((flake.size % 3) - 1) * 0.00008;
+                if (flake.y > 1.02) {
+                    flake.y = -0.03;
+                    flake.x = (flake.x + 0.37);
+                }
+                if (flake.x > 1.02)
+                    flake.x -= 1.04;
+                if (flake.x < -0.02)
+                    flake.x += 1.04;
+            }
+            update();
+        });
+        timer->start(25);
+    }
+
+protected:
+    void paintEvent(QPaintEvent *) override
+    {
+        QPainter painter(this);
+        painter.setRenderHint(QPainter::Antialiasing);
+        painter.setPen(Qt::NoPen);
+        for (const Snowflake &flake : flakes) {
+            painter.setBrush(QColor(255, 248, 220, 190));
+            painter.drawEllipse(
+                QPointF(flake.x * width(), flake.y * height()),
+                flake.size, flake.size);
+        }
+    }
+
+private:
+    struct Snowflake {
+        double x = 0;
+        double y = 0;
+        double speed = 0;
+        int size = 2;
+    };
+    QList<Snowflake> flakes;
+    QTimer *timer = nullptr;
+};
+
 class RevenueChartWidget : public QWidget
 {
 public:
@@ -1442,6 +1503,9 @@ MainWindow::MainWindow(QWidget *parent)
 
     mainLayout->addWidget(stack, 1);
     setCentralWidget(central);
+    SnowfallWidget *snowfall = new SnowfallWidget(this);
+    snowfall->setGeometry(rect());
+    snowfall->raise();
 
     setStyleSheet(R"(
         QMainWindow, QWidget {
@@ -1458,7 +1522,7 @@ MainWindow::MainWindow(QWidget *parent)
             background: transparent;
         }
         #Sidebar QPushButton {
-            color: #CBBE98;
+            color: #F1D58A;
             background: transparent;
             border: none;
             text-align: left;
@@ -1469,7 +1533,7 @@ MainWindow::MainWindow(QWidget *parent)
         }
         #Sidebar QPushButton:hover {
             background: #2A2113;
-            color: #F2C86B;
+            color: #FFF1B8;
         }
         #Sidebar QPushButton[hasUnread="true"] {
             background: #991B1B;
@@ -1528,21 +1592,21 @@ MainWindow::MainWindow(QWidget *parent)
         QPushButton:pressed { background: #A77C2E; }
         QPushButton:disabled { background: #CBD5E1; color: #64748B; }
         QPushButton#SecondaryBtn {
-            background: #1C1810;
-            color: #E8D49B;
+            background: #18150F;
+            color: #FFF1B8;
             border: 1px solid #725826;
         }
         QPushButton#SecondaryBtn:hover { background: #2A2113; border-color: #C89B45; }
         QPushButton#DangerBtn {
-            background: #FEE2E2;
-            color: #B91C1C;
-            border: 1px solid #FECACA;
+            background: #4A1717;
+            color: #FFD6D6;
+            border: 1px solid #B04A4A;
         }
         QPushButton#DangerBtn:hover { background: #DC2626; color: #FFFFFF; border-color: #DC2626; }
         QPushButton#SuccessBtn {
-            background: #DCFCE7;
-            color: #15803D;
-            border: 1px solid #BBF7D0;
+            background: #1F3A25;
+            color: #B7F7C9;
+            border: 1px solid #4D8A5C;
         }
         QPushButton#SuccessBtn:hover { background: #16A34A; color: #FFFFFF; border-color: #16A34A; }
         QTabWidget::pane {
@@ -1565,7 +1629,7 @@ MainWindow::MainWindow(QWidget *parent)
             border-bottom: 3px solid #C89B45;
         }
         QTabBar::tab:hover {
-            color: #1E293B;
+            color: #FFF1B8;
         }
         QDialog { background: #15120C; }
         QScrollArea { border: none; background: transparent; }
@@ -1809,75 +1873,6 @@ QWidget *MainWindow::createLoginPage()
     customerRegister->setMinimumHeight(42);
     customerRegister->setCursor(Qt::PointingHandCursor);
 
-    QFrame *lamp = new QFrame(formPanel);
-    lamp->setObjectName("LoginLamp");
-    lamp->setFixedSize(300, 240);
-    lamp->setStyleSheet(
-        "QFrame#LoginLamp { background: transparent; border: none; }");
-
-    QLabel *lampGlow = new QLabel(lamp);
-    lampGlow->setObjectName("LampGlow");
-    lampGlow->setGeometry(32, 18, 236, 130);
-    lampGlow->setStyleSheet(
-        "background: rgba(210,154,55,12); border-radius: 118px;");
-
-    QLabel *shadeTop = new QLabel(lamp);
-    shadeTop->setObjectName("LampShade");
-    shadeTop->setGeometry(82, 30, 136, 56);
-    shadeTop->setStyleSheet(
-        "background: #2A2113;"
-        "border: 3px solid #C89B45;"
-        "border-bottom: 8px solid #DAB85F;"
-        "border-radius: 68px 68px 18px 18px;");
-
-    QLabel *shadeBottom = new QLabel(lamp);
-    shadeBottom->setGeometry(68, 82, 164, 18);
-    shadeBottom->setStyleSheet(
-        "background: #C89B45;"
-        "border: 2px solid #E5C873;"
-        "border-radius: 9px;");
-
-    QLabel *bulb = new QLabel(lamp);
-    bulb->setObjectName("LampBulb");
-    bulb->setGeometry(136, 96, 28, 34);
-    bulb->setStyleSheet(
-        "background: #5A4A2A;"
-        "border: 2px solid #DDBF72;"
-        "border-radius: 14px;");
-
-    QLabel *stand = new QLabel(lamp);
-    stand->setGeometry(147, 128, 6, 68);
-    stand->setStyleSheet(
-        "background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
-        "stop:0 #725826, stop:0.5 #E2C271, stop:1 #725826);"
-        "border-radius: 3px;");
-
-    QLabel *base = new QLabel(lamp);
-    base->setGeometry(100, 192, 100, 30);
-    base->setStyleSheet(
-        "background: qlineargradient(x1:0, y1:0, x2:0, y2:1,"
-        "stop:0 #E2C271, stop:0.4 #80612A, stop:1 #3A2A12);"
-        "border: 2px solid #C89B45;"
-        "border-radius: 14px 14px 24px 24px;");
-
-    QLabel *pullLine = new QLabel(lamp);
-    pullLine->setObjectName("LampPullLine");
-    pullLine->setGeometry(205, 72, 2, 74);
-    pullLine->setStyleSheet(
-        "background: #E2C271;");
-
-    QPushButton *chain = new QPushButton(lamp);
-    chain->setObjectName("LampChain");
-    chain->setText("●");
-    chain->setGeometry(192, 142, 28, 38);
-    chain->setCursor(Qt::PointingHandCursor);
-    chain->setStyleSheet(
-        "QPushButton { background: #C89B45; color: #171208;"
-        " border: 2px solid #E5C873; border-radius: 14px;"
-        " font-size: 13px; }"
-        "QPushButton:hover { background: #E2C271; }"
-        "QPushButton:pressed { background: #A77C2E; }");
-
     fl->addStretch();
     fl->addWidget(title);
     fl->addWidget(description);
@@ -1890,7 +1885,6 @@ QWidget *MainWindow::createLoginPage()
     fl->addWidget(loginButton);
     fl->addWidget(customerRegister);
     fl->addSpacing(8);
-    fl->addWidget(lamp, 0, Qt::AlignCenter);
     fl->addStretch();
 
     shellLayout->addWidget(hero, 5);
@@ -1898,7 +1892,6 @@ QWidget *MainWindow::createLoginPage()
     outer->addWidget(shell);
     outer->addStretch();
 
-    connect(chain, &QPushButton::clicked, this, &MainWindow::loginUnified);
     connect(loginButton, &QPushButton::clicked, this, &MainWindow::loginUnified);
     connect(loginPasswordEdit, &QLineEdit::returnPressed,
             this, &MainWindow::loginUnified);
@@ -5813,27 +5806,6 @@ void MainWindow::loginUnified()
         return;
     }
 
-    QLabel *glow = findChild<QLabel *>("LampGlow");
-    QLabel *bulb = findChild<QLabel *>("LampBulb");
-    QLabel *shade = findChild<QLabel *>("LampShade");
-    QPushButton *chain = findChild<QPushButton *>("LampChain");
-    if (chain) {
-        chain->setGeometry(192, 154, 28, 38);
-        QTimer::singleShot(180, chain, [chain] {
-            chain->setGeometry(192, 142, 28, 38);
-        });
-    }
-    if (glow)
-        glow->setStyleSheet(
-            "background: rgba(255,201,84,150); border-radius: 118px;");
-    if (bulb)
-        bulb->setStyleSheet(
-            "background: #FFD36A; border: 2px solid #FFF1B8;"
-            "border-radius: 14px;");
-    if (shade)
-        shade->setStyleSheet(
-            "background: #80612A; border: 2px solid #F2C86B;"
-            "border-radius: 68px 68px 18px 18px;");
 
     QTimer::singleShot(850, this, [this, loginRole, successTitle, username] {
         if (loginRole == 1) {

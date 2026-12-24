@@ -3870,7 +3870,7 @@ void MainWindow::customerCare()
 
     QString action;
     if (!chooseVisibleCard(this, "Chăm sóc khách hàng",
-                           "Chọn cách liên hệ:", 
+                           "Chọn cách liên hệ:",
                            {"Gọi điện", "Nhắn tin"}, action))
         return;
     if (action == "Gọi điện") {

@@ -869,8 +869,8 @@ static void chooseHotelForRooms(QWidget *parent)
             continue;
         QFrame *card = new QFrame;
         card->setStyleSheet(
-            "QFrame { background: white; border: 1px solid #E2E8F0; border-radius: 14px; }"
-            "QFrame:hover { border-color: #4F46E5; }");
+            "QFrame { background: #18150F; border: 1px solid #725826; border-radius: 14px; }"
+            "QFrame:hover { border: 2px solid #C89B45; }");
         QVBoxLayout *cl = new QVBoxLayout(card);
         cl->setContentsMargins(16, 16, 16, 16);
         cl->setSpacing(8);
@@ -1706,7 +1706,7 @@ QWidget *MainWindow::createSidebar()
     sidebarUserName = new QLabel("Chưa đăng nhập");
     sidebarUserName->setStyleSheet("font-size: 13px; font-weight: 700; color: white; border: none;");
     sidebarUserRole = new QLabel("Khách");
-    sidebarUserRole->setStyleSheet("font-size: 11px; color: #818CF8; font-weight: 600; border: none;");
+    sidebarUserRole->setStyleSheet("font-size: 11px; color: #A8BFFF; font-weight: 700; border: none;");
     pl->addWidget(sidebarUserName);
     pl->addWidget(sidebarUserRole);
     layout->addWidget(profileCard);
@@ -1767,6 +1767,9 @@ QWidget *MainWindow::createLoginPage()
 {
     QWidget *page = new QWidget;
     page->setStyleSheet("background: #090806;");
+    SnowfallWidget *loginSnow = new SnowfallWidget(page);
+    loginSnow->setGeometry(page->rect());
+    loginSnow->raise();
     QHBoxLayout *outer = new QHBoxLayout(page);
     outer->setContentsMargins(40, 40, 40, 40);
     outer->addStretch();
@@ -1795,7 +1798,7 @@ QWidget *MainWindow::createLoginPage()
 
     QLabel *badge = new QLabel("HOTELHUB SUITE");
     badge->setStyleSheet(
-        "background: rgba(99,102,241,0.28); color: #C7D2FE; border-radius: 12px;"
+        "background: rgba(122,15,15,0.55); color: #FFF1B8; border: 1px solid #C89B45; border-radius: 12px;"
         "padding: 5px 12px; font-size: 11px; font-weight: 700; letter-spacing: 1px;");
     badge->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
 
@@ -1828,6 +1831,25 @@ QWidget *MainWindow::createLoginPage()
 
     QLabel *ver = new QLabel("Phiên bản Desktop • Qt 6");
     ver->setStyleSheet("background: transparent; color: #94A3B8; font-size: 11px;");
+    QFrame *christmasDecor = new QFrame(hero);
+    christmasDecor->setFixedHeight(90);
+    christmasDecor->setStyleSheet(
+        "QFrame { background: rgba(20,62,40,0.75);"
+        " border: 1px solid #C89B45; border-radius: 12px; }");
+    QHBoxLayout *christmasLayout = new QHBoxLayout(christmasDecor);
+    christmasLayout->setContentsMargins(12, 10, 12, 10);
+    QLabel *tree = new QLabel("🎄");
+    tree->setStyleSheet("font-size: 34px; background: transparent;");
+    QLabel *gifts = new QLabel("🎁");
+    gifts->setStyleSheet("font-size: 28px; background: transparent;");
+    QLabel *lights = new QLabel("✦  •  ✦  •  ✦");
+    lights->setStyleSheet(
+        "color: #F2C86B; font-size: 18px; font-weight: 800;"
+        " background: transparent;");
+    christmasLayout->addWidget(tree);
+    christmasLayout->addWidget(lights, 1);
+    christmasLayout->addWidget(gifts);
+    hl->addWidget(christmasDecor);
     hl->addWidget(ver);
 
     // Right sign-in form panel
@@ -1991,14 +2013,15 @@ QWidget *MainWindow::createDashboard()
 QWidget *MainWindow::createCustomerPortalPage()
 {
     QWidget *page = new QWidget;
+    page->setStyleSheet("background: #12100C;");
     QVBoxLayout *outer = new QVBoxLayout(page);
     outer->setContentsMargins(0, 0, 0, 0);
 
     QScrollArea *scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
-    scroll->setStyleSheet("QScrollArea { border: none; background: #F1F5F9; }");
+    scroll->setStyleSheet("QScrollArea { border: none; background: #12100C; }");
     QWidget *content = new QWidget;
-    content->setStyleSheet("background: #F1F5F9;");
+    content->setStyleSheet("background: #12100C;");
     QVBoxLayout *layout = new QVBoxLayout(content);
     layout->setContentsMargins(28, 22, 28, 24);
     layout->setSpacing(18);
@@ -2007,7 +2030,8 @@ QWidget *MainWindow::createCustomerPortalPage()
     QFrame *hero = new QFrame;
     hero->setStyleSheet(
         "QFrame { background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
-        " stop:0 #1E293B, stop:1 #4338CA); border-radius: 16px; }");
+        " stop:0 #17120A, stop:0.55 #2A2113, stop:1 #5A451F);"
+        " border: 1px solid #A8843D; border-radius: 16px; }");
     QHBoxLayout *heroLayout = new QHBoxLayout(hero);
     heroLayout->setContentsMargins(24, 18, 24, 18);
     heroLayout->setSpacing(16);
@@ -2015,9 +2039,9 @@ QWidget *MainWindow::createCustomerPortalPage()
     QVBoxLayout *welcomeCol = new QVBoxLayout;
     welcomeCol->setSpacing(4);
     QLabel *customerTitle = new QLabel("Khu vực khách hàng");
-    customerTitle->setStyleSheet("color: white; font-size: 22px; font-weight: 800; background: transparent;");
+    customerTitle->setStyleSheet("color: #FFF1B8; font-size: 22px; font-weight: 800; background: transparent;");
     customerSessionLabel = new QLabel("Chưa đăng nhập");
-    customerSessionLabel->setStyleSheet("color: #C7D2FE; font-size: 13px; background: transparent;");
+    customerSessionLabel->setStyleSheet("color: #E8D49B; font-size: 13px; background: transparent;");
     welcomeCol->addWidget(customerTitle);
     welcomeCol->addWidget(customerSessionLabel);
     heroLayout->addLayout(welcomeCol);
@@ -2025,15 +2049,15 @@ QWidget *MainWindow::createCustomerPortalPage()
 
     auto makeMiniStat = [](const QString &lbl, QLabel **out) -> QWidget * {
         QFrame *f = new QFrame;
-        f->setStyleSheet("QFrame { background: rgba(255,255,255,0.12); border-radius: 12px; }");
+        f->setStyleSheet("QFrame { background: #211C12; border: 1px solid #725826; border-radius: 12px; }");
         f->setMinimumWidth(112);
         QVBoxLayout *vl = new QVBoxLayout(f);
         vl->setContentsMargins(14, 10, 14, 10);
         vl->setSpacing(2);
         QLabel *v = new QLabel("0");
-        v->setStyleSheet("color: white; font-size: 20px; font-weight: 800; background: transparent;");
+        v->setStyleSheet("color: #FFF1B8; font-size: 20px; font-weight: 800; background: transparent;");
         QLabel *t = new QLabel(lbl);
-        t->setStyleSheet("color: #E2E8F0; font-size: 11px; background: transparent;");
+        t->setStyleSheet("color: #CBBE98; font-size: 11px; background: transparent;");
         vl->addWidget(v);
         vl->addWidget(t);
         *out = v;
@@ -2067,7 +2091,7 @@ QWidget *MainWindow::createCustomerPortalPage()
 
     auto makeSectionTitle = [](const QString &t) {
         QLabel *l = new QLabel(t);
-        l->setStyleSheet("font-size: 14px; font-weight: 700; color: #334155; margin-top: 4px;");
+        l->setStyleSheet("font-size: 14px; font-weight: 700; color: #F1D58A; margin-top: 4px;");
         return l;
     };
 
@@ -2092,17 +2116,17 @@ QWidget *MainWindow::createCustomerPortalPage()
         topRow->addWidget(ico);
         topRow->addStretch();
         QLabel *t = new QLabel(titleText);
-        t->setStyleSheet("font-size: 15px; font-weight: 700; color: #0F172A; border: none; background: transparent;");
+        t->setStyleSheet("font-size: 15px; font-weight: 700; color: #FFF1B8; border: none; background: transparent;");
         QLabel *d = new QLabel(desc);
         d->setWordWrap(true);
-        d->setStyleSheet("font-size: 12px; color: #64748B; border: none; background: transparent;");
+        d->setStyleSheet("font-size: 12px; color: #CBBE98; border: none; background: transparent;");
         QPushButton *btn = new QPushButton("Mở");
         btn->setCursor(Qt::PointingHandCursor);
         btn->setMinimumHeight(34);
         btn->setStyleSheet(
-            "QPushButton { background: #F1F5F9; color: #334155; border: none;"
+            "QPushButton { background: #211C12; color: #FFF1B8; border: 1px solid #725826;"
             " border-radius: 8px; font-weight: 600; padding: 6px 14px; }"
-            "QPushButton:hover { background: #4F46E5; color: white; }");
+            "QPushButton:hover { background: #C89B45; color: #171208; }");
         cl->addLayout(topRow);
         cl->addWidget(t);
         cl->addWidget(d);

@@ -1,7 +1,6 @@
 #ifndef HOTELSYSTEM_H
 #define HOTELSYSTEM_H
 #include "NodeList.h"
-#include "Stack.h"
 #include "Queue.h"
 #include "Hotel.h"
 #include "Room.h"

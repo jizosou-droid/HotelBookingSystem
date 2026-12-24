@@ -1,0 +1,5 @@
+101|KS01|Standard|450000.00|1|images/room_KS01_101.jpeg
+102|KS01|Deluxe|700000.00|0|images/room_KS01_102.jpeg
+201|KS01|Suite|1200000|1
+101|KS02|Standard|350000|1
+202|KS02|Deluxe|600000|1

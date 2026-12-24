@@ -264,11 +264,11 @@ struct AmenityMenuItem {
 static QList<AmenityMenuItem> defaultAmenityMenu()
 {
     return {
-        {"Nước lọc",  "chai", "Đồ uống",              "💧", "#E0F2FE", "#0369A1", 10000, ""},
-        {"Nước ngọt", "lon",  "Đồ uống",              "🥤", "#FCE7F3", "#BE185D", 15000, ""},
-        {"Bia",       "lon",  "Đồ uống",              "🍺", "#FEF3C7", "#B45309", 35000, ""},
-        {"Snack",     "gói",  "Đồ ăn nhẹ & Tiện ích", "🍿", "#FFEDD5", "#C2410C", 20000, ""},
-        {"Khăn ướt",  "cái",  "Đồ ăn nhẹ & Tiện ích", "🧻", "#E0E7FF", "#4338CA", 10000, ""}
+        {"Nước lọc",  "chai", "Đồ uống",              "💧", "#E0F2FE", "#0369A1", 10000, "images/nuoc_loc.png"},
+        {"Nước ngọt", "lon",  "Đồ uống",              "🥤", "#FCE7F3", "#BE185D", 15000, "images/nuoc_ngot.png"},
+        {"Bia",       "lon",  "Đồ uống",              "🍺", "#FEF3C7", "#B45309", 35000, "images/bia.png"},
+        {"Snack",     "gói",  "Đồ ăn nhẹ & Tiện ích", "🍿", "#FFEDD5", "#C2410C", 20000, "images/snack.png"},
+        {"Khăn ướt",  "cái",  "Đồ ăn nhẹ & Tiện ích", "🧻", "#E0E7FF", "#4338CA", 10000, "images/khan_uot.png"}
     };
 }
 
@@ -2260,17 +2260,23 @@ QWidget *MainWindow::createTablePage(const QString &title,
 
 static QString dataFilePath(const QString &name)
 {
-    const QString appPath = QApplication::applicationDirPath() + "/" + name;
-    if (QFile::exists(appPath))
-        return appPath;
-    const QString currentPath = QDir::currentPath() + "/" + name;
-    if (QFile::exists(currentPath))
-        return currentPath;
-    const QString parentPath = QFileInfo(QApplication::applicationDirPath())
-                                   .dir().filePath(name);
-    if (QFile::exists(parentPath))
-        return parentPath;
-    return appPath;
+    const QString appDir = QApplication::applicationDirPath();
+    const QString currentDir = QDir::currentPath();
+    const QString projectDir = QFileInfo(appDir).dir().absolutePath();
+
+    const QStringList candidates = {
+        appDir + "/data/" + name,
+        appDir + "/" + name,
+        projectDir + "/data/" + name,
+        projectDir + "/" + name,
+        currentDir + "/data/" + name,
+        currentDir + "/" + name
+    };
+    for (const QString &candidate : candidates)
+        if (QFile::exists(candidate))
+            return candidate;
+
+    return currentDir + "/data/" + name;
 }
 
 static QList<QStringList> readPipeFile(const QString &name)
@@ -3365,7 +3371,7 @@ void MainWindow::customerRequestService()
     QHBoxLayout *menuHeader = new QHBoxLayout;
     QVBoxLayout *mhLeft = new QVBoxLayout;
     mhLeft->setSpacing(2);
-    QLabel *menuTitle = new QLabel("2. Menu Đồ dùng thêm — Đồ uống & Đồ ăn nhẹ");
+    QLabel *menuTitle = new QLabel("Menu đồ dùng thêm");
     menuTitle->setStyleSheet("font-size: 15px; font-weight: 800; color: #0F172A; border: none; background: transparent;");
     QLabel *menuSub = new QLabel("Thiết kế dạng menu quán ăn: nhập trực tiếp số lượng hoặc bấm dấu - / + cạnh từng món.");
     menuSub->setStyleSheet("font-size: 12px; color: #64748B; border: none; background: transparent;");

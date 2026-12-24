@@ -1,0 +1,5 @@
+Nước lọc|chai|Đồ uống|💧|#E0F2FE|#0369A1|10000|images/nuoc_loc.png
+Nước ngọt|lon|Đồ uống|🥤|#FCE7F3|#BE185D|15000|images/nuoc_ngot.png
+Bia|lon|Đồ uống|🍺|#FEF3C7|#B45309|35000|images/bia.png
+Snack|gói|Đồ ăn nhẹ & Tiện ích|🍿|#FFEDD5|#C2410C|20000|images/snack.png
+Khăn ướt|cái|Đồ ăn nhẹ & Tiện ích|🧻|#E0E7FF|#4338CA|10000|images/khan_uot.png

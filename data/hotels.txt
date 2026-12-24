@@ -1,0 +1,3 @@
+KS01|Dobi Hotel Da Nang|Da Nang|images/hotel_KS01.jpg
+KS02|Tran Ho Viet Hung Hotel|Hue|images/hotel_KS02.jpg
+KS03|Akira|Tokyo|images/hotel_KS03.png

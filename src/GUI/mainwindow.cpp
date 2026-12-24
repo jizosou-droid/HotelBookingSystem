@@ -574,8 +574,12 @@ static void showHotelsGallery(QWidget *parent)
                 hasImg = true;
             }
         }
-        if (!hasImg)
-            image->setText("Chưa có ảnh khách sạn");
+        if (!hasImg) {
+            image->setText("Chọn khách sạn để xem phòng");
+            image->setStyleSheet(
+                "background: #F1F5F9; color: #4F46E5; border: 1px dashed #A5B4FC;"
+                " border-radius: 10px; font-size: 13px; font-weight: 700;");
+        }
 
         QHBoxLayout *nameRow = new QHBoxLayout;
         QLabel *codePill = makePillBadge(hotel[0], "#EEF2FF", "#4338CA");
@@ -696,8 +700,12 @@ static void showRoomsGalleryForHotel(QWidget *parent, const QString &hotelId)
                 hasImg = true;
             }
         }
-        if (!hasImg)
-            image->setText("Chưa có ảnh phòng");
+        if (!hasImg) {
+            image->setText("Chọn phòng");
+            image->setStyleSheet(
+                "background: #F1F5F9; color: #4F46E5; border: 1px dashed #A5B4FC;"
+                " border-radius: 10px; font-size: 13px; font-weight: 700;");
+        }
 
         QHBoxLayout *topRow = new QHBoxLayout;
         QLabel *info = new QLabel(QString("Phòng %1").arg(room[0]));
@@ -866,8 +874,12 @@ static bool chooseHotelForBooking(QWidget *parent, QString &selectedHotelId,
                 hasImg = true;
             }
         }
-        if (!hasImg)
-            image->setText("Chưa có ảnh khách sạn");
+        if (!hasImg) {
+            image->setText("Xem phòng / Chọn phòng");
+            image->setStyleSheet(
+                "background: #F1F5F9; color: #4F46E5; border: 1px dashed #A5B4FC;"
+                " border-radius: 10px; font-size: 13px; font-weight: 700;");
+        }
 
         QHBoxLayout *nameRow = new QHBoxLayout;
         QLabel *codePill = makePillBadge(hotel[0], "#EEF2FF", "#4338CA");
@@ -1161,8 +1173,12 @@ static bool chooseRoomsAndDetailsForBooking(QWidget *parent, const QString &hote
                 hasImg = true;
             }
         }
-        if (!hasImg)
-            image->setText("Chưa có ảnh phòng");
+        if (!hasImg) {
+            image->setText("Chọn phòng");
+            image->setStyleSheet(
+                "background: #F1F5F9; color: #4F46E5; border: 1px dashed #A5B4FC;"
+                " border-radius: 10px; font-size: 13px; font-weight: 700;");
+        }
 
         QHBoxLayout *topRow = new QHBoxLayout;
         QCheckBox *check = new QCheckBox("Phòng " + room[0]);
@@ -3600,7 +3616,18 @@ void MainWindow::customerRequestService()
 
             QCheckBox *chk = new QCheckBox(svc[1]);
             chk->setCursor(Qt::PointingHandCursor);
-            chk->setStyleSheet("QCheckBox { font-size: 13px; font-weight: 700; color: #0F172A; background: transparent; border: none; }");
+            chk->setText("+ " + svc[1]);
+            chk->setMinimumHeight(26);
+            chk->setStyleSheet(
+                "QCheckBox { text-align: left; font-size: 13px; font-weight: 700;"
+                " color: #0F172A; background: transparent; border: none;"
+                " padding: 2px 0; }"
+                "QCheckBox::indicator { width: 0px; height: 0px; }");
+            QObject::connect(chk, &QCheckBox::toggled, chk, [chk](bool checked) {
+                QString name = chk->text();
+                name.remove(QRegularExpression("^[+✓] "));
+                chk->setText((checked ? "✓ " : "+ ") + name);
+            });
 
             QHBoxLayout *priceRow = new QHBoxLayout;
             QLabel *pr = new QLabel(price > 0

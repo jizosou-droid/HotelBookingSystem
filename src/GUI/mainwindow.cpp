@@ -212,6 +212,67 @@ static QList<QStringList> readPipeFile(const QString &name);
 static QString formatMoney(const QString &value);
 static QString dataFilePath(const QString &name);
 static void showRoomsGalleryForHotel(QWidget *parent, const QString &hotelId);
+static bool chooseVisibleCard(QWidget *parent, const QString &title,
+                              const QString &subtitle,
+                              const QStringList &options,
+                              QString &selected);
+
+static bool chooseVisibleCard(QWidget *parent, const QString &title,
+                              const QString &subtitle,
+                              const QStringList &options,
+                              QString &selected)
+{
+    if (options.isEmpty())
+        return false;
+    QDialog dialog(parent);
+    dialog.setWindowTitle(title);
+    dialog.resize(760, 520);
+    dialog.setStyleSheet("QDialog { background: #F1F5F9; }");
+    QVBoxLayout *layout = new QVBoxLayout(&dialog);
+    layout->setContentsMargins(22, 18, 22, 18);
+    layout->setSpacing(12);
+    QLabel *heading = new QLabel(title);
+    heading->setStyleSheet("font-size: 20px; font-weight: 800; color: #0F172A;");
+    QLabel *description = new QLabel(subtitle);
+    description->setStyleSheet("color: #64748B;");
+    layout->addWidget(heading);
+    layout->addWidget(description);
+    QScrollArea *scroll = new QScrollArea;
+    scroll->setWidgetResizable(true);
+    scroll->setStyleSheet("QScrollArea { border: none; background: transparent; }");
+    QWidget *body = new QWidget;
+    body->setStyleSheet("background: transparent;");
+    QVBoxLayout *bodyLayout = new QVBoxLayout(body);
+    bodyLayout->setContentsMargins(2, 2, 8, 2);
+    bodyLayout->setSpacing(10);
+
+    selected.clear();
+    for (const QString &option : options) {
+        QPushButton *card = new QPushButton(option);
+        card->setCursor(Qt::PointingHandCursor);
+        card->setMinimumHeight(58);
+        card->setStyleSheet(
+            "QPushButton { text-align: left; padding: 12px 16px;"
+            " background: white; color: #1E293B; border: 1px solid #E2E8F0;"
+            " border-radius: 12px; font-size: 13px; font-weight: 600; }"
+            "QPushButton:hover { background: #EEF2FF; color: #3730A3;"
+            " border: 2px solid #4F46E5; }");
+        QObject::connect(card, &QPushButton::clicked, &dialog,
+                         [&dialog, &selected, option] {
+            selected = option;
+            dialog.accept();
+        });
+        bodyLayout->addWidget(card);
+    }
+    bodyLayout->addStretch();
+    scroll->setWidget(body);
+    layout->addWidget(scroll, 1);
+    QPushButton *close = new QPushButton("Đóng");
+    close->setObjectName("SecondaryBtn");
+    QObject::connect(close, &QPushButton::clicked, &dialog, &QDialog::reject);
+    layout->addWidget(close, 0, Qt::AlignRight);
+    return dialog.exec() == QDialog::Accepted && !selected.isEmpty();
+}
 
 static QString initialsFromName(const QString &name)
 {
@@ -3062,13 +3123,10 @@ void MainWindow::manageAmenityMenu()
             return;
         const QStringList categories = {"Đồ uống", "Đồ ăn nhẹ", "Vệ sinh cá nhân",
                                         "Tiện ích phòng", "Đồ ăn nhẹ & Tiện ích"};
-        int categoryIndex = categories.indexOf(item.category);
-        if (categoryIndex < 0)
-            categoryIndex = categories.indexOf("Tiện ích phòng");
-        const QString category = QInputDialog::getItem(
-            &dialog, "Danh mục", "Chọn danh mục:", categories,
-            categoryIndex, false, &ok);
-        if (!ok)
+        QString category;
+        if (!chooseVisibleCard(&dialog, "Danh mục",
+                               "Chọn danh mục:",
+                               categories, category))
             return;
         const double price = QInputDialog::getDouble(
             &dialog, "Giá", "Giá bán:", item.price, 0, 100000000, 0, &ok);
@@ -3162,9 +3220,10 @@ void MainWindow::addService()
                                "SPA", "RESTAURANT", "LUGGAGE", "LATE_CHECKOUT",
                                "CONCIERGE", "MOTORBIKE", "CAR_RENTAL",
                                "CHAUFFEUR", "RIDE", "SHUTTLE"};
-    const QString type = QInputDialog::getItem(this, "Thêm dịch vụ", "Loại:",
-                                               types, 0, false, &ok);
-    if (!ok)
+    QString type;
+    if (!chooseVisibleCard(this, "Thêm dịch vụ",
+                           "Chọn loại dịch vụ:",
+                           types, type))
         return;
     const double price = QInputDialog::getDouble(this, "Thêm dịch vụ",
                                                  "Đơn giá:", 0, 0, 100000000, 0, &ok);
@@ -3207,10 +3266,10 @@ void MainWindow::editService()
         if (!ok)
             return;
         const QStringList states = {"Tạm dừng", "Đang hoạt động"};
-        const QString state = QInputDialog::getItem(this, "Sửa dịch vụ", "Trạng thái:",
-                                                     states, record[4] == "1" ? 1 : 0,
-                                                     false, &ok);
-        if (!ok)
+        QString state;
+        if (!chooseVisibleCard(this, "Sửa dịch vụ",
+                               "Chọn trạng thái:",
+                               states, state))
             return;
         if (name.isEmpty() || name.contains('|')) {
             QMessageBox::warning(this, "Dữ liệu không hợp lệ", "Tên dịch vụ không hợp lệ.");
@@ -3787,11 +3846,10 @@ void MainWindow::customerCare()
         return;
     }
 
-    bool ok = false;
-    const QString bookingChoice = QInputDialog::getItem(
-        this, "Chọn booking", "Chọn booking đang lưu trú:", bookingChoices,
-        0, false, &ok);
-    if (!ok)
+    QString bookingChoice;
+    if (!chooseVisibleCard(this, "Chọn booking",
+                           "Chọn booking đang lưu trú:",
+                           bookingChoices, bookingChoice))
         return;
     const QString bookingId = bookingChoice.section('|', 0, 0).mid(9).trimmed();
     QString hotelId;
@@ -3810,10 +3868,10 @@ void MainWindow::customerCare()
         return;
     }
 
-    const QStringList actions = {"Gọi điện", "Nhắn tin"};
-    const QString action = QInputDialog::getItem(
-        this, "Chăm sóc khách hàng", "Bạn muốn làm gì?", actions, 0, false, &ok);
-    if (!ok)
+    QString action;
+    if (!chooseVisibleCard(this, "Chăm sóc khách hàng",
+                           "Chọn cách liên hệ:", 
+                           {"Gọi điện", "Nhắn tin"}, action))
         return;
     if (action == "Gọi điện") {
         QStringList contacts;
@@ -3825,10 +3883,10 @@ void MainWindow::customerCare()
         return;
     }
 
-    const QString employeeChoice = QInputDialog::getItem(
-        this, "Chọn nhân viên", "Chọn nhân viên để nhắn tin:", employees,
-        0, false, &ok);
-    if (!ok)
+    QString employeeChoice;
+    if (!chooseVisibleCard(this, "Chọn nhân viên",
+                           "Chọn nhân viên để nhắn tin:",
+                           employees, employeeChoice))
         return;
     const QString employeeUsername = employeeChoice.section('|', 2, 2).trimmed();
 
@@ -4002,10 +4060,10 @@ void MainWindow::customerCancelService()
                                  "Không có dịch vụ nào còn có thể hủy.");
         return;
     }
-    bool ok = false;
-    const QString choice = QInputDialog::getItem(
-        this, "Hủy dịch vụ", "Chọn yêu cầu cần hủy:", choices, 0, false, &ok);
-    if (!ok)
+    QString choice;
+    if (!chooseVisibleCard(this, "Hủy dịch vụ",
+                           "Chọn một yêu cầu cần hủy:",
+                           choices, choice))
         return;
     const QString id = choice.section('|', 0, 0).remove('#').trimmed();
     if (QMessageBox::question(this, "Xác nhận hủy",
@@ -5451,10 +5509,10 @@ void MainWindow::registerEmployee()
                              "Chưa có khach san. Hãy tạo khach san trước.");
         return;
     }
-    const QString hotelChoice = QInputDialog::getItem(
-        this, "Tạo tài khoản nhân viên", "Khách sạn phụ trách:",
-        hotelChoices, 0, false, &ok);
-    if (!ok)
+    QString hotelChoice;
+    if (!chooseVisibleCard(this, "Tạo tài khoản nhân viên",
+                           "Chọn khách sạn phụ trách:",
+                           hotelChoices, hotelChoice))
         return;
     const QString hotelId = hotelChoice.section(" | ", 0, 0);
     if (username.contains('|') || password.contains('|') ||
@@ -5932,14 +5990,24 @@ void MainWindow::customerAddReview()
         QMessageBox::information(this, "Đánh giá", "Chỉ đánh giá được booking đã check-in.");
         return;
     }
+    QString selected;
+    if (!chooseVisibleCard(this, "Đánh giá",
+                           "Chọn booking cần đánh giá:",
+                           eligible, selected))
+        return;
     bool ok = false;
-    const QString selected = QInputDialog::getItem(this, "Đánh giá", "Booking:",
-                                                    eligible, 0, false, &ok);
-    if (!ok) return;
     const QString id = selected.section(" | ", 0, 0).mid(1);
-    const int rating = QInputDialog::getInt(this, "Đánh giá", "Số sao:",
-                                            5, 1, 5, 1, &ok);
-    if (!ok) return;
+    QString ratingChoice;
+    if (!chooseVisibleCard(this, "Chọn số sao",
+                           "Chạm vào mức đánh giá:",
+                           {"★★★★★ - 5 sao", "★★★★☆ - 4 sao",
+                            "★★★☆☆ - 3 sao", "★★☆☆☆ - 2 sao",
+                            "★☆☆☆☆ - 1 sao"}, ratingChoice))
+        return;
+    const int rating = ratingChoice.contains("5 sao") ? 5
+                     : ratingChoice.contains("4 sao") ? 4
+                     : ratingChoice.contains("3 sao") ? 3
+                     : ratingChoice.contains("2 sao") ? 2 : 1;
     const QString comment = QInputDialog::getText(this, "Đánh giá", "Nhận xét:",
                                                    QLineEdit::Normal, "", &ok);
     if (!ok) return;

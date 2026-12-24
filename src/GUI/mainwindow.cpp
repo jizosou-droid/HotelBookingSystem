@@ -312,6 +312,34 @@ static QLabel *makePillBadge(const QString &text, const QString &bgHex,
     return pill;
 }
 
+struct RestaurantRecommendation {
+    QString name;
+    QString dishNames;
+    QString address;
+    double rating;
+};
+
+static QList<RestaurantRecommendation> loadRestaurantRecommendations()
+{
+    QList<RestaurantRecommendation> result;
+    QFile file(dataFilePath("restaurant_recommendations.txt"));
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+        return result;
+    QTextStream stream(&file);
+    while (!stream.atEnd()) {
+        const QStringList fields = stream.readLine().split('|');
+        if (fields.size() < 4)
+            continue;
+        bool ratingOk = false;
+        const double rating = fields[3].toDouble(&ratingOk);
+        if (!ratingOk)
+            continue;
+        result.append({fields[0].trimmed(), fields[1].trimmed(),
+                       fields[2].trimmed(), rating});
+    }
+    return result;
+}
+
 struct AmenityMenuItem {
     QString name;
     QString unit;
@@ -3590,9 +3618,9 @@ void MainWindow::customerRequestService()
         QStringList data;
         QString unit;
         QCheckBox *check;
-        QuantityStepper stepper;
         QFrame *card;
         QLabel *subtotal;
+        QLineEdit *noteEdit;
     };
     QList<ServiceRowUI> serviceRows;
 
@@ -3652,16 +3680,15 @@ void MainWindow::customerRequestService()
             priceRow->addStretch();
             priceRow->addWidget(subLbl);
 
-            QHBoxLayout *qtyRow = new QHBoxLayout;
-            QLabel *ql = new QLabel("Số lượng (" + unit + "):");
-            ql->setStyleSheet("font-size: 12px; color: #64748B; border: none; background: transparent;");
-            QuantityStepper step = createQuantityStepper(1, 1, 99, [chk, &updateTotals](int) {
-                if (!chk->isChecked()) chk->setChecked(true);
-                if (updateTotals) updateTotals();
-            });
-            qtyRow->addWidget(ql);
-            qtyRow->addStretch();
-            qtyRow->addWidget(step.container);
+            QLineEdit *serviceNote = new QLineEdit;
+            serviceNote->setPlaceholderText(
+                svc[2] == "RESTAURANT"
+                    ? "Tên món, ngày giờ, số người..."
+                    : "Ghi chú yêu cầu cho nhân viên...");
+            serviceNote->setMinimumHeight(34);
+            serviceNote->setStyleSheet(
+                "QLineEdit { background: white; border: 1px solid #CBD5E1;"
+                " border-radius: 8px; padding: 6px 10px; color: #334155; }");
 
             QObject::connect(chk, &QCheckBox::toggled, card, [&updateTotals](bool) {
                 if (updateTotals) updateTotals();
@@ -3669,9 +3696,9 @@ void MainWindow::customerRequestService()
 
             cl->addWidget(chk);
             cl->addLayout(priceRow);
-            cl->addLayout(qtyRow);
+            cl->addWidget(serviceNote);
             sg->addWidget(card, i / 2, i % 2);
-            serviceRows.append({svc, unit, chk, step, card, subLbl});
+            serviceRows.append({svc, unit, chk, card, subLbl, serviceNote});
         }
         sl->addLayout(sg);
         bl->addWidget(box);
@@ -3679,6 +3706,111 @@ void MainWindow::customerRequestService()
 
     addServiceSection("3. Dịch vụ trong khách sạn (chọn nhiều)", hotelServices);
     addServiceSection("4. Dịch vụ ngoài & Phương tiện (chọn nhiều)", outsideServices);
+
+    bool hasRestaurantService = false;
+    for (const QStringList &svc : hotelServices)
+        if (svc.size() >= 3 && svc[2] == "RESTAURANT")
+            hasRestaurantService = true;
+    if (hasRestaurantService) {
+        QFrame *restaurantBox = new QFrame;
+        restaurantBox->setStyleSheet(
+            "QFrame { background: white; border: 1px solid #E2E8F0; border-radius: 14px; }");
+        QVBoxLayout *restaurantLayout = new QVBoxLayout(restaurantBox);
+        restaurantLayout->setContentsMargins(16, 14, 16, 14);
+        restaurantLayout->setSpacing(10);
+
+        QLabel *restaurantTitle = new QLabel("Gợi ý món & nhà hàng");
+        restaurantTitle->setStyleSheet(
+            "font-size: 14px; font-weight: 800; color: #0F172A;"
+            " border: none; background: transparent;");
+        QLabel *restaurantSubtitle = new QLabel(
+            "Tìm theo tên món: ví dụ mì Quảng, hải sản, thịt nướng...");
+        restaurantSubtitle->setStyleSheet(
+            "font-size: 12px; color: #64748B; border: none; background: transparent;");
+        QLineEdit *restaurantSearch = new QLineEdit;
+        restaurantSearch->setPlaceholderText("Tìm món ăn hoặc tên nhà hàng...");
+        restaurantSearch->setClearButtonEnabled(true);
+        restaurantSearch->setMinimumHeight(38);
+        restaurantLayout->addWidget(restaurantTitle);
+        restaurantLayout->addWidget(restaurantSubtitle);
+        restaurantLayout->addWidget(restaurantSearch);
+
+        QScrollArea *restaurantScroll = new QScrollArea;
+        restaurantScroll->setWidgetResizable(true);
+        restaurantScroll->setMaximumHeight(230);
+        QWidget *restaurantList = new QWidget;
+        QVBoxLayout *restaurantListLayout = new QVBoxLayout(restaurantList);
+        restaurantListLayout->setContentsMargins(2, 2, 8, 2);
+        restaurantListLayout->setSpacing(8);
+        QList<QPushButton *> restaurantCards;
+
+        const QList<RestaurantRecommendation> recommendations =
+            loadRestaurantRecommendations();
+        QStringList restaurantNames;
+        for (const RestaurantRecommendation &item : recommendations) {
+            QPushButton *restaurantCard = new QPushButton;
+            restaurantCard->setCursor(Qt::PointingHandCursor);
+            restaurantCard->setMinimumHeight(82);
+            restaurantCard->setStyleSheet(
+                "QPushButton { text-align: left; background: #F8FAFC;"
+                " color: #1E293B; border: 1px solid #E2E8F0;"
+                " border-radius: 10px; padding: 10px 12px; }"
+                "QPushButton:hover { background: #EEF2FF; border: 2px solid #4F46E5; }");
+            restaurantCard->setText(
+                QString("⭐ %1  •  %2/5\n"
+                        "Món gợi ý: %3\n"
+                        "📍 %4")
+                    .arg(item.name)
+                    .arg(item.rating, 0, 'f', 1)
+                    .arg(item.dishNames)
+                    .arg(item.address));
+            restaurantCard->setProperty("searchText",
+                (item.name + " " + item.dishNames + " " + item.address).toLower());
+            QObject::connect(restaurantCard, &QPushButton::clicked,
+                             restaurantCard, [restaurantCard, &serviceRows,
+                                               &recommendations, item] {
+                for (const auto &row : serviceRows) {
+                    if (row.data.value(2) == "RESTAURANT") {
+                        row.check->setChecked(true);
+                        row.noteEdit->setText(
+                            QString("Chọn %1 • %2 • %3")
+                                .arg(item.name)
+                                .arg(item.address)
+                                .arg(item.dishNames));
+                    }
+                }
+                restaurantCard->setStyleSheet(
+                    "QPushButton { text-align: left; background: #EEF2FF;"
+                    " color: #3730A3; border: 2px solid #4F46E5;"
+                    " border-radius: 10px; padding: 10px 12px; }");
+            });
+            restaurantNames.append(item.name);
+            restaurantCards.append(restaurantCard);
+            restaurantListLayout->addWidget(restaurantCard);
+        }
+        if (restaurantCards.isEmpty()) {
+            QLabel *empty = new QLabel(
+                "Chưa có dữ liệu gợi ý nhà hàng. Thêm dữ liệu trong data/restaurant_recommendations.txt.");
+            empty->setWordWrap(true);
+            empty->setStyleSheet("color: #64748B;");
+            restaurantListLayout->addWidget(empty);
+        }
+        restaurantListLayout->addStretch();
+        restaurantScroll->setWidget(restaurantList);
+        restaurantLayout->addWidget(restaurantScroll);
+
+        QObject::connect(restaurantSearch, &QLineEdit::textChanged,
+                         restaurantSearch, [restaurantCards](const QString &text) {
+            const QString needle = text.trimmed().toLower();
+            for (QPushButton *card : restaurantCards) {
+                const QString haystack =
+                    card->property("searchText").toString();
+                card->setVisible(needle.isEmpty() ||
+                                 haystack.contains(needle));
+            }
+        });
+        bl->addWidget(restaurantBox);
+    }
 
     // Note box
     QFrame *noteBox = new QFrame;
@@ -3747,8 +3879,7 @@ void MainWindow::customerRequestService()
                 : "QFrame { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 11px; }");
             if (checked) {
                 ++svcCount;
-                const int q = qMax(1, row.stepper.value());
-                const double line = row.data[3].toDouble() * q;
+                const double line = row.data[3].toDouble();
                 svcTotal += line;
                 row.subtotal->setText(line > 0
                     ? formatMoney(QString::number(line, 'f', 0)) + " VND"
@@ -3832,13 +3963,19 @@ void MainWindow::customerRequestService()
             }
             for (const auto &row : serviceRows) {
                 if (!row.check->isChecked()) continue;
-                const int q = qMax(1, row.stepper.value());
                 const double unitPrice = row.data[3].toDouble();
-                const double total = unitPrice * q;
+                const double total = unitPrice;
+                QString serviceNote = row.noteEdit->text().trimmed();
+                if (!serviceNote.isEmpty())
+                    serviceNote = "Yêu cầu: " + serviceNote;
+                if (!userNote.isEmpty()) {
+                    if (!serviceNote.isEmpty()) serviceNote += " | ";
+                    serviceNote += "Ghi chú chung: " + userNote;
+                }
                 requests.append({QString::number(nextId++), bId, row.data[0], currentCustomer,
                                  "0", "0.0", QString::number(unitPrice, 'f', 0),
                                  QString::number(total, 'f', 0), "0",
-                                 QString::number(q, 'f', 1), row.unit, userNote,
+                                 "1.0", "yêu cầu", serviceNote,
                                  QString::number(now)});
                 ++createdCount;
             }

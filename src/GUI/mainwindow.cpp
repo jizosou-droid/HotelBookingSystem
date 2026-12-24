@@ -231,7 +231,7 @@ static bool chooseVisibleCard(QWidget *parent, const QString &title,
     QDialog dialog(parent);
     dialog.setWindowTitle(title);
     dialog.resize(760, 520);
-    dialog.setStyleSheet("QDialog { background: #F1F5F9; }");
+    dialog.setStyleSheet("QDialog { background: #15120C; }");
     QVBoxLayout *layout = new QVBoxLayout(&dialog);
     layout->setContentsMargins(22, 18, 22, 18);
     layout->setSpacing(12);
@@ -444,7 +444,7 @@ static QuantityStepper createQuantityStepper(int initialValue, int minVal, int m
     s.minusBtn->setFixedSize(32, 32);
     s.minusBtn->setCursor(Qt::PointingHandCursor);
     s.minusBtn->setStyleSheet(
-        "QPushButton { background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1;"
+        "QPushButton { background: #1C1810; color: #E8D49B; border: 1px solid #725826;"
         " border-radius: 8px; font-size: 16px; font-weight: 700; padding: 0; }"
         "QPushButton:hover { background: #E2E8F0; color: #0F172A; }"
         "QPushButton:pressed { background: #CBD5E1; }");
@@ -454,7 +454,7 @@ static QuantityStepper createQuantityStepper(int initialValue, int minVal, int m
     s.input->setAlignment(Qt::AlignCenter);
     s.input->setValidator(new QIntValidator(minVal, maxVal, s.input));
     s.input->setStyleSheet(
-        "QLineEdit { background: white; color: #0F172A; border: 1px solid #CBD5E1;"
+        "QLineEdit { background: #1C1810; color: #F4E7C1; border: 1px solid #725826;"
         " border-radius: 8px; font-size: 13px; font-weight: 700; padding: 0 4px; }"
         "QLineEdit:focus { border: 2px solid #4F46E5; }");
 
@@ -719,7 +719,7 @@ static void showRoomsGalleryForHotel(QWidget *parent, const QString &hotelId)
         const QStringList &room = rooms[i];
         QFrame *card = new QFrame;
         card->setMinimumHeight(275);
-        card->setStyleSheet("QFrame { background: white; border: 1px solid #E2E8F0; border-radius: 14px; }");
+        card->setStyleSheet("QFrame { background: #18150F; border: 1px solid #725826; border-radius: 14px; }");
         QVBoxLayout *cardLayout = new QVBoxLayout(card);
         cardLayout->setContentsMargins(14, 14, 14, 14);
         cardLayout->setSpacing(8);
@@ -1054,7 +1054,7 @@ static bool chooseHotelForBooking(QWidget *parent, QString &selectedHotelId,
 
         QPushButton *card = new QPushButton;
         card->setMinimumHeight(260);
-        card->setStyleSheet("text-align: left; padding: 10px; background: white;");
+        card->setStyleSheet("text-align: left; padding: 10px; background: #18150F; color: #F4E7C1;");
         QVBoxLayout *cardLayout = new QVBoxLayout(card);
         cardLayout->setContentsMargins(10, 10, 10, 10);
         QLabel *image = new QLabel(card);
@@ -1198,7 +1198,7 @@ static bool chooseRoomsAndDetailsForBooking(QWidget *parent, const QString &hote
         const QStringList &room = availableRooms[i];
         QFrame *card = new QFrame;
         card->setMinimumHeight(290);
-        card->setStyleSheet("QFrame { background: white; border: 1px solid #E2E8F0; border-radius: 14px; }");
+        card->setStyleSheet("QFrame { background: #18150F; border: 1px solid #725826; border-radius: 14px; }");
         QVBoxLayout *cl = new QVBoxLayout(card);
         cl->setContentsMargins(12, 12, 12, 12);
         cl->setSpacing(8);
@@ -1270,7 +1270,7 @@ static bool chooseRoomsAndDetailsForBooking(QWidget *parent, const QString &hote
 
     // Stay details panel directly visible
     QFrame *detailsCard = new QFrame;
-    detailsCard->setStyleSheet("QFrame { background: white; border: 1px solid #E2E8F0; border-radius: 14px; }");
+    detailsCard->setStyleSheet("QFrame { background: #18150F; border: 1px solid #725826; border-radius: 14px; }");
     QHBoxLayout *dl = new QHBoxLayout(detailsCard);
     dl->setContentsMargins(18, 14, 18, 14);
     dl->setSpacing(20);
@@ -1284,14 +1284,14 @@ static bool chooseRoomsAndDetailsForBooking(QWidget *parent, const QString &hote
     dateEdit->setMinimumDate(QDate::currentDate().addDays(1));
     dateEdit->setCalendarPopup(true);
     dateEdit->setMinimumHeight(34);
-    dateEdit->setStyleSheet("QDateEdit { background: white; border: 1px solid #CBD5E1; border-radius: 8px; padding: 4px 10px; font-weight: 600; }");
+    dateEdit->setStyleSheet("QDateEdit { background: #1C1810; color: #F4E7C1; border: 1px solid #725826; border-radius: 8px; padding: 4px 10px; font-weight: 600; }");
 
     QLabel *timeLbl = new QLabel("Giờ nhận dự kiến:");
     timeLbl->setStyleSheet("font-weight: 600; color: #334155; border: none;");
     QTimeEdit *timeEdit = new QTimeEdit(QTime(14, 0));
     timeEdit->setDisplayFormat("HH:mm");
     timeEdit->setMinimumHeight(34);
-    timeEdit->setStyleSheet("QTimeEdit { background: white; border: 1px solid #CBD5E1; border-radius: 8px; padding: 4px 10px; font-weight: 600; }");
+    timeEdit->setStyleSheet("QTimeEdit { background: #1C1810; color: #F4E7C1; border: 1px solid #725826; border-radius: 8px; padding: 4px 10px; font-weight: 600; }");
 
     dl->addWidget(nightsLbl);
     dl->addWidget(nightsStepper.container);
@@ -1306,7 +1306,7 @@ static bool chooseRoomsAndDetailsForBooking(QWidget *parent, const QString &hote
 
     // Sticky footer bar
     QFrame *footer = new QFrame;
-    footer->setStyleSheet("QFrame { background: white; border: 1px solid #E2E8F0; border-radius: 14px; }");
+    footer->setStyleSheet("QFrame { background: #18150F; border: 1px solid #725826; border-radius: 14px; }");
     QHBoxLayout *fl = new QHBoxLayout(footer);
     fl->setContentsMargins(18, 12, 18, 12);
     QVBoxLayout *sumCol = new QVBoxLayout;
@@ -1501,14 +1501,15 @@ MainWindow::MainWindow(QWidget *parent)
             background: #211C12;
             color: #E8D49B;
             border: none;
-            border-bottom: 1px solid #E2E8F0;
+            border-bottom: 1px solid #725826;
             padding: 11px 10px;
             font-weight: 700;
             font-size: 12px;
         }
         QTableWidget::item {
             padding: 8px 10px;
-            border-bottom: 1px solid #F1F5F9;
+            border-bottom: 1px solid #3A3020;
+            color: #F4E7C1;
         }
         QTableWidget::item:selected {
             background: #4A3820;
@@ -1808,16 +1809,6 @@ QWidget *MainWindow::createLoginPage()
     customerRegister->setMinimumHeight(42);
     customerRegister->setCursor(Qt::PointingHandCursor);
 
-    QFrame *hintBox = new QFrame;
-    hintBox->setStyleSheet(
-        "QFrame { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; }");
-    QVBoxLayout *hintLayout = new QVBoxLayout(hintBox);
-    hintLayout->setContentsMargins(12, 9, 12, 9);
-    QLabel *defaultAdmin = new QLabel("Tài khoản mẫu — Admin: admin / 123  •  Nhân viên: nhanvien / 123");
-    defaultAdmin->setWordWrap(true);
-    defaultAdmin->setStyleSheet("color: #475569; font-size: 12px; background: transparent; border: none;");
-    hintLayout->addWidget(defaultAdmin);
-
     QFrame *lamp = new QFrame(formPanel);
     lamp->setObjectName("LoginLamp");
     lamp->setFixedSize(300, 240);
@@ -1899,7 +1890,6 @@ QWidget *MainWindow::createLoginPage()
     fl->addWidget(loginButton);
     fl->addWidget(customerRegister);
     fl->addSpacing(8);
-    fl->addWidget(hintBox);
     fl->addWidget(lamp, 0, Qt::AlignCenter);
     fl->addStretch();
 
@@ -1950,7 +1940,7 @@ QWidget *MainWindow::createDashboard()
         QFrame *card = new QFrame;
         card->setMinimumHeight(large ? 104 : 92);
         card->setStyleSheet(QString(
-            "QFrame { background: white; border: 1px solid #E2E8F0;"
+            "QFrame { background: #18150F; border: 1px solid #725826;"
             " border-top: 3px solid %1; border-radius: 13px; }").arg(accentColor));
         QVBoxLayout *cl = new QVBoxLayout(card);
         cl->setContentsMargins(16, 12, 16, 12);
@@ -2290,7 +2280,7 @@ QWidget *MainWindow::createEmployeePortalPage()
 
     // Tab 1: Bookings
     QWidget *bookingTab = new QWidget;
-    bookingTab->setStyleSheet("background: white;");
+    bookingTab->setStyleSheet("background: #18150F;");
     QVBoxLayout *btLayout = new QVBoxLayout(bookingTab);
     btLayout->setContentsMargins(16, 14, 16, 14);
     btLayout->setSpacing(12);
@@ -2327,7 +2317,7 @@ QWidget *MainWindow::createEmployeePortalPage()
 
     // Tab 2: Service requests
     QWidget *serviceTab = new QWidget;
-    serviceTab->setStyleSheet("background: white;");
+    serviceTab->setStyleSheet("background: #18150F;");
     QVBoxLayout *stLayout = new QVBoxLayout(serviceTab);
     stLayout->setContentsMargins(16, 14, 16, 14);
     stLayout->setSpacing(12);
@@ -2451,7 +2441,7 @@ QWidget *MainWindow::createTablePage(const QString &title,
     layout->addLayout(top);
 
     QFrame *tableCard = new QFrame;
-    tableCard->setStyleSheet("QFrame { background: white; border: 1px solid #E2E8F0; border-radius: 14px; }");
+    tableCard->setStyleSheet("QFrame { background: #18150F; border: 1px solid #725826; border-radius: 14px; }");
     QVBoxLayout *tcLayout = new QVBoxLayout(tableCard);
     tcLayout->setContentsMargins(2, 2, 2, 2);
 
@@ -3517,7 +3507,7 @@ void MainWindow::customerRequestService()
 
     // 1. Booking selector — ALL checked-in bookings visible directly on screen
     QFrame *bookingBox = new QFrame;
-    bookingBox->setStyleSheet("QFrame { background: white; border: 1px solid #E2E8F0; border-radius: 14px; }");
+    bookingBox->setStyleSheet("QFrame { background: #18150F; border: 1px solid #725826; border-radius: 14px; }");
     QVBoxLayout *bkl = new QVBoxLayout(bookingBox);
     bkl->setContentsMargins(16, 14, 16, 14);
     bkl->setSpacing(10);
@@ -3573,7 +3563,7 @@ void MainWindow::customerRequestService()
     std::function<void()> updateTotals;
 
     QFrame *menuBox = new QFrame;
-    menuBox->setStyleSheet("QFrame { background: white; border: 1px solid #E2E8F0; border-radius: 14px; }");
+    menuBox->setStyleSheet("QFrame { background: #18150F; border: 1px solid #725826; border-radius: 14px; }");
     QVBoxLayout *ml = new QVBoxLayout(menuBox);
     ml->setContentsMargins(16, 14, 16, 14);
     ml->setSpacing(10);
@@ -3628,7 +3618,7 @@ void MainWindow::customerRequestService()
         }
 
         QFrame *rowCard = new QFrame;
-        rowCard->setStyleSheet("QFrame { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 11px; }");
+        rowCard->setStyleSheet("QFrame { background: #18150F; border: 1px solid #725826; border-radius: 11px; }");
         QHBoxLayout *rl = new QHBoxLayout(rowCard);
         rl->setContentsMargins(12, 10, 12, 10);
         rl->setSpacing(12);
@@ -3720,7 +3710,7 @@ void MainWindow::customerRequestService()
     auto addServiceSection = [&](const QString &sectionTitle, const QList<QStringList> &list) {
         if (list.isEmpty()) return;
         QFrame *box = new QFrame;
-        box->setStyleSheet("QFrame { background: white; border: 1px solid #E2E8F0; border-radius: 14px; }");
+        box->setStyleSheet("QFrame { background: #18150F; border: 1px solid #725826; border-radius: 14px; }");
         QVBoxLayout *sl = new QVBoxLayout(box);
         sl->setContentsMargins(16, 14, 16, 14);
         sl->setSpacing(10);
@@ -3796,7 +3786,7 @@ void MainWindow::customerRequestService()
 
     // Note box
     QFrame *noteBox = new QFrame;
-    noteBox->setStyleSheet("QFrame { background: white; border: 1px solid #E2E8F0; border-radius: 14px; }");
+    noteBox->setStyleSheet("QFrame { background: #18150F; border: 1px solid #725826; border-radius: 14px; }");
     QHBoxLayout *nl = new QHBoxLayout(noteBox);
     nl->setContentsMargins(16, 12, 16, 12);
     QLabel *noteLbl = new QLabel("Ghi chú thêm:");
@@ -3812,7 +3802,7 @@ void MainWindow::customerRequestService()
 
     // Sticky Footer
     QFrame *footer = new QFrame;
-    footer->setStyleSheet("QFrame { background: white; border: 1px solid #CBD5E1; border-radius: 14px; }");
+    footer->setStyleSheet("QFrame { background: #18150F; border: 1px solid #725826; border-radius: 14px; }");
     QHBoxLayout *fl = new QHBoxLayout(footer);
     fl->setContentsMargins(18, 12, 18, 12);
     QVBoxLayout *fCol = new QVBoxLayout;
@@ -4057,9 +4047,9 @@ void MainWindow::customerCare()
     QScrollArea *historyScroll = new QScrollArea;
     historyScroll->setWidgetResizable(true);
     historyScroll->setStyleSheet(
-        "background: white; border: 1px solid #DCE4F0; border-radius: 12px;");
+        "background: #18150F; border: 1px solid #725826; border-radius: 12px;");
     QWidget *history = new QWidget;
-    history->setStyleSheet("background: white;");
+    history->setStyleSheet("background: #18150F;");
     QVBoxLayout *historyLayout = new QVBoxLayout(history);
     historyLayout->setContentsMargins(14, 14, 14, 14);
     historyLayout->setSpacing(10);
@@ -4301,7 +4291,7 @@ void MainWindow::employeeChatInbox()
         conversationCard->setCursor(Qt::PointingHandCursor);
         conversationCard->setStyleSheet(unread > 0
             ? "QFrame { background: #FEF2F2; border: 2px solid #EF4444; border-radius: 12px; }"
-            : "QFrame { background: white; border: 1px solid #E2E8F0; border-radius: 12px; }");
+            : "QFrame { background: #18150F; border: 1px solid #725826; border-radius: 12px; }");
         QHBoxLayout *cardLayout = new QHBoxLayout(conversationCard);
         cardLayout->setContentsMargins(14, 12, 14, 12);
 
@@ -4368,9 +4358,9 @@ void MainWindow::employeeChatInbox()
     QScrollArea *historyScroll = new QScrollArea;
     historyScroll->setWidgetResizable(true);
     historyScroll->setStyleSheet(
-        "background: white; border: 1px solid #DCE4F0; border-radius: 12px;");
+        "background: #18150F; border: 1px solid #725826; border-radius: 12px;");
     QWidget *history = new QWidget;
-    history->setStyleSheet("background: white;");
+    history->setStyleSheet("background: #18150F;");
     QVBoxLayout *historyLayout = new QVBoxLayout(history);
     historyLayout->setContentsMargins(14, 14, 14, 14);
     historyLayout->setSpacing(10);
@@ -4554,7 +4544,7 @@ void MainWindow::updateOwnAccount()
 
     QFrame *formCard = new QFrame;
     formCard->setStyleSheet(
-        "QFrame { background: white; border: 1px solid #E2E8F0; border-radius: 14px; }");
+        "QFrame { background: #18150F; border: 1px solid #725826; border-radius: 14px; }");
     QFormLayout *form = new QFormLayout(formCard);
     form->setContentsMargins(18, 16, 18, 16);
     form->setSpacing(12);
@@ -5490,7 +5480,7 @@ void MainWindow::serveNextCustomer()
             }
         QFrame *card = new QFrame;
         card->setStyleSheet(
-            "QFrame { background: white; border: 1px solid #E2E8F0; border-radius: 12px; }");
+            "QFrame { background: #18150F; border: 1px solid #725826; border-radius: 12px; }");
         QVBoxLayout *cardLayout = new QVBoxLayout(card);
         cardLayout->setContentsMargins(14, 12, 14, 12);
         QLabel *customer = new QLabel("Khách: " + row[0]);
@@ -6504,7 +6494,7 @@ void MainWindow::customerRestaurantGuide()
             empty->setAlignment(Qt::AlignCenter);
             empty->setMinimumHeight(180);
             empty->setStyleSheet(
-                "color: #64748B; background: white; border: 1px dashed #CBD5E1;"
+                "color: #E8D49B; background: #18150F; border: 1px dashed #725826;"
                 " border-radius: 12px;");
             bodyLayout->addWidget(empty);
         }

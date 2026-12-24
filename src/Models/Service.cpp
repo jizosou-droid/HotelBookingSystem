@@ -35,7 +35,7 @@ string Service::getUnit() const {
     return "don vi";
 }
 void Service::display() const {
-    string kind=type=="MOTORBIKE"?"Thue xe may":type=="CAR_RENTAL"?"Thue o to tu lai":type=="CHAUFFEUR"?"Thue xe co tai xe rieng":type=="RIDE"?"Dat xe co tai xe":type=="ROOM_SERVICE"?"Do an/uong tai phong":type=="HOUSEKEEPING"?"Don phong":type=="AMENITY"?"Do dung them":type=="AMENITY_WIPES"?"Khan uot":type=="AMENITY_BEER"?"Bia":type=="AMENITY_WATER"?"Nuoc loc":type=="AMENITY_SODA"?"Nuoc ngot":type=="AMENITY_SNACK"?"Snack":type=="LAUNDRY"?"Giat ui":type=="SPA"?"Spa":type=="RESTAURANT"?"Dat ban nha hang":type=="LUGGAGE"?"Gui hanh ly":type=="LATE_CHECKOUT"?"Tra phong muon":type=="CONCIERGE"?"Ho tro le tan":type=="SHUTTLE"?"Xe trung chuyen cu":"Dich vu";
+    string kind=type=="MOTORBIKE"?"Thuê xe máy":type=="CAR_RENTAL"?"Thuê ô tô tự lái":type=="CHAUFFEUR"?"Thuê xe có tài xế riêng":type=="RIDE"?"Đặt xe có tài xế":type=="ROOM_SERVICE"?"Đồ ăn/uống tại phòng":type=="HOUSEKEEPING"?"Dọn phòng":type=="AMENITY"?"Đồ dùng thêm":type=="AMENITY_WIPES"?"Khăn ướt":type=="AMENITY_BEER"?"Bia":type=="AMENITY_WATER"?"Nước lọc":type=="AMENITY_SODA"?"Nước ngọt":type=="AMENITY_SNACK"?"Snack":type=="LAUNDRY"?"Giặt ủi":type=="SPA"?"Spa":type=="RESTAURANT"?"Đặt bàn nhà hàng":type=="LUGGAGE"?"Gửi hành lý":type=="LATE_CHECKOUT"?"Trả phòng muộn":type=="CONCIERGE"?"Hỗ trợ lễ tân":type=="SHUTTLE"?"Xe trung chuyển":"Dịch vụ";
     cout << "Ma dich vu: " << id << " | Ten: " << name << " | Loai: "
          << kind
          << " | Don gia: " << fixed << setprecision(0) << unitPrice << " VND/"

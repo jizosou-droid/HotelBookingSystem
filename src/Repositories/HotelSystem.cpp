@@ -229,7 +229,7 @@ void HotelSystem::loadServices() {
         }
     }
     const char* types[]={"MOTORBIKE","CAR_RENTAL","CHAUFFEUR","ROOM_SERVICE","HOUSEKEEPING","AMENITY","LAUNDRY","SPA","RESTAURANT","LUGGAGE","LATE_CHECKOUT","CONCIERGE"};
-    const char* names[]={"Thue xe may","Thue o to tu lai","Thue xe co tai xe rieng","Do an/uong tai phong","Don phong","Do dung them","Giat ui","Spa","Dat ban nha hang","Gui hanh ly","Tra phong muon","Ho tro le tan"};
+    const char* names[]={"Thuê xe máy","Thuê ô tô tự lái","Thuê xe có tài xế riêng","Đồ ăn/uống tại phòng","Dọn phòng","Đồ dùng thêm","Giặt ủi","Spa","Đặt bàn nhà hàng","Gửi hành lý","Trả phòng muộn","Hỗ trợ lễ tân"};
     double prices[]={150000,900000,15000,120000,0,0,50000,500000,0,0,100000,0};
     int nextID=1; for(int i=0;i<services.size();i++) if(services.get(i)->getID()>=nextID) nextID=services.get(i)->getID()+1;
     for(int t=0;t<12;t++) { bool found=false; for(int i=0;i<services.size();i++) if(services.get(i)->getType()==types[t]) found=true;

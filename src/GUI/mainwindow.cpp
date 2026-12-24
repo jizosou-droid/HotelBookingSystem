@@ -4,6 +4,7 @@
 #include <QApplication>
 #include <QButtonGroup>
 #include <QCheckBox>
+#include <QComboBox>
 #include <QDate>
 #include <QDateEdit>
 #include <QDateTime>
@@ -4286,69 +4287,160 @@ void MainWindow::employeeChatInbox()
 
 void MainWindow::updateOwnAccount()
 {
-    if (currentAdmin) {
-        QList<QStringList> admins = readPipeFile("admin.txt");
-        QStringList adminAccount;
-        if (!admins.isEmpty())
-            adminAccount = admins[0];
-        if (adminAccount.size() < 4)
-            adminAccount = {"admin", "123", "Quản trị viên", "0900000000"};
-        bool ok = false;
-        const QString name = QInputDialog::getText(
-            this, "Cập nhật tài khoản", "Họ và tên:", QLineEdit::Normal,
-            adminAccount[2], &ok).trimmed();
-        if (!ok)
-            return;
-        const QString phone = QInputDialog::getText(
-            this, "Cập nhật tài khoản", "Số điện thoại:", QLineEdit::Normal,
-            adminAccount[3], &ok).trimmed();
-        if (!ok)
-            return;
-        if (name.isEmpty() || name.contains('|') || phone.contains('|')) {
-            QMessageBox::warning(this, "Tài khoản", "Thông tin không hợp lệ.");
-            return;
-        }
-        adminAccount[2] = name;
-        adminAccount[3] = phone;
-        saveLines("admin.txt", {adminAccount});
-        refreshAll();
-        QMessageBox::information(this, "Tài khoản", "Đã cập nhật hồ sơ quản trị.");
-        return;
-    }
     const bool customerAccount = !currentCustomer.isEmpty();
-    const QString roleFile = customerAccount ? "customers.txt" : "employees.txt";
-    const QString username = customerAccount ? currentCustomer : currentEmployee;
-    if (username.isEmpty() || currentAdmin) {
-        QMessageBox::information(this, "Tài khoản", "Không tìm thấy tài khoản đang đăng nhập.");
+    const bool employeeAccount = !currentEmployee.isEmpty() && !currentAdmin;
+    if (!currentAdmin && !customerAccount && !employeeAccount) {
+        QMessageBox::information(this, "Tài khoản",
+                                 "Hãy đăng nhập trước khi cập nhật tài khoản.");
         return;
     }
+
+    const QString roleFile = currentAdmin ? "admin.txt"
+                           : (customerAccount ? "customers.txt" : "employees.txt");
+    const QString username = currentAdmin ? "admin"
+                           : (customerAccount ? currentCustomer : currentEmployee);
+
     QList<QStringList> accounts = readPipeFile(roleFile);
-    for (QStringList &account : accounts) {
-        if (account.size() < 4 || account[0] != username)
-            continue;
-        bool ok = false;
-        const QString name = QInputDialog::getText(
-            this, "Cập nhật tài khoản", "Họ và tên:", QLineEdit::Normal,
-            account[2], &ok).trimmed();
-        if (!ok)
-            return;
-        const QString phone = QInputDialog::getText(
-            this, "Cập nhật tài khoản", "Số điện thoại:", QLineEdit::Normal,
-            account[3], &ok).trimmed();
-        if (!ok)
-            return;
+    QStringList account;
+    if (currentAdmin) {
+        account = accounts.isEmpty()
+            ? QStringList({"admin", "123", "Quản trị viên", "0900000000"})
+            : accounts[0];
+    } else {
+        for (const QStringList &row : accounts)
+            if (row.size() >= 4 && row[0] == username) {
+                account = row;
+                break;
+            }
+    }
+    if (account.size() < 4) {
+        QMessageBox::warning(this, "Tài khoản",
+                             "Không tìm thấy hồ sơ tài khoản.");
+        return;
+    }
+
+    QDialog dialog(this);
+    dialog.setWindowTitle("Cập nhật tài khoản");
+    dialog.resize(520, 430);
+    dialog.setStyleSheet("QDialog { background: #F1F5F9; }");
+    QVBoxLayout *root = new QVBoxLayout(&dialog);
+    root->setContentsMargins(24, 20, 24, 20);
+    root->setSpacing(14);
+
+    QLabel *title = new QLabel("Cập nhật thông tin tài khoản");
+    title->setStyleSheet("font-size: 20px; font-weight: 800; color: #0F172A;");
+    QLabel *subtitle = new QLabel(
+        "Cập nhật họ tên, số điện thoại và mật khẩu tại một màn hình.");
+    subtitle->setWordWrap(true);
+    subtitle->setStyleSheet("color: #64748B;");
+    root->addWidget(title);
+    root->addWidget(subtitle);
+
+    QFrame *formCard = new QFrame;
+    formCard->setStyleSheet(
+        "QFrame { background: white; border: 1px solid #E2E8F0; border-radius: 14px; }");
+    QFormLayout *form = new QFormLayout(formCard);
+    form->setContentsMargins(18, 16, 18, 16);
+    form->setSpacing(12);
+
+    QLineEdit *nameEdit = new QLineEdit(account[2]);
+    nameEdit->setMinimumHeight(38);
+    QLineEdit *phoneEdit = new QLineEdit(account[3]);
+    phoneEdit->setMinimumHeight(38);
+    QLineEdit *oldPasswordEdit = new QLineEdit;
+    oldPasswordEdit->setEchoMode(QLineEdit::Password);
+    oldPasswordEdit->setPlaceholderText("Nhập mật khẩu hiện tại");
+    oldPasswordEdit->setMinimumHeight(38);
+    QLineEdit *newPasswordEdit = new QLineEdit;
+    newPasswordEdit->setEchoMode(QLineEdit::Password);
+    newPasswordEdit->setPlaceholderText("Để trống nếu không đổi mật khẩu");
+    newPasswordEdit->setMinimumHeight(38);
+    QLineEdit *confirmPasswordEdit = new QLineEdit;
+    confirmPasswordEdit->setEchoMode(QLineEdit::Password);
+    confirmPasswordEdit->setPlaceholderText("Nhập lại mật khẩu mới");
+    confirmPasswordEdit->setMinimumHeight(38);
+
+    form->addRow("Họ và tên:", nameEdit);
+    form->addRow("Số điện thoại:", phoneEdit);
+    form->addRow("Mật khẩu cũ:", oldPasswordEdit);
+    form->addRow("Mật khẩu mới:", newPasswordEdit);
+    form->addRow("Xác nhận mật khẩu:", confirmPasswordEdit);
+    root->addWidget(formCard);
+
+    QHBoxLayout *buttons = new QHBoxLayout;
+    buttons->addStretch();
+    QPushButton *cancel = new QPushButton("Hủy");
+    cancel->setObjectName("SecondaryBtn");
+    cancel->setMinimumHeight(40);
+    QPushButton *save = new QPushButton("Lưu thay đổi");
+    save->setMinimumHeight(40);
+    buttons->addWidget(cancel);
+    buttons->addWidget(save);
+    root->addLayout(buttons);
+
+    QObject::connect(cancel, &QPushButton::clicked, &dialog, &QDialog::reject);
+    QObject::connect(save, &QPushButton::clicked, &dialog, [&] {
+        const QString name = nameEdit->text().trimmed();
+        const QString phone = phoneEdit->text().trimmed();
+        const QString oldPassword = oldPasswordEdit->text();
+        const QString newPassword = newPasswordEdit->text();
+        const QString confirmPassword = confirmPasswordEdit->text();
+
         if (name.isEmpty() || name.contains('|') || phone.contains('|')) {
-            QMessageBox::warning(this, "Tài khoản", "Thông tin không hợp lệ.");
+            QMessageBox::warning(&dialog, "Tài khoản",
+                                 "Họ tên và số điện thoại không hợp lệ.");
             return;
         }
+        if (oldPassword.isEmpty()) {
+            QMessageBox::warning(&dialog, "Tài khoản",
+                                 "Vui lòng nhập mật khẩu cũ để xác nhận.");
+            return;
+        }
+        if (oldPassword != account[1]) {
+            QMessageBox::warning(&dialog, "Tài khoản",
+                                 "Mật khẩu cũ không chính xác.");
+            return;
+        }
+        if (!newPassword.isEmpty()) {
+            if (newPassword.contains('|')) {
+                QMessageBox::warning(&dialog, "Tài khoản",
+                                     "Mật khẩu không hợp lệ.");
+                return;
+            }
+            if (newPassword != confirmPassword) {
+                QMessageBox::warning(&dialog, "Tài khoản",
+                                     "Mật khẩu mới và xác nhận mật khẩu không khớp.");
+                return;
+            }
+        } else if (!confirmPassword.isEmpty()) {
+            QMessageBox::warning(&dialog, "Tài khoản",
+                                 "Vui lòng nhập mật khẩu mới.");
+            return;
+        }
+
         account[2] = name;
         account[3] = phone;
-        saveLines(roleFile, accounts);
+        if (!newPassword.isEmpty())
+            account[1] = newPassword;
+
+        if (currentAdmin) {
+            saveLines("admin.txt", {account});
+        } else {
+            QList<QStringList> rows = readPipeFile(roleFile);
+            for (QStringList &row : rows)
+                if (row.size() >= 4 && row[0] == username) {
+                    row = account;
+                    break;
+                }
+            saveLines(roleFile, rows);
+        }
         refreshAll();
-        QMessageBox::information(this, "Tài khoản", "Đã cập nhật hồ sơ.");
-        return;
-    }
-    QMessageBox::warning(this, "Tài khoản", "Không tìm thấy hồ sơ trong dữ liệu.");
+        QMessageBox::information(&dialog, "Tài khoản",
+                                 "Đã cập nhật thông tin tài khoản.");
+        dialog.accept();
+    });
+
+    dialog.exec();
 }
 
 void MainWindow::approveServiceRequest()
@@ -5224,31 +5316,65 @@ void MainWindow::manageEmployees()
         if (row >= employees.size())
             return;
         QStringList &employee = employees[row];
-        bool ok = false;
-        const QString name = QInputDialog::getText(
-            &dialog, "Sửa nhân viên", "Họ tên:",
-            QLineEdit::Normal, employee.value(2), &ok).trimmed();
-        if (!ok)
+        QDialog editDialog(&dialog);
+        editDialog.setWindowTitle("Sửa tài khoản nhân viên");
+        editDialog.resize(520, 470);
+        QVBoxLayout *editRoot = new QVBoxLayout(&editDialog);
+        editRoot->setContentsMargins(24, 20, 24, 20);
+        editRoot->setSpacing(12);
+        QLabel *editTitle = new QLabel("Cập nhật nhân viên");
+        editTitle->setStyleSheet("font-size: 18px; font-weight: 800;");
+        editRoot->addWidget(editTitle);
+        QFrame *editCard = new QFrame;
+        editCard->setStyleSheet(
+            "QFrame { background: white; border: 1px solid #E2E8F0; border-radius: 12px; }");
+        QFormLayout *editForm = new QFormLayout(editCard);
+        editForm->setContentsMargins(18, 16, 18, 16);
+        editForm->setSpacing(10);
+        QLineEdit *nameEdit = new QLineEdit(employee.value(2));
+        QLineEdit *phoneEdit = new QLineEdit(employee.value(3));
+        QLineEdit *passwordEdit = new QLineEdit(employee.value(1));
+        passwordEdit->setEchoMode(QLineEdit::Password);
+        QComboBox *hotelEdit = new QComboBox;
+        for (const QStringList &hotel : readPipeFile("hotels.txt"))
+            if (hotel.size() >= 2)
+                hotelEdit->addItem(hotel[1] + " (" + hotel[0] + ")", hotel[0]);
+        int hotelIndex = hotelEdit->findData(employee.value(4));
+        if (hotelIndex >= 0)
+            hotelEdit->setCurrentIndex(hotelIndex);
+        editForm->addRow("Họ tên:", nameEdit);
+        editForm->addRow("Số điện thoại:", phoneEdit);
+        editForm->addRow("Mật khẩu:", passwordEdit);
+        editForm->addRow("Khách sạn phụ trách:", hotelEdit);
+        editRoot->addWidget(editCard);
+        QHBoxLayout *editButtons = new QHBoxLayout;
+        editButtons->addStretch();
+        QPushButton *editCancel = new QPushButton("Hủy");
+        editCancel->setObjectName("SecondaryBtn");
+        QPushButton *editSave = new QPushButton("Lưu thay đổi");
+        editButtons->addWidget(editCancel);
+        editButtons->addWidget(editSave);
+        editRoot->addLayout(editButtons);
+        QObject::connect(editCancel, &QPushButton::clicked, &editDialog, &QDialog::reject);
+        QObject::connect(editSave, &QPushButton::clicked, &editDialog, [&] {
+            const QString name = nameEdit->text().trimmed();
+            const QString phone = phoneEdit->text().trimmed();
+            const QString password = passwordEdit->text();
+            if (name.isEmpty() || phone.contains('|') || name.contains('|') ||
+                password.isEmpty() || password.contains('|') ||
+                hotelEdit->currentIndex() < 0) {
+                QMessageBox::warning(&editDialog, "Dữ liệu không hợp lệ",
+                                     "Hãy nhập đầy đủ thông tin hợp lệ.");
+                return;
+            }
+            employee[1] = password;
+            employee[2] = name;
+            employee[3] = phone;
+            employee[4] = hotelEdit->currentData().toString();
+            editDialog.accept();
+        });
+        if (editDialog.exec() != QDialog::Accepted)
             return;
-        const QString phone = QInputDialog::getText(
-            &dialog, "Sửa nhân viên", "Số điện thoại:",
-            QLineEdit::Normal, employee.value(3), &ok).trimmed();
-        if (!ok)
-            return;
-        const QString password = QInputDialog::getText(
-            &dialog, "Sửa nhân viên", "Mật khẩu mới:",
-            QLineEdit::Password, employee.value(1), &ok);
-        if (!ok)
-            return;
-        if (name.isEmpty() || phone.contains('|') || name.contains('|') ||
-            password.isEmpty() || password.contains('|')) {
-            QMessageBox::warning(&dialog, "Dữ liệu không hợp lệ",
-                                 "Thông tin nhân viên không hợp lệ.");
-            return;
-        }
-        employee[1] = password;
-        employee[2] = name;
-        employee[3] = phone;
         saveLines("employees.txt", employees);
         reload();
         refreshAll();
@@ -5362,7 +5488,11 @@ void MainWindow::loginUnified()
         return;
     }
 
-    if (username == "admin" && password == "123") {
+    QStringList adminAccount = readPipeFile("admin.txt").isEmpty()
+        ? QStringList({"admin", "123", "Quản trị viên", "0900000000"})
+        : readPipeFile("admin.txt").first();
+    if (username == "admin" &&
+        password == (adminAccount.size() >= 2 ? adminAccount[1] : "123")) {
         currentEmployee = username;
         currentAdmin = true;
         currentCustomer.clear();
@@ -5402,7 +5532,11 @@ void MainWindow::loginAdmin()
 {
     const QString username = loginUsernameEdit->text().trimmed();
     const QString password = loginPasswordEdit->text();
-    if (username == "admin" && password == "123") {
+    QStringList adminAccount = readPipeFile("admin.txt").isEmpty()
+        ? QStringList({"admin", "123", "Quản trị viên", "0900000000"})
+        : readPipeFile("admin.txt").first();
+    if (username == "admin" &&
+        password == (adminAccount.size() >= 2 ? adminAccount[1] : "123")) {
         currentEmployee = username;
         currentAdmin = true;
         currentCustomer.clear();

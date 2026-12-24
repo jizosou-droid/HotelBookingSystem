@@ -1445,20 +1445,20 @@ MainWindow::MainWindow(QWidget *parent)
 
     setStyleSheet(R"(
         QMainWindow, QWidget {
-            background: #F1F5F9;
-            color: #0F172A;
+            background: #12100C;
+            color: #F4E7C1;
             font-family: "Segoe UI", sans-serif;
             font-size: 13px;
         }
         #Sidebar {
-            background: #0F172A;
+            background: #090806;
         }
         #Sidebar QLabel {
             color: #F8FAFC;
             background: transparent;
         }
         #Sidebar QPushButton {
-            color: #CBD5E1;
+            color: #CBBE98;
             background: transparent;
             border: none;
             text-align: left;
@@ -1468,8 +1468,8 @@ MainWindow::MainWindow(QWidget *parent)
             font-weight: 500;
         }
         #Sidebar QPushButton:hover {
-            background: #1E293B;
-            color: #FFFFFF;
+            background: #2A2113;
+            color: #F2C86B;
         }
         #Sidebar QPushButton[hasUnread="true"] {
             background: #991B1B;
@@ -1480,22 +1480,22 @@ MainWindow::MainWindow(QWidget *parent)
             background: #B91C1C;
         }
         QLineEdit, QTextEdit, QDateEdit, QTimeEdit {
-            background: #FFFFFF;
-            color: #0F172A;
-            border: 1px solid #CBD5E1;
+            background: #1C1810;
+            color: #F4E7C1;
+            border: 1px solid #725826;
             border-radius: 9px;
             padding: 8px 12px;
         }
         QLineEdit:focus, QTextEdit:focus, QDateEdit:focus, QTimeEdit:focus {
-            border: 2px solid #4F46E5;
+            border: 2px solid #C89B45;
         }
         QTableWidget {
-            background: #FFFFFF;
+            background: #18150F;
             border: none;
             gridline-color: #F1F5F9;
-            alternate-background-color: #F8FAFC;
-            selection-background-color: #EEF2FF;
-            selection-color: #1E293B;
+            alternate-background-color: #211C12;
+            selection-background-color: #4A3820;
+            selection-color: #FFF1B8;
         }
         QHeaderView::section {
             background: #F8FAFC;
@@ -1515,16 +1515,16 @@ MainWindow::MainWindow(QWidget *parent)
             color: #1E1B4B;
         }
         QPushButton {
-            background: #4F46E5;
-            color: #FFFFFF;
+            background: #C89B45;
+            color: #171208;
             border: none;
             border-radius: 9px;
             padding: 8px 16px;
             font-weight: 600;
             font-size: 13px;
         }
-        QPushButton:hover { background: #4338CA; }
-        QPushButton:pressed { background: #3730A3; }
+        QPushButton:hover { background: #E2C271; }
+        QPushButton:pressed { background: #A77C2E; }
         QPushButton:disabled { background: #CBD5E1; color: #64748B; }
         QPushButton#SecondaryBtn {
             background: #FFFFFF;
@@ -1701,7 +1701,7 @@ QWidget *MainWindow::createSidebar()
 QWidget *MainWindow::createLoginPage()
 {
     QWidget *page = new QWidget;
-    page->setStyleSheet("background: #E2E8F0;");
+    page->setStyleSheet("background: #090806;");
     QHBoxLayout *outer = new QHBoxLayout(page);
     outer->setContentsMargins(40, 40, 40, 40);
     outer->addStretch();
@@ -1711,7 +1711,7 @@ QWidget *MainWindow::createLoginPage()
     shell->setMinimumWidth(780);
     shell->setMaximumHeight(560);
     shell->setStyleSheet(
-        "QFrame#LoginShell { background: white; border-radius: 20px; border: 1px solid #CBD5E1; }");
+        "QFrame#LoginShell { background: #15120C; border-radius: 20px; border: 1px solid #7A5A1F; }");
     shell->setObjectName("LoginShell");
     QHBoxLayout *shellLayout = new QHBoxLayout(shell);
     shellLayout->setContentsMargins(0, 0, 0, 0);
@@ -1722,7 +1722,7 @@ QWidget *MainWindow::createLoginPage()
     hero->setMinimumWidth(380);
     hero->setStyleSheet(
         "QFrame { background: qlineargradient(x1:0, y1:0, x2:1, y2:1,"
-        " stop:0 #0F172A, stop:0.55 #1E293B, stop:1 #312E81);"
+        " stop:0 #090806, stop:0.55 #171208, stop:1 #3A2A12);"
         " border-top-left-radius: 20px; border-bottom-left-radius: 20px; }");
     QVBoxLayout *hl = new QVBoxLayout(hero);
     hl->setContentsMargins(40, 46, 36, 42);
@@ -1756,35 +1756,86 @@ QWidget *MainWindow::createLoginPage()
              "✓  Thông báo tin nhắn khách hàng rõ nét tức thì"
          }) {
         QLabel *fl = new QLabel(feature);
-        fl->setStyleSheet("background: transparent; color: #E2E8F0; font-size: 13px; font-weight: 500;");
+        fl->setStyleSheet("background: transparent; color: #E9D7A3; font-size: 13px; font-weight: 500;");
         hl->addWidget(fl);
     }
     hl->addStretch();
+
+    QFrame *lamp = new QFrame(hero);
+    lamp->setObjectName("LoginLamp");
+    lamp->setFixedSize(210, 280);
+    lamp->setStyleSheet(
+        "QFrame#LoginLamp { background: transparent; border: none; }");
+
+    QLabel *lampGlow = new QLabel(lamp);
+    lampGlow->setObjectName("LampGlow");
+    lampGlow->setGeometry(15, 5, 180, 150);
+    lampGlow->setStyleSheet(
+        "background: rgba(255,190,70,18); border-radius: 75px;");
+
+    QLabel *shade = new QLabel(lamp);
+    shade->setObjectName("LampShade");
+    shade->setGeometry(42, 38, 126, 58);
+    shade->setStyleSheet(
+        "background: #5A451F; border: 2px solid #C89B45;"
+        "border-radius: 18px;");
+
+    QLabel *bulb = new QLabel(lamp);
+    bulb->setObjectName("LampBulb");
+    bulb->setGeometry(82, 92, 46, 46);
+    bulb->setStyleSheet(
+        "background: #4A4030; border: 2px solid #C89B45;"
+        "border-radius: 23px;");
+
+    QLabel *stand = new QLabel(lamp);
+    stand->setGeometry(102, 136, 8, 95);
+    stand->setStyleSheet("background: #C89B45; border-radius: 4px;");
+
+    QLabel *base = new QLabel(lamp);
+    base->setGeometry(72, 226, 68, 24);
+    base->setStyleSheet(
+        "background: #5A451F; border: 2px solid #C89B45;"
+        "border-radius: 12px;");
+
+    QPushButton *chain = new QPushButton(lamp);
+    chain->setObjectName("LampChain");
+    chain->setText("●");
+    chain->setGeometry(156, 84, 28, 52);
+    chain->setCursor(Qt::PointingHandCursor);
+    chain->setStyleSheet(
+        "QPushButton { background: transparent; color: #DDBF72;"
+        " border: none; border-top: 2px dotted #DDBF72;"
+        " font-size: 18px; padding-top: 30px; }"
+        "QPushButton:hover { color: #FFF1B8; }");
+    hl->addWidget(lamp, 0, Qt::AlignCenter);
     QLabel *ver = new QLabel("Phiên bản Desktop • Qt 6");
     ver->setStyleSheet("background: transparent; color: #94A3B8; font-size: 11px;");
     hl->addWidget(ver);
 
     // Right sign-in form panel
     QWidget *formPanel = new QWidget;
-    formPanel->setStyleSheet("background: white; border-top-right-radius: 20px; border-bottom-right-radius: 20px;");
+    formPanel->setStyleSheet(
+        "background: #15120C;"
+        "border-top-right-radius: 20px;"
+        "border-bottom-right-radius: 20px;");
     QVBoxLayout *fl = new QVBoxLayout(formPanel);
     fl->setContentsMargins(46, 52, 46, 46);
     fl->setSpacing(12);
 
     QLabel *title = new QLabel("Đăng nhập hệ thống");
-    title->setStyleSheet("font-size: 24px; font-weight: 800; color: #0F172A; background: transparent;");
+    title->setStyleSheet("font-size: 24px; font-weight: 800; color: #F2C86B; background: transparent;");
     QLabel *description = new QLabel("Nhập tài khoản để tự động vào đúng khu vực (Quản trị / Nhân viên / Khách hàng).");
     description->setWordWrap(true);
-    description->setStyleSheet("color: #64748B; font-size: 13px; background: transparent;");
+    description->setStyleSheet("color: #BFAF82; font-size: 13px; background: transparent;");
 
     QLabel *userLbl = new QLabel("Tài khoản");
-    userLbl->setStyleSheet("font-weight: 600; color: #334155; background: transparent;");
+    userLbl->setStyleSheet("font-weight: 600; color: #E8D49B; background: transparent;");
     loginUsernameEdit = new QLineEdit;
     loginUsernameEdit->setPlaceholderText("Ví dụ: admin, nhanvien, customer...");
     loginUsernameEdit->setMinimumHeight(44);
 
     QLabel *passLbl = new QLabel("Mật khẩu");
-    passLbl->setStyleSheet("font-weight: 600; color: #334155; background: transparent;");
+    passLbl->setStyleSheet("font-weight: 600; color: #E8D49B; background: transparent;");
     loginPasswordEdit = new QLineEdit;
     loginPasswordEdit->setPlaceholderText("Nhập mật khẩu");
     loginPasswordEdit->setEchoMode(QLineEdit::Password);
@@ -1794,9 +1845,10 @@ QWidget *MainWindow::createLoginPage()
     loginButton->setMinimumHeight(46);
     loginButton->setCursor(Qt::PointingHandCursor);
     loginButton->setStyleSheet(
-        "QPushButton { background: #4F46E5; color: white; border-radius: 10px;"
+        "QPushButton { background: #C89B45; color: #171208; border-radius: 10px;"
         " font-size: 14px; font-weight: 700; }"
-        "QPushButton:hover { background: #4338CA; }");
+        "QPushButton:hover { background: #E2C271; }"
+        "QPushButton:pressed { background: #A77C2E; }");
 
     QPushButton *customerRegister = new QPushButton("Tạo tài khoản khách hàng mới");
     customerRegister->setObjectName("SecondaryBtn");
@@ -1833,6 +1885,7 @@ QWidget *MainWindow::createLoginPage()
     outer->addWidget(shell);
     outer->addStretch();
 
+    connect(chain, &QPushButton::clicked, this, &MainWindow::loginUnified);
     connect(loginButton, &QPushButton::clicked, this, &MainWindow::loginUnified);
     connect(loginPasswordEdit, &QLineEdit::returnPressed,
             this, &MainWindow::loginUnified);
@@ -5715,44 +5768,77 @@ void MainWindow::loginUnified()
         return;
     }
 
+    int loginRole = 0;
+    QString successTitle;
     QStringList adminAccount = readPipeFile("admin.txt").isEmpty()
         ? QStringList({"admin", "123", "Quản trị viên", "0900000000"})
         : readPipeFile("admin.txt").first();
     if (username == "admin" &&
         password == (adminAccount.size() >= 2 ? adminAccount[1] : "123")) {
-        currentEmployee = username;
-        currentAdmin = true;
-        currentCustomer.clear();
-        refreshAll();
-        QMessageBox::information(this, "Đăng nhập", "Đăng nhập quản trị thành công.");
+        loginRole = 1;
+        successTitle = "Đăng nhập quản trị thành công.";
+    }
+    else for (const QStringList &employee : readPipeFile("employees.txt")) {
+        if (employee.size() >= 4 && employee[0] == username &&
+            employee[0] != "admin" && employee[1] == password) {
+            loginRole = 2;
+            successTitle = "Đăng nhập nhân viên thành công.";
+            break;
+        }
+    }
+    if (loginRole == 0) for (const QStringList &customer : readPipeFile("customers.txt")) {
+        if (customer.size() >= 4 && customer[0] == username &&
+            customer[1] == password) {
+            loginRole = 3;
+            successTitle = "Đăng nhập khách hàng thành công.";
+            break;
+        }
+    }
+
+    if (loginRole == 0) {
+        QMessageBox::warning(this, "Đăng nhập", "Sai tài khoản hoặc mật khẩu.");
         return;
     }
 
-    for (const QStringList &employee : readPipeFile("employees.txt")) {
-        if (employee.size() >= 4 && employee[0] == username &&
-            employee[0] != "admin" && employee[1] == password) {
+    QLabel *glow = findChild<QLabel *>("LampGlow");
+    QLabel *bulb = findChild<QLabel *>("LampBulb");
+    QLabel *shade = findChild<QLabel *>("LampShade");
+    QPushButton *chain = findChild<QPushButton *>("LampChain");
+    if (chain) {
+        chain->setGeometry(156, 96, 28, 52);
+        QTimer::singleShot(180, chain, [chain] {
+            chain->setGeometry(156, 84, 28, 52);
+        });
+    }
+    if (glow)
+        glow->setStyleSheet(
+            "background: rgba(255,201,84,150); border-radius: 75px;");
+    if (bulb)
+        bulb->setStyleSheet(
+            "background: #FFD36A; border: 2px solid #FFF1B8;"
+            "border-radius: 23px;");
+    if (shade)
+        shade->setStyleSheet(
+            "background: #80612A; border: 2px solid #F2C86B;"
+            "border-radius: 18px;");
+
+    QTimer::singleShot(850, this, [this, loginRole, successTitle, username] {
+        if (loginRole == 1) {
+            currentEmployee = username;
+            currentAdmin = true;
+            currentCustomer.clear();
+        } else if (loginRole == 2) {
             currentEmployee = username;
             currentAdmin = false;
             currentCustomer.clear();
-            refreshAll();
-            QMessageBox::information(this, "Đăng nhập", "Đăng nhập nhân viên thành công.");
-            return;
-        }
-    }
-
-    for (const QStringList &customer : readPipeFile("customers.txt")) {
-        if (customer.size() >= 4 && customer[0] == username &&
-            customer[1] == password) {
+        } else {
             currentCustomer = username;
             currentEmployee.clear();
             currentAdmin = false;
-            refreshAll();
-            QMessageBox::information(this, "Đăng nhập", "Đăng nhập khách hàng thành công.");
-            return;
         }
-    }
-
-    QMessageBox::warning(this, "Đăng nhập", "Sai tài khoản hoặc mật khẩu.");
+        refreshAll();
+        QMessageBox::information(this, "Đăng nhập", successTitle);
+    });
 }
 
 void MainWindow::loginAdmin()

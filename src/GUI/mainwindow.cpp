@@ -586,7 +586,7 @@ static void showHotelsGallery(QWidget *parent)
         QFrame *card = new QFrame;
         card->setMinimumHeight(285);
         card->setStyleSheet(
-            "QFrame { background: white; border: 1px solid #E2E8F0; border-radius: 14px; }"
+            "QFrame { background: #18150F; border: 1px solid #725826; border-radius: 14px; }"
             "QFrame:hover { border-color: #4F46E5; }");
         QVBoxLayout *cardLayout = new QVBoxLayout(card);
         cardLayout->setContentsMargins(14, 14, 14, 14);
@@ -1492,14 +1492,14 @@ MainWindow::MainWindow(QWidget *parent)
         QTableWidget {
             background: #18150F;
             border: none;
-            gridline-color: #F1F5F9;
+            gridline-color: #3A3020;
             alternate-background-color: #211C12;
             selection-background-color: #4A3820;
             selection-color: #FFF1B8;
         }
         QHeaderView::section {
-            background: #F8FAFC;
-            color: #475569;
+            background: #211C12;
+            color: #E8D49B;
             border: none;
             border-bottom: 1px solid #E2E8F0;
             padding: 11px 10px;
@@ -1511,8 +1511,8 @@ MainWindow::MainWindow(QWidget *parent)
             border-bottom: 1px solid #F1F5F9;
         }
         QTableWidget::item:selected {
-            background: #EEF2FF;
-            color: #1E1B4B;
+            background: #4A3820;
+            color: #FFF1B8;
         }
         QPushButton {
             background: #C89B45;
@@ -1527,11 +1527,11 @@ MainWindow::MainWindow(QWidget *parent)
         QPushButton:pressed { background: #A77C2E; }
         QPushButton:disabled { background: #CBD5E1; color: #64748B; }
         QPushButton#SecondaryBtn {
-            background: #FFFFFF;
-            color: #334155;
-            border: 1px solid #CBD5E1;
+            background: #1C1810;
+            color: #E8D49B;
+            border: 1px solid #725826;
         }
-        QPushButton#SecondaryBtn:hover { background: #F8FAFC; border-color: #94A3B8; }
+        QPushButton#SecondaryBtn:hover { background: #2A2113; border-color: #C89B45; }
         QPushButton#DangerBtn {
             background: #FEE2E2;
             color: #B91C1C;
@@ -1545,14 +1545,14 @@ MainWindow::MainWindow(QWidget *parent)
         }
         QPushButton#SuccessBtn:hover { background: #16A34A; color: #FFFFFF; border-color: #16A34A; }
         QTabWidget::pane {
-            border: 1px solid #E2E8F0;
+            border: 1px solid #725826;
             border-radius: 12px;
-            background: #FFFFFF;
+            background: #18150F;
             top: -1px;
         }
         QTabBar::tab {
             background: transparent;
-            color: #64748B;
+            color: #CBBE98;
             padding: 10px 20px;
             margin-right: 4px;
             border-bottom: 3px solid transparent;
@@ -1560,13 +1560,13 @@ MainWindow::MainWindow(QWidget *parent)
             font-size: 13px;
         }
         QTabBar::tab:selected {
-            color: #4F46E5;
-            border-bottom: 3px solid #4F46E5;
+            color: #F2C86B;
+            border-bottom: 3px solid #C89B45;
         }
         QTabBar::tab:hover {
             color: #1E293B;
         }
-        QDialog { background: #F1F5F9; }
+        QDialog { background: #15120C; }
         QScrollArea { border: none; background: transparent; }
         QScrollBar:vertical {
             background: transparent; width: 8px; margin: 2px;
@@ -1634,7 +1634,7 @@ QWidget *MainWindow::createSidebar()
     // Active account card
     QFrame *profileCard = new QFrame;
     profileCard->setStyleSheet(
-        "QFrame { background: #1E293B; border: 1px solid #334155; border-radius: 12px; }");
+        "QFrame { background: #211C12; border: 1px solid #725826; border-radius: 12px; }");
     QVBoxLayout *pl = new QVBoxLayout(profileCard);
     pl->setContentsMargins(12, 10, 12, 10);
     pl->setSpacing(2);
@@ -1761,53 +1761,6 @@ QWidget *MainWindow::createLoginPage()
     }
     hl->addStretch();
 
-    QFrame *lamp = new QFrame(hero);
-    lamp->setObjectName("LoginLamp");
-    lamp->setFixedSize(210, 280);
-    lamp->setStyleSheet(
-        "QFrame#LoginLamp { background: transparent; border: none; }");
-
-    QLabel *lampGlow = new QLabel(lamp);
-    lampGlow->setObjectName("LampGlow");
-    lampGlow->setGeometry(15, 5, 180, 150);
-    lampGlow->setStyleSheet(
-        "background: rgba(255,190,70,18); border-radius: 75px;");
-
-    QLabel *shade = new QLabel(lamp);
-    shade->setObjectName("LampShade");
-    shade->setGeometry(42, 38, 126, 58);
-    shade->setStyleSheet(
-        "background: #5A451F; border: 2px solid #C89B45;"
-        "border-radius: 18px;");
-
-    QLabel *bulb = new QLabel(lamp);
-    bulb->setObjectName("LampBulb");
-    bulb->setGeometry(82, 92, 46, 46);
-    bulb->setStyleSheet(
-        "background: #4A4030; border: 2px solid #C89B45;"
-        "border-radius: 23px;");
-
-    QLabel *stand = new QLabel(lamp);
-    stand->setGeometry(102, 136, 8, 95);
-    stand->setStyleSheet("background: #C89B45; border-radius: 4px;");
-
-    QLabel *base = new QLabel(lamp);
-    base->setGeometry(72, 226, 68, 24);
-    base->setStyleSheet(
-        "background: #5A451F; border: 2px solid #C89B45;"
-        "border-radius: 12px;");
-
-    QPushButton *chain = new QPushButton(lamp);
-    chain->setObjectName("LampChain");
-    chain->setText("●");
-    chain->setGeometry(156, 84, 28, 52);
-    chain->setCursor(Qt::PointingHandCursor);
-    chain->setStyleSheet(
-        "QPushButton { background: transparent; color: #DDBF72;"
-        " border: none; border-top: 2px dotted #DDBF72;"
-        " font-size: 18px; padding-top: 30px; }"
-        "QPushButton:hover { color: #FFF1B8; }");
-    hl->addWidget(lamp, 0, Qt::AlignCenter);
     QLabel *ver = new QLabel("Phiên bản Desktop • Qt 6");
     ver->setStyleSheet("background: transparent; color: #94A3B8; font-size: 11px;");
     hl->addWidget(ver);
@@ -1865,6 +1818,75 @@ QWidget *MainWindow::createLoginPage()
     defaultAdmin->setStyleSheet("color: #475569; font-size: 12px; background: transparent; border: none;");
     hintLayout->addWidget(defaultAdmin);
 
+    QFrame *lamp = new QFrame(formPanel);
+    lamp->setObjectName("LoginLamp");
+    lamp->setFixedSize(300, 240);
+    lamp->setStyleSheet(
+        "QFrame#LoginLamp { background: transparent; border: none; }");
+
+    QLabel *lampGlow = new QLabel(lamp);
+    lampGlow->setObjectName("LampGlow");
+    lampGlow->setGeometry(32, 18, 236, 130);
+    lampGlow->setStyleSheet(
+        "background: rgba(210,154,55,12); border-radius: 118px;");
+
+    QLabel *shadeTop = new QLabel(lamp);
+    shadeTop->setObjectName("LampShade");
+    shadeTop->setGeometry(82, 30, 136, 56);
+    shadeTop->setStyleSheet(
+        "background: #2A2113;"
+        "border: 3px solid #C89B45;"
+        "border-bottom: 8px solid #DAB85F;"
+        "border-radius: 68px 68px 18px 18px;");
+
+    QLabel *shadeBottom = new QLabel(lamp);
+    shadeBottom->setGeometry(68, 82, 164, 18);
+    shadeBottom->setStyleSheet(
+        "background: #C89B45;"
+        "border: 2px solid #E5C873;"
+        "border-radius: 9px;");
+
+    QLabel *bulb = new QLabel(lamp);
+    bulb->setObjectName("LampBulb");
+    bulb->setGeometry(136, 96, 28, 34);
+    bulb->setStyleSheet(
+        "background: #5A4A2A;"
+        "border: 2px solid #DDBF72;"
+        "border-radius: 14px;");
+
+    QLabel *stand = new QLabel(lamp);
+    stand->setGeometry(147, 128, 6, 68);
+    stand->setStyleSheet(
+        "background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
+        "stop:0 #725826, stop:0.5 #E2C271, stop:1 #725826);"
+        "border-radius: 3px;");
+
+    QLabel *base = new QLabel(lamp);
+    base->setGeometry(100, 192, 100, 30);
+    base->setStyleSheet(
+        "background: qlineargradient(x1:0, y1:0, x2:0, y2:1,"
+        "stop:0 #E2C271, stop:0.4 #80612A, stop:1 #3A2A12);"
+        "border: 2px solid #C89B45;"
+        "border-radius: 14px 14px 24px 24px;");
+
+    QLabel *pullLine = new QLabel(lamp);
+    pullLine->setObjectName("LampPullLine");
+    pullLine->setGeometry(205, 72, 2, 74);
+    pullLine->setStyleSheet(
+        "background: #E2C271;");
+
+    QPushButton *chain = new QPushButton(lamp);
+    chain->setObjectName("LampChain");
+    chain->setText("●");
+    chain->setGeometry(192, 142, 28, 38);
+    chain->setCursor(Qt::PointingHandCursor);
+    chain->setStyleSheet(
+        "QPushButton { background: #C89B45; color: #171208;"
+        " border: 2px solid #E5C873; border-radius: 14px;"
+        " font-size: 13px; }"
+        "QPushButton:hover { background: #E2C271; }"
+        "QPushButton:pressed { background: #A77C2E; }");
+
     fl->addStretch();
     fl->addWidget(title);
     fl->addWidget(description);
@@ -1878,6 +1900,7 @@ QWidget *MainWindow::createLoginPage()
     fl->addWidget(customerRegister);
     fl->addSpacing(8);
     fl->addWidget(hintBox);
+    fl->addWidget(lamp, 0, Qt::AlignCenter);
     fl->addStretch();
 
     shellLayout->addWidget(hero, 5);
@@ -5805,22 +5828,22 @@ void MainWindow::loginUnified()
     QLabel *shade = findChild<QLabel *>("LampShade");
     QPushButton *chain = findChild<QPushButton *>("LampChain");
     if (chain) {
-        chain->setGeometry(156, 96, 28, 52);
+        chain->setGeometry(192, 154, 28, 38);
         QTimer::singleShot(180, chain, [chain] {
-            chain->setGeometry(156, 84, 28, 52);
+            chain->setGeometry(192, 142, 28, 38);
         });
     }
     if (glow)
         glow->setStyleSheet(
-            "background: rgba(255,201,84,150); border-radius: 75px;");
+            "background: rgba(255,201,84,150); border-radius: 118px;");
     if (bulb)
         bulb->setStyleSheet(
             "background: #FFD36A; border: 2px solid #FFF1B8;"
-            "border-radius: 23px;");
+            "border-radius: 14px;");
     if (shade)
         shade->setStyleSheet(
             "background: #80612A; border: 2px solid #F2C86B;"
-            "border-radius: 18px;");
+            "border-radius: 68px 68px 18px 18px;");
 
     QTimer::singleShot(850, this, [this, loginRole, successTitle, username] {
         if (loginRole == 1) {

@@ -5,8 +5,8 @@ HOTEL CHAIN MANAGEMENT - C++ OOP (CAP NHAT)
 - Khong con menu thanh toan va xem/xuat hoa don cho Customer.
 - Booking ghi nhan thoi gian tao tu dong (ngay/thang/nam, gio/phut/giay), ngay du kien nhan phong do Customer nhap (dd/mm/yyyy) va trang thai check-in.
 - Booking chua check-in se tu dong huy khi qua 72 gio (3 ngay) ke tu thoi diem dat; phong duoc mo lai.
-- Admin: quan ly hotel, room, customer, booking; thong ke; danh gia; sua/xoa; quan ly dich vu va dang ky tai xe.
-- Admin menu 12 quan ly dich vu, menu 13 dang ky tai khoan tai xe. Nhan vien phu trach check-in va checkout.
+- Admin: quan ly hotel, room, customer, booking; thong ke; danh gia; sua/xoa; quan ly dich vu.
+- Admin menu 12 quan ly dich vu, menu 13 xoa tai khoan nhan vien. Nhan vien phu trach check-in va checkout.
 - Hoa don bao gom booking ID, khach, hotel, phong, gia, so dem, tong tien, thoi gian dat, thoi gian check-in va thoi gian xuat hoa don (dung lam moc checkout).
 - Hoa don xuat ra console va file invoice_<booking ID>.txt.
 
@@ -19,7 +19,6 @@ hotels.txt: MaKS|TenKhachSan|DiaChi
 rooms.txt: SoPhong|MaKS|LoaiPhong|GiaMoiDem|TrangThai(1 trong, 0 dat)
 customers.txt: TaiKhoan|MatKhau|HoTen|SoDienThoai
 employees.txt: TaiKhoan|MatKhau|HoTen|SoDienThoai|MaKhachSanPhuTrach
-drivers.txt: TaiKhoan|MatKhau|HoTen|DienThoai|MaKhachSanKhuVuc
 bookings.txt (format moi): ID|TaiKhoan|MaKS|SoPhong|SoDem|TongTien|HieuLuc|DaCheckIn|UnixTimeDat|UnixTimeCheckIn|NgayDuKienNhanPhong|DaCheckout
 reviews.txt: TaiKhoan|MaKS|SoPhong|SoSao|NhanXet
 
@@ -49,16 +48,16 @@ DEMO DICH VU KHACH SAN
 - Khach chon booking va dich vu bang danh sach. Yeu cau thong thuong cho nhan vien duyet; dich vu nhan vien dat ho khach duoc xac nhan ngay.
 - Tai xe la vai tro dang nhap rieng. Admin chon muc 13 de tao tai khoan va gan tai xe vao khu vuc mot khach san (vi du Da Nang hoac Hue). Tai xe dang nhap bang tai khoan rieng.
 - Trong muc Dich vu, khach chon dat xe, chon khu vuc khach san va chieu di: tu khach san den diem khac hoac tu diem khac den khach san; sau do nhap diem con lai.
-- Yeu cau thue xe co tai xe rieng khong hoi so gio. Khach chon chieu di va dia diem, sau do nhan vien duyet trong muc 5; co the nhap nhieu so thu tu mot lan, vi du `1 2`. Sau khi duyet, don moi xuat hien tren tai khoan tai xe cung khu vuc.
-- Tai xe nhan don roi nhap so km thuc te khi hoan tat; chap nhan so nguyen hoac mot chu so thap phan, neu sai chuong trinh hoi nhap lai. Cuoc demo la 15.000 VND/km.
-- Tien cuoc xe khong cong vao hoa don khach san; he thong ghi nhan rieng. Muc thanh toan tai xe hien "Dang cho nhan vien checkout" cho den khi booking checkout, sau do hien khoan 95% cho gui tai xe; 5% la doanh thu khach san.
+- Yeu cau thue xe co tai xe rieng khong hoi so gio. Khach chon chieu di va dia diem, sau do nhan vien duyet va dieu phoi phuong an phuc vu; khong co tai khoan tai xe rieng trong he thong.
+- Dich vu thue xe co tai xe van duoc giu trong danh muc va quy trinh yeu cau cua khach.
+- Tien cuoc xe va phuong thuc dieu phoi duoc nhan vien xu ly theo quy trinh khach san; he thong khong co muc tai khoan hoac thanh toan rieng cho tai xe.
 - Khong checkout duoc booking neu chuyen xe gan booking do chua hoan tat. Hoa don liet ke rieng tung dich vu va tung chuyen xe.
 - drivers.txt: TaiKhoan|MatKhau|HoTen|DienThoai|MaKhachSanKhuVuc.
-- rides.txt: ID|BookingID|ServiceID|TrangThai(0 cho tai xe/1 da nhan/2 hoan tat)|TaiKhoanKhach|MaKhachSanKhuVuc|ChieuDi|DiemDenHoacDi|SoKm|GiaMoiKm|TongTien|TaiKhoanTaiXe|DaDuyet|BiTuChoi.
+- rides.txt: ID|BookingID|ServiceID|TrangThai|TaiKhoanKhach|MaKhachSanKhuVuc|ChieuDi|DiemDenHoacDi|SoKm|GiaMoiKm|TongTien|DaDuyet|BiTuChoi|DaHuy.
 - services.txt va rentals.txt luu danh muc, yeu cau va lich su dich vu; cac loai thieu trong services.txt se duoc tu bo sung khi mo app.
 
 CAP NHAT PHAN QUYEN TAI KHOAN
-- Admin dang ky nhan vien bang muc 10 va chon mot khach san/khu vuc tu danh sach. Muc 14 xoa tai khoan nhan vien hoac tai xe; tai xe con chuyen dang xu ly hoac tien chua den buoc checkout se duoc giu lai.
+- Admin dang ky nhan vien bang muc 10 va chon mot khach san/khu vuc tu danh sach. Muc 13 xoa tai khoan nhan vien.
 - Khach san chi hien cho khach hang dat/xem phong khi co it nhat mot nhan vien dang phu trach. Xoa nhan vien cuoi cung cua khach san se tam dong khach san do tren danh sach khach.
-- Khach hang, nhan vien, tai xe va admin co muc Cap nhat tai khoan de doi ho ten, so dien thoai va mat khau; bo trong mot truong de giu gia tri hien tai.
-- Khach hang co the vao Dich vu khach san > Huy dich vu da dat. Yeu cau dich vu phong dang cho/da duyet va chuyen xe chua duoc tai xe nhan co the huy; yeu cau da checkout/da hoan tat khong hien trong danh sach huy.
+- Khach hang, nhan vien va admin co muc Cap nhat tai khoan de doi ho ten, so dien thoai va mat khau; bo trong mot truong de giu gia tri hien tai.
+- Khach hang co the vao Dich vu khach san > Huy dich vu da dat. Yeu cau dich vu phong dang cho/da duyet va yeu cau thue xe co tai xe con cho xu ly co the huy; yeu cau da checkout/da hoan tat khong hien trong danh sach huy.

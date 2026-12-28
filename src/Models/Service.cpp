@@ -18,9 +18,8 @@ double Service::calculateCost(int days, double kilometers) const {
 }
 double Service::calculateCost(double quantity) const { return unitPrice * (quantity > 0 ? quantity : 0); }
 string Service::getUnit() const {
-    if(type=="MOTORBIKE" || type=="CAR_RENTAL") return "ngay";
-    if(type=="RIDE" || type=="CHAUFFEUR") return "km";
-    if(type=="SHUTTLE") return "km";
+    if(type=="MOTORBIKE" || type=="CAR_RENTAL" || type=="SHUTTLE") return "ngay";
+    if(type=="RIDE" || type=="CHAUFFEUR") return "gio";
     if(type=="LAUNDRY") return "kg";
     if(type=="SPA") return "luot";
     if(type=="ROOM_SERVICE") return "don";

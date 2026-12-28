@@ -19,7 +19,6 @@ private:
     NodeList<Room*> rooms;
     NodeList<Customer*> customers;
     NodeList<Employee*> employees;
-    NodeList<Driver*> drivers;
     NodeList<Booking*> bookings;
     NodeList<Review*> reviews;
     NodeList<Service*> services;
@@ -36,13 +35,11 @@ private:
     Customer* findCustomer(string username);
     Booking* findBooking(int id);
     Service* findService(int id);
-    Driver* findDriver(string username);
     void loadHotels();
     void loadRooms();
     void loadCustomers();
     void loadEmployees();
     void loadAdmin();
-    void loadDrivers();
     void loadBookings();
     void loadReviews();
     void loadServices();
@@ -56,7 +53,6 @@ private:
     void saveCustomers();
     void saveEmployees();
     void saveAdmin();
-    void saveDrivers();
     void saveBookings();
     void saveReviews();
     void saveServices();
@@ -66,7 +62,6 @@ private:
     void adminMenu();
     void employeeMenu(Employee* employee);
     void registerEmployee();
-    void registerDriver();
     void deleteStaffAccount();
     void updateAccount(User* user);
     void editDeleteMenu();
@@ -81,7 +76,6 @@ private:
     void cancelServiceRequests(Customer* customer);
     void employeeRequestRental(Employee* employee);
     void placeRental(Customer* customer, Booking* booking, bool confirmed);
-    void driverMenu(Driver* driver);
     void requestRide(Customer* customer, Booking* booking);
 public:
     HotelSystem();

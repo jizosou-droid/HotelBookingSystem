@@ -1,0 +1,13 @@
+release/main.o
+release/mainwindow.o
+release/Booking.o
+release/Hotel.o
+release/Rental.o
+release/Review.o
+release/RideOrder.o
+release/Room.o
+release/Service.o
+release/User.o
+release/HotelSystem.o
+release/Invoice.o
+release/moc_mainwindow.o

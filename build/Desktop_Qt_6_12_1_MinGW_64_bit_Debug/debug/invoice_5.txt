@@ -1,0 +1,16 @@
+============= HOA DON KHACH SAN =============
+Thoi gian xuat: 23/12/2026 23:24:23
+Ma booking: 5
+Khach hang: hung (hung)
+Dien thoai: 0909
+Ma khach san: KS01
+Ten khach san: Dobi Hotel Da Nang
+Dia chi: Da Nang
+Phong: 101 - Standard
+Gia/dem: 450.000 VND
+So dem: 2
+Tong tien: 900.000 VND
+Thoi gian dat: 21/12/2026 17:28:27
+Thoi gian check-in: 21/12/2026 17:34:09
+Thoi gian check-out: 23/12/2026 23:24:23
+=============================================

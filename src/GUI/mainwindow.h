@@ -1,15 +1,19 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include <QEvent>
 #include <QLabel>
 #include <QList>
 #include <QLineEdit>
 #include <QMainWindow>
+#include <QHash>
 #include <QPushButton>
+#include <QResizeEvent>
 #include <QStackedWidget>
 #include <QTabWidget>
 #include <QTableWidget>
 #include <QTimer>
+#include <QString>
 
 class MainWindow : public QMainWindow
 {
@@ -74,8 +78,14 @@ private slots:
     void customerRestaurantGuide();
     void refreshAll();
     void filterTables(const QString &text);
+    void toggleTheme();
 
 private:
+    void resizeEvent(QResizeEvent *event) override;
+    bool eventFilter(QObject *watched, QEvent *event) override;
+    void applyLuxuryLightTheme();
+    void restoreDarkTheme();
+    void applyLightThemeToTree(QWidget *root, bool saveOriginals);
     QWidget *createLoginPage();
     QWidget *createSidebar();
     QWidget *createDashboard();
@@ -143,6 +153,7 @@ private:
     QTableWidget *employeeServiceTable;
     QWidget *revenueChart;
     QTimer *unreadPollTimer;
+    QWidget *snowfallWidget;
     bool currentAdmin = false;
     QString currentCustomer;
     QString currentEmployee;
@@ -158,6 +169,10 @@ private:
     QLabel *totalRevenueCardValue;
     QLabel *checkoutReceivableCardValue;
     QLabel *paidServiceCardValue;
+    QPushButton *themeToggleButton;
+    bool lightTheme = false;
+    bool inLightStyleTransform = false;
+    QHash<QWidget *, QString> widgetStylesheets;
 };
 
 #endif

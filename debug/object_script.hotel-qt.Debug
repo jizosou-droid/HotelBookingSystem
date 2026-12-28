@@ -1,0 +1,13 @@
+debug/main.o
+debug/mainwindow.o
+debug/Booking.o
+debug/Hotel.o
+debug/Rental.o
+debug/Review.o
+debug/RideOrder.o
+debug/Room.o
+debug/Service.o
+debug/User.o
+debug/HotelSystem.o
+debug/Invoice.o
+debug/moc_mainwindow.o

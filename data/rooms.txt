@@ -1,5 +1,45 @@
-101|KS01|Standard|450000.00|1|images/room_KS01_101.jpeg
-102|KS01|Deluxe|700000.00|0|images/room_KS01_102.jpeg
-201|KS01|Suite|1200000|1
-101|KS02|Standard|350000|1
-202|KS02|Deluxe|600000|1
+101|KS01|Standard (đơn)|350000.00|1|images/room_KS01_101.jpg
+102|KS01|Standard (đôi)|450000.00|1|images/room_KS01_102.jpg
+103|KS01|Standard (đơn)|350000.00|1|images/room_KS01_103.jpg
+104|KS01|Standard (đôi)|450000.00|1|images/room_KS01_104.jpg
+105|KS01|Standard (đôi)|450000.00|1|images/room_KS01_105.jpg
+201|KS01|Deluxe (đơn)|650000.00|0|images/room_KS01_201.jpg
+202|KS01|Deluxe (đôi)|850000.00|1|images/room_KS01_202.jpg
+203|KS01|Deluxe (đơn)|650000.00|1|images/room_KS01_203.jpg
+204|KS01|Deluxe (đôi)|850000.00|1|images/room_KS01_204.jpg
+205|KS01|Deluxe (đôi)|850000.00|1|images/room_KS01_205.jpg
+301|KS01|Luxury (đơn)|1100000.00|1|images/room_KS01_301.jpg
+302|KS01|Luxury (đôi)|1400000.00|1|images/room_KS01_302.jpg
+303|KS01|Luxury (đơn)|1100000.00|1|images/room_KS01_303.jpg
+304|KS01|Luxury (đôi)|1400000.00|1|images/room_KS01_304.jpg
+305|KS01|Luxury (đôi)|1400000.00|1|images/room_KS01_305.jpg
+101|KS02|Standard (đơn)|320000.00|1|images/room_KS02_101.jpg
+102|KS02|Standard (đôi)|420000.00|1|images/room_KS02_102.jpg
+103|KS02|Standard (đơn)|320000.00|1|images/room_KS02_103.jpg
+104|KS02|Standard (đôi)|420000.00|1|images/room_KS02_104.jpg
+105|KS02|Standard (đôi)|420000.00|1|images/room_KS02_105.jpg
+201|KS02|Deluxe (đơn)|600000.00|1|images/room_KS02_201.jpg
+202|KS02|Deluxe (đôi)|780000.00|1|images/room_KS02_202.jpg
+203|KS02|Deluxe (đơn)|600000.00|1|images/room_KS02_203.jpg
+204|KS02|Deluxe (đôi)|780000.00|1|images/room_KS02_204.jpg
+205|KS02|Deluxe (đôi)|780000.00|1|images/room_KS02_205.jpg
+301|KS02|Luxury (đơn)|1000000.00|1|images/room_KS02_301.jpg
+302|KS02|Luxury (đôi)|1300000.00|1|images/room_KS02_302.jpg
+303|KS02|Luxury (đơn)|1000000.00|1|images/room_KS02_303.jpg
+304|KS02|Luxury (đôi)|1300000.00|1|images/room_KS02_304.jpg
+305|KS02|Luxury (đôi)|1300000.00|1|images/room_KS02_305.jpg
+101|KS03|Standard (đơn)|450000.00|1|images/room_KS03_101.jpg
+102|KS03|Standard (đôi)|600000.00|1|images/room_KS03_102.jpg
+103|KS03|Standard (đơn)|450000.00|1|images/room_KS03_103.jpg
+104|KS03|Standard (đôi)|600000.00|1|images/room_KS03_104.jpg
+105|KS03|Standard (đôi)|600000.00|1|images/room_KS03_105.jpg
+201|KS03|Deluxe (đơn)|900000.00|1|images/room_KS03_201.jpg
+202|KS03|Deluxe (đôi)|1200000.00|1|images/room_KS03_202.jpg
+203|KS03|Deluxe (đơn)|900000.00|1|images/room_KS03_203.jpg
+204|KS03|Deluxe (đôi)|1200000.00|1|images/room_KS03_204.jpg
+205|KS03|Deluxe (đôi)|1200000.00|1|images/room_KS03_205.jpg
+301|KS03|Luxury (đơn)|1800000.00|1|images/room_KS03_301.jpg
+302|KS03|Luxury (đôi)|2300000.00|1|images/room_KS03_302.jpg
+303|KS03|Luxury (đơn)|1800000.00|1|images/room_KS03_303.jpg
+304|KS03|Luxury (đôi)|2300000.00|1|images/room_KS03_304.jpg
+305|KS03|Luxury (đôi)|2300000.00|1|images/room_KS03_305.jpg

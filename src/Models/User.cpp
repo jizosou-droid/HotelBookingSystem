@@ -18,10 +18,6 @@ Employee::Employee(string u,string p,string n,string s,string h) : User(u,p,n,s)
 string Employee::getHotelID() const { return hotelID; }
 void Employee::setHotelID(const string& value) { hotelID=value; }
 string Employee::getRole() const { return "Employee"; }
-Driver::Driver() {}
-Driver::Driver(string u,string p,string n,string s,string zone) : User(u,p,n,s),hotelZoneID(zone) {}
-string Driver::getHotelZoneID() const { return hotelZoneID; }
-string Driver::getRole() const { return "Driver"; }
 Admin::Admin() {}
 Admin::Admin(string u,string p,string n,string s) : User(u,p,n,s) {}
 string Admin::getRole() const { return "Admin"; }

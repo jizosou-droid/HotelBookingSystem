@@ -23,7 +23,9 @@ SOURCES += src/main.cpp \
            src/Models/Service.cpp \
            src/Models/User.cpp \
            src/Repositories/HotelSystem.cpp \
-           src/Services/Invoice.cpp
+           src/Services/BookingService.cpp \
+           src/Services/Invoice.cpp \
+           src/Services/RoomService.cpp
 
 HEADERS += src/GUI/mainwindow.h \
            src/Models/Booking.h \
@@ -35,7 +37,9 @@ HEADERS += src/GUI/mainwindow.h \
            src/Models/Service.h \
            src/Models/User.h \
            src/Repositories/HotelSystem.h \
+           src/Services/BookingService.h \
            src/Services/Invoice.h \
+           src/Services/RoomService.h \
            src/Structure/NodeList.h \
            src/Structure/Queue.h \
            src/Structure/Stack.h

@@ -1,0 +1,5 @@
+Nước lọc|chai|Đồ uống|💧|#E0F2FE|#0369A1|10000|images/amenity_N__c_l_c.jpg
+Nước ngọt|lon|Đồ uống|🥤|#FCE7F3|#BE185D|15000|images/amenity_N__c_ng_t.jpg
+Bia|lon|Đồ uống|🍺|#FEF3C7|#B45309|35000|images/amenity_Bia.jpg
+Snack|gói|Đồ ăn nhẹ & Tiện ích|🍿|#FFEDD5|#C2410C|20000|images/amenity_Snack.jpg
+Khăn ướt|cái|Đồ ăn nhẹ & Tiện ích|🧻|#E0E7FF|#4338CA|10000|images/amenity_Kh_n___t.jpg

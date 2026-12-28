@@ -39,16 +39,6 @@ public:
     string getRole() const;
 };
 
-class Driver : public User {
-private:
-    string hotelZoneID;
-public:
-    Driver();
-    Driver(string u,string p,string n,string s,string zone);
-    string getHotelZoneID() const;
-    string getRole() const;
-};
-
 class Admin : public User {
 public:
     Admin();

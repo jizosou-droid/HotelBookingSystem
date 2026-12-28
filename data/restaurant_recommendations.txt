@@ -44,3 +44,26 @@ Bún Chả Cô Hiền|Bún chả, nem nướng, gỏi cuốn|55 Phan Tứ, Ngũ 
 Bún Chả Duy Tân|Bún chả, trứng cút, rau sống|20 Duy Tân, Hải Châu, Đà Nẵng|4.3|Bún chả
 Bún Chả Cô Nhung|Bún chả, thịt ba chỉ nướng|72 Lê Quang Đạo, Ngũ Hành Sơn, Đà Nẵng|4.1|Bún chả
 Bún Chả Sinh Tố|Bún chả, sinh tố, nem chua|10 Ngô Thời Nhậm, Hải Châu, Đà Nẵng|4.2|Bún chả
+Bếp 4 Mùa|Bò né, mì xào, hải sản, set gia đình|72 Trần Bạch Đằng, Sơn Trà, Đà Nẵng|4.7|Đa món
+The Rachel Restaurant|Vietnamese fine dining, set món hiện đại|52 Lê Lợi, Hải Châu, Đà Nẵng|4.7|Món Việt
+Nén Danang|Tasting menu, món Việt sáng tạo|74B Nguyễn Chí Thanh, Hải Châu, Đà Nẵng|4.8|Món Việt
+Nén Light|Set ăn fusion, món theo mùa|50 Nguyễn Tất Thành, Sơn Trà, Đà Nẵng|4.8|Món Việt
+The Market 39|Buffet hải sản, món Á-Âu|39 Nguyễn Văn Thoại, Sơn Trà, Đà Nẵng|4.6|Hải sản
+A Taste of Hue|Cơm cung đình Huế, bún bò, đặc sản Huế|37 Nguyễn Thái Học, Hải Châu, Đà Nẵng|4.6|Huế
+Mama's Kitchen|Bánh xèo, mì Quảng, món gia đình|57 Nguyễn Văn Linh, Hải Châu, Đà Nẵng|4.5|Món Việt
+New Orient Restaurant|Hải sản, món Trung Hoa, set tiệc|51 Phan Lê Lai, Sơn Trà, Đà Nẵng|4.5|Hải sản
+Công Viên A La Carte|Buffet, hải sản, món Á-Âu|6 Đặng Thùy Trâm, Sơn Trà, Đà Nẵng|4.5|Buffet
+Luna Pub & Restaurant|Steak, pizza, đồ Âu|68 Võ Nguyên Giáp, Sơn Trà, Đà Nẵng|4.4|Đồ Âu
+Olivia's Prime Steakhouse|Steak cao cấp, rượu vang, món Âu|12 Võ Văn Kiệt, Sơn Trà, Đà Nẵng|4.7|Steak
+Skyline Rooftop Restaurant|Hải sản, BBQ, ẩm thực fusion|70 Nguyễn Văn Linh, Hải Châu, Đà Nẵng|4.6|Fusion
+Le Bambino|Pizza, pasta, steak, đồ Âu|21 Trần Phú, Hải Châu, Đà Nẵng|4.5|Đồ Âu
+Red Bean Restaurant|Ăn chay, món Việt, set healthy|45 Nguyễn Văn Linh, Hải Châu, Đà Nẵng|4.4|Chay
+Là Cuisine|Fine dining fusion, set degustation|17 Thái Phiên, Hải Châu, Đà Nẵng|4.6|Fine dining
+Mỹ Tê Restaurant|Lẩu bò, bò nướng, ẩm thực miền Trung|50 Nguyễn Văn Linh, Hải Châu, Đà Nẵng|4.5|Thịt nướng
+Hải Sản Bé Mặn 2|Hải sản tươi, lẩu, nướng|Đường Hoàng Sa, Sơn Trà, Đà Nẵng|4.6|Hải sản
+Nhà Hàng Ngọc Huệ|Cua, ghẹ, tôm hùm, hải sản cao cấp|324 Võ Nguyên Giáp, Sơn Trà, Đà Nẵng|4.5|Hải sản
+Nhà Hàng Thì Là|Bò nướng, ốc, hải sản|18 An Thượng 1, Ngũ Hành Sơn, Đà Nẵng|4.5|Hải sản
+An Thượng 26|Bánh xèo, bò nướng, bia tươi|26 An Thượng 26, Ngũ Hành Sơn, Đà Nẵng|4.4|Bánh xèo
+Quán Ăn Ngon 3 Miền|Đặc sản 3 miền, set gia đình|98 Nguyễn Văn Linh, Hải Châu, Đà Nẵng|4.5|Đặc sản
+Roots Plant Based|Chay hiện đại, salad, smoothie|99 Võ Nguyên Giáp, Sơn Trà, Đà Nẵng|4.6|Chay
+An Nam Fine Dining|Món Việt cao cấp, set degustation|68 Trần Phú, Hải Châu, Đà Nẵng|4.7|Fine dining
